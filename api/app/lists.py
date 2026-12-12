@@ -7,10 +7,10 @@ from sqlalchemy import delete, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import joinedload
 
-from app.models import LISTS, House, ListEntry, Perfume, UserPerfume
+from app.models import LISTS, OCCASIONS, House, ListEntry, OccasionTag, Perfume, UserPerfume
 from app.my_perfumes import PerfumeId
 from app.perfumes import require_visible, summary, visible_to
-from app.schemas import Collection, CollectionItem, Format, ListName
+from app.schemas import Collection, CollectionItem, Format, ListName, Occasion
 from app.sessions import CurrentUser, SessionDep
 
 router = APIRouter(prefix="/api/my/lists", tags=["lists"])
@@ -40,8 +40,13 @@ def collection(user: CurrentUser, session: SessionDep) -> Collection:
         if found := items.get(details.perfume_id):  # rated but on no list: not shown
             found.format = cast(Format | None, details.format)
             found.rating = details.rating
+    tags = session.scalars(select(OccasionTag).where(OccasionTag.user_id == user.id))
+    for tag in tags:
+        if found := items.get(tag.perfume_id):
+            found.occasions.append(cast(Occasion, tag.occasion))
     for item in items.values():
         item.lists.sort(key=LISTS.index)
+        item.occasions.sort(key=OCCASIONS.index)
     return Collection(items=list(items.values()))
 
 

@@ -2,13 +2,15 @@ from typing import Any
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app import config
+from app.models import OccasionTag
 from tests.test_lists import dataset_perfume, put
 from tests.test_my_perfumes import add, sign_in
 
-EMPTY: dict[str, Any] = {"lists": [], "format": None, "rating": None, "note": None}
+EMPTY: dict[str, Any] = {"lists": [], "format": None, "rating": None, "note": None, "occasions": []}
 
 
 def url(perfume_id: int) -> str:
@@ -34,23 +36,41 @@ def test_changes_only_what_is_sent(client: TestClient, session: Session) -> None
     assert change(client, perfume_id, {}).json() == cleared
 
 
+def test_occasions_are_replaced_as_a_set(client: TestClient, session: Session) -> None:
+    perfume_id = dataset_perfume(session)
+    sign_in(client, session, "a@example.com")
+    change(client, perfume_id, {"rating": 4})
+
+    sent = {"occasions": ["special", "work", "work"]}
+    assert change(client, perfume_id, sent).json()["occasions"] == ["work", "special"]
+    # Another change leaves them alone.
+    assert change(client, perfume_id, {"note": "x"}).json()["occasions"] == ["work", "special"]
+    replaced = change(client, perfume_id, {"occasions": ["evenings"]}).json()
+    assert (replaced["occasions"], replaced["rating"]) == (["evenings"], 4)
+    assert change(client, perfume_id, {"occasions": []}).json()["occasions"] == []
+    change(client, perfume_id, {"occasions": ["weekends"]})
+    assert change(client, perfume_id, {"occasions": None}).json()["occasions"] == []
+
+
 def test_shows_in_the_collection(client: TestClient, session: Session) -> None:
     perfume_id = dataset_perfume(session)
     sign_in(client, session, "a@example.com")
     change(client, perfume_id, {"format": "bottle", "rating": 5})
+    change(client, perfume_id, {"occasions": ["evenings", "work"]})
     assert client.get("/api/my/lists").json()["items"] == []  # details alone are not a list
 
     put(client, "owned", perfume_id)
 
     item = client.get("/api/my/lists").json()["items"][0]
     assert (item["lists"], item["format"], item["rating"]) == (["owned"], "bottle", 5)
+    assert item["occasions"] == ["work", "evenings"]
     assert client.get(url(perfume_id)).json()["lists"] == ["owned"]
 
 
 def test_each_user_has_their_own(client: TestClient, session: Session) -> None:
     perfume_id = dataset_perfume(session)
     sign_in(client, session, "a@example.com")
-    change(client, perfume_id, {"note": "mine", "rating": 2})
+    change(client, perfume_id, {"note": "mine", "rating": 2, "occasions": ["work"]})
     put(client, "owned", perfume_id)
 
     sign_in(client, session, "b@example.com")
@@ -59,7 +79,10 @@ def test_each_user_has_their_own(client: TestClient, session: Session) -> None:
     change(client, perfume_id, {"rating": 5})
     put(client, "liked", perfume_id)
     item = client.get("/api/my/lists").json()["items"][0]
-    assert (item["lists"], item["rating"]) == (["liked"], 5)
+    assert (item["lists"], item["rating"], item["occasions"]) == (["liked"], 5, [])
+
+    change(client, perfume_id, {"occasions": []})  # must not touch the other user's
+    assert list(session.scalars(select(OccasionTag.occasion))) == ["work"]
 
 
 def test_someone_elses_perfume_is_not_found(client: TestClient, session: Session) -> None:
@@ -81,6 +104,9 @@ def test_someone_elses_perfume_is_not_found(client: TestClient, session: Session
         {"format": "tester"},
         {"note": "x" * 1001},
         {"note": "null\x00byte"},
+        {"occasions": ["gym"]},
+        {"occasions": "work"},
+        {"occasions": ["work"] * 5},
         {"user_id": 1},
     ],
 )

@@ -1057,6 +1057,20 @@
               }
             ],
             "title": "Rating"
+          },
+          "occasions": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "work",
+                "weekends",
+                "evenings",
+                "special"
+              ]
+            },
+            "type": "array",
+            "title": "Occasions",
+            "default": []
           }
         },
         "type": "object",
@@ -1109,6 +1123,27 @@
               }
             ],
             "title": "Note"
+          },
+          "occasions": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "work",
+                    "weekends",
+                    "evenings",
+                    "special"
+                  ]
+                },
+                "type": "array",
+                "maxItems": 4
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Occasions"
           }
         },
         "additionalProperties": false,
@@ -1210,6 +1245,19 @@
               }
             ],
             "title": "Note"
+          },
+          "occasions": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "work",
+                "weekends",
+                "evenings",
+                "special"
+              ]
+            },
+            "type": "array",
+            "title": "Occasions"
           }
         },
         "type": "object",
@@ -1217,7 +1265,8 @@
           "lists",
           "format",
           "rating",
-          "note"
+          "note",
+          "occasions"
         ],
         "title": "MyDetails"
       },
