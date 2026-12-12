@@ -1,12 +1,31 @@
-export default function Home() {
+import { Suspense } from "react";
+import Results from "@/components/Results";
+import SearchForm from "@/components/SearchForm";
+import { parseSearch } from "@/lib/search";
+
+// Reading the address happens inside Suspense, so the heading can be served immediately.
+async function Search({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
+  const { q, page } = parseSearch(await searchParams);
+
   return (
-    <main className="mx-auto flex max-w-xl flex-1 flex-col justify-center gap-4 px-6 py-16">
+    <>
+      {/* The key resets the input when the address changes, e.g. with the back button. */}
+      <SearchForm key={q} q={q} />
+      {/* A new key shows the loading message again for each new search. */}
+      <Suspense key={`${q}|${page}`} fallback={<p role="status">Searching…</p>}>
+        <Results q={q} page={page} />
+      </Suspense>
+    </>
+  );
+}
+
+export default function Home({ searchParams }: PageProps<"/">) {
+  return (
+    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-5 px-4 py-8">
       <h1 className="font-serif text-4xl">Decant</h1>
-      <p className="text-lg">
-        Track the fragrances you own and want, log what you wear, and see your taste on a scent
-        wheel.
-      </p>
-      <p className="text-sm opacity-70">Search is coming first.</p>
+      <Suspense fallback={<SearchForm />}>
+        <Search searchParams={searchParams} />
+      </Suspense>
     </main>
   );
 }

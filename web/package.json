@@ -10,7 +10,10 @@
     "test": "vitest run",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "generate:schema": "cd ../api && uv run python -c \"import json; from app.main import app; print(json.dumps(app.openapi(), indent=2))\" > ../web/openapi.json",
+    "generate:types": "openapi-typescript openapi.json -o src/lib/api-types.ts",
+    "generate:api": "npm run generate:schema && npm run generate:types"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -28,6 +31,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "jsdom": "^26.1.0",
+    "openapi-typescript": "^7.13.0",
     "prettier": "^3.10.2",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
