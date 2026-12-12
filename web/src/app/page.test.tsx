@@ -4,6 +4,8 @@ import Results from "@/components/Results";
 import SearchForm from "@/components/SearchForm";
 import type { SearchResults } from "@/lib/api";
 
+vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();

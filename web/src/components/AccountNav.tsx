@@ -1,11 +1,9 @@
-import { cookies } from "next/headers";
 import Link from "next/link";
 import SignOutButton from "@/components/SignOutButton";
-import { getUser } from "@/lib/api";
+import { currentUser } from "@/lib/api";
 
 export default async function AccountNav() {
-  const session = (await cookies()).get("decant_session")?.value;
-  const user = session ? await getUser(session) : null;
+  const user = await currentUser();
 
   if (!user) {
     return (
