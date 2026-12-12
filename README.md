@@ -29,7 +29,7 @@ The API applies database migrations when it starts. API tests need the database:
 
 After changing an API route or model, run `npm run generate:api` in `web/` and commit the result.
 
-Rebuild after changing dependencies. Without Docker you need Node 24 (see `.nvmrc`) and [uv](https://docs.astral.sh/uv/).
+**After pulling or switching branches, run `docker compose up --build -d` again.** Code reloads while the containers run, but new migrations and dependencies only apply when they restart. A `column ... does not exist` error in the API logs means this step was missed. Without Docker you need Node 24 (see `.nvmrc`) and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 cd web && npm ci && npm run dev                               # http://localhost:3000
