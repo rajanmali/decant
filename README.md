@@ -1,3 +1,32 @@
 # Decant
 
-A fragrance collection app. Setup in progress.
+Track the fragrances you own and want, log what you wear, and see your taste on a scent wheel.
+
+**Status:** setting up. Nothing runs yet. See the [milestones](https://github.com/rajanmali/decant/milestones).
+
+## Planned features
+
+- Search perfumes and read their top, heart and base notes
+- Owned, wishlist, liked and tried lists, with bottle, decant and sample tags
+- Add perfumes the catalogue is missing
+- Wear log
+- An original 14-family scent wheel of your collection
+
+## Stack
+
+Next.js and TypeScript · FastAPI and Python · PostgreSQL · Docker · AWS
+
+## Documents
+
+| File | What it covers |
+|---|---|
+| [PRODUCT.md](./PRODUCT.md) | Who it is for and what is in scope |
+| [docs/PLAN.md](./docs/PLAN.md) | Phases, data model, routes, hosting |
+| [DESIGN.md](./DESIGN.md) | Visual direction and the wheel |
+| [SECURITY.md](./SECURITY.md) | Access rules |
+| [AGENTS.md](./AGENTS.md) | Branches, commits, pull requests |
+| [CLAUDE.md](./CLAUDE.md) | Instructions for Claude Code |
+
+## Data
+
+Perfume data: [Scento Perfume Database](https://www.scento.com/perfume-database), CC BY 4.0.
