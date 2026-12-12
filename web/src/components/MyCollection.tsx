@@ -2,10 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { type FormEvent, type ReactNode, useRef, useState } from "react";
-import type { Format, ListName, MyDetails } from "@/lib/api";
-import { FORMAT_LABELS, LIST_LABELS } from "@/lib/lists";
+import type { Format, ListName, MyDetails, Occasion } from "@/lib/api";
+import { FORMAT_LABELS, LIST_LABELS, OCCASION_LABELS } from "@/lib/lists";
 
-type Change = Partial<Pick<MyDetails, "format" | "rating" | "note">>;
+type Change = Partial<Pick<MyDetails, "format" | "rating" | "note" | "occasions">>;
 
 // A button that is either on or off. The tick means colour is not the only sign.
 function Toggle({ on, onClick, children }: ToggleProps) {
@@ -26,7 +26,7 @@ function Toggle({ on, onClick, children }: ToggleProps) {
 
 type ToggleProps = { on: boolean; onClick: () => void; children: ReactNode };
 
-// The lists, bottle or sample, rating and note for one perfume. Each tap saves straight away.
+// The lists, bottle or sample, occasions, rating and note for one perfume. Each tap saves straight away.
 export default function MyCollection({ id, saved }: { id: number; saved: MyDetails }) {
   const router = useRouter();
   const [mine, setMine] = useState(saved);
@@ -71,6 +71,14 @@ export default function MyCollection({ id, saved }: { id: number; saved: MyDetai
     return ok;
   }
 
+  // The API takes the whole set, so send what it should be after this tap.
+  function toggleOccasion(occasion: Occasion) {
+    const occasions = mine.occasions.includes(occasion)
+      ? mine.occasions.filter((other) => other !== occasion)
+      : [...mine.occasions, occasion];
+    return change({ occasions });
+  }
+
   async function saveNote(event: FormEvent) {
     event.preventDefault();
     setSavingNote(true);
@@ -106,6 +114,19 @@ export default function MyCollection({ id, saved }: { id: number; saved: MyDetai
           ))}
         </div>
       )}
+
+      <div role="group" aria-label="Occasions" className="flex flex-wrap items-center gap-2">
+        <span className="text-muted w-20 text-sm">Good for</span>
+        {(Object.keys(OCCASION_LABELS) as Occasion[]).map((occasion) => (
+          <Toggle
+            key={occasion}
+            on={mine.occasions.includes(occasion)}
+            onClick={() => toggleOccasion(occasion)}
+          >
+            {OCCASION_LABELS[occasion]}
+          </Toggle>
+        ))}
+      </div>
 
       <div role="group" aria-label="Your rating" className="flex items-center">
         <span className="text-muted w-22 text-sm">Rating</span>

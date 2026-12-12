@@ -61,6 +61,21 @@ test("saves only what changed, and clears a rating tapped twice", async () => {
   ]);
 });
 
+test("sends the whole set of occasions on each tap", async () => {
+  const fetch = respondWith(200);
+  render(<MyCollection id={7} saved={{ ...nothing, occasions: ["work"] }} />);
+
+  fireEvent.click(button("Evenings"));
+  await waitFor(() => expect(pressed("Evenings")).toBe(true));
+  fireEvent.click(button("Work"));
+  await waitFor(() => expect(pressed("Work")).toBe(false));
+
+  expect(fetch.mock.calls.map(([, request]) => JSON.parse(request.body))).toEqual([
+    { occasions: ["work", "evenings"] },
+    { occasions: ["evenings"] },
+  ]);
+});
+
 test("does not show a change that was not saved", async () => {
   respondWith(500);
   render(<MyCollection id={7} saved={nothing} />);
@@ -83,7 +98,7 @@ const item: CollectionItem = {
   lists: ["owned", "liked"],
   format: "decant",
   rating: 4,
-  occasions: [],
+  occasions: ["work", "evenings"],
 };
 
 test("shows one list, with how you own it and the rating", async () => {
@@ -92,7 +107,7 @@ test("shows one list, with how you own it and the rating", async () => {
 
   expect(screen.getByRole("link", { name: "Owned 1" }).getAttribute("aria-current")).toBe("page");
   expect(screen.getByRole("link", { name: "Wishlist 0" })).toBeTruthy();
-  expect(screen.getByText("Tiny House · Decant")).toBeTruthy();
+  expect(screen.getByText("Tiny House · Decant · Work, Evenings")).toBeTruthy();
   expect(screen.getByRole("img", { name: "Rated 4 out of 5" }).textContent).toBe("★★★★☆");
 });
 

@@ -11,6 +11,7 @@ export type CollectionItem = components["schemas"]["CollectionItem"];
 export type MyDetails = components["schemas"]["MyDetails"];
 export type ListName = MyDetails["lists"][number];
 export type Format = NonNullable<MyDetails["format"]>;
+export type Occasion = MyDetails["occasions"][number];
 
 const API_URL = process.env.API_URL ?? "http://localhost:8000";
 
