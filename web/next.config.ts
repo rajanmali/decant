@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // The browser only talks to this app; /api/* is forwarded to FastAPI.
+  async rewrites() {
+    const api = process.env.API_URL ?? "http://localhost:8000";
+    return [{ source: "/api/:path*", destination: `${api}/api/:path*` }];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
