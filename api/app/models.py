@@ -31,6 +31,9 @@ class Perfume(Base):
     concentration: Mapped[str | None] = mapped_column(Text)
     family: Mapped[str] = mapped_column(Text)
     secondary_family: Mapped[str | None] = mapped_column(Text)
+    # Where it sits on our wheel. `family` above keeps the dataset's own wording.
+    wheel_family: Mapped[str] = mapped_column(Text)
+    wheel_secondary_family: Mapped[str | None] = mapped_column(Text)
     seasons: Mapped[list[str]] = mapped_column(ARRAY(Text), default=list, server_default="{}")
     times_of_day: Mapped[list[str]] = mapped_column(ARRAY(Text), default=list, server_default="{}")
     description: Mapped[str | None] = mapped_column(Text)

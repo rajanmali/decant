@@ -9,7 +9,12 @@ from app.models import House, Note, Perfume, PerfumeNote
 
 
 def make_perfume() -> Perfume:
-    perfume = Perfume(name="Test Scent", family="Wood & Root", house=House(name="Test House"))
+    perfume = Perfume(
+        name="Test Scent",
+        family="Wood & Root",
+        wheel_family="Woods",
+        house=House(name="Test House"),
+    )
     perfume.notes = [
         PerfumeNote(note=Note(name="Bergamot"), layer="top"),
         PerfumeNote(note=Note(name="Cedar"), layer="base"),

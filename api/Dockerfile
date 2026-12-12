@@ -12,7 +12,8 @@ RUN uv sync --locked --no-dev
 COPY app ./app
 COPY alembic.ini ./
 COPY migrations ./migrations
+COPY data ./data
 
 EXPOSE 8000
-# Bring the database up to date, then serve.
-CMD ["sh", "-c", "uv run --no-sync alembic upgrade head && exec uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"]
+# Bring the database up to date, load the dataset, then serve.
+CMD ["sh", "-c", "uv run --no-sync alembic upgrade head && uv run --no-sync python -m app.importer && exec uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"]
