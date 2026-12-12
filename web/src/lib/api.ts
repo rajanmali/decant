@@ -5,6 +5,7 @@ export type SearchResults = components["schemas"]["SearchResults"];
 export type PerfumeSummary = components["schemas"]["PerfumeSummary"];
 export type PerfumeDetail = components["schemas"]["PerfumeDetail"];
 export type Pyramid = components["schemas"]["Pyramid"];
+export type User = components["schemas"]["UserOut"];
 
 const API_URL = process.env.API_URL ?? "http://localhost:8000";
 
@@ -23,4 +24,12 @@ export async function getPerfume(id: string): Promise<PerfumeDetail | null> {
   if (response.status === 404 || response.status === 422) return null;
   if (!response.ok) throw new Error(`Loading the perfume failed with status ${response.status}`);
   return response.json();
+}
+
+// Server components call the API directly, so the visitor's cookie is passed on by hand.
+export async function getUser(session: string): Promise<User | null> {
+  const response = await fetch(`${API_URL}/api/auth/me`, {
+    headers: { cookie: `decant_session=${encodeURIComponent(session)}` },
+  });
+  return response.ok ? response.json() : null;
 }
