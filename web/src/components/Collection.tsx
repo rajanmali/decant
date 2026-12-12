@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { type CollectionItem, getCollection, type ListName } from "@/lib/api";
-import { FORMAT_LABELS, LIST_LABELS, stars } from "@/lib/lists";
+import { FORMAT_LABELS, LIST_LABELS, OCCASION_LABELS, stars } from "@/lib/lists";
 
 function Item({ item, list }: { item: CollectionItem; list: ListName }) {
-  const { perfume, format, rating } = item;
+  const { perfume, format, rating, occasions } = item;
   const details = [
     perfume.house,
     list === "owned" && format && FORMAT_LABELS[format],
     perfume.mine && "Added by you",
+    occasions.map((occasion) => OCCASION_LABELS[occasion]).join(", "),
   ].filter(Boolean);
 
   return (
