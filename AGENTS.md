@@ -46,7 +46,7 @@ One `dev` → `main` PR when a phase's milestone is complete. After merging, tag
 2. Tick an item only after it has passed.
 3. If one fails, comment on the PR with what failed and stop. Do not merge.
 4. Merge according to "Who may merge".
-5. Close the issue by hand (`gh issue close <n>`); `Closes #<n>` only auto-closes on merges into the default branch, so check it.
+5. Check the issue closed. `dev` is the default branch, so `Closes #<n>` should close it; if not, `gh issue close <n>`.
 6. The task is done when the PR is merged and the issue is closed.
 
 ## Security
