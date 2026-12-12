@@ -1,6 +1,6 @@
 """The shapes of API requests and responses."""
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 
 class SearchParams(BaseModel):
@@ -48,3 +48,20 @@ class PerfumeDetail(PerfumeSummary):
     times_of_day: list[str]
     description: str | None
     pyramid: Pyramid
+
+
+class LinkRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    email: EmailStr
+
+
+class TokenIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    token: str = Field(min_length=1, max_length=100)
+
+
+class UserOut(BaseModel):
+    email: str
+    display_name: str | None
