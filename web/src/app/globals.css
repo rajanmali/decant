@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8f3e8;
+  --foreground: #26221c;
+  --muted: #625a4d;
+  --line: #d9cfbb;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}

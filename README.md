@@ -2,7 +2,7 @@
 
 Track the fragrances you own and want, log what you wear, and see your taste on a scent wheel.
 
-**Status:** setting up. Nothing runs yet. See the [milestones](https://github.com/rajanmali/decant/milestones).
+**Status:** v0.1.0. You can search 1,479 perfumes and see each one’s notes pyramid. Sign-in, lists, the wear log and the scent wheel are not built yet, and it is not deployed. See the [milestones](https://github.com/rajanmali/decant/milestones).
 
 ## Planned features
 
@@ -15,6 +15,26 @@ Track the fragrances you own and want, log what you wear, and see your taste on 
 ## Stack
 
 Next.js and TypeScript · FastAPI and Python · PostgreSQL · Docker · AWS
+
+## Running it
+
+With Docker Desktop open:
+
+```bash
+docker compose up --build     # web :3000, api :8000, PostgreSQL :5432
+docker compose down           # stop (add -v to also delete the database)
+```
+
+The API applies database migrations when it starts. API tests need the database: `docker compose up -d db`, then `cd api && uv run pytest`.
+
+After changing an API route or model, run `npm run generate:api` in `web/` and commit the result.
+
+**After pulling or switching branches, run `docker compose up --build -d` again.** Code reloads while the containers run, but new migrations and dependencies only apply when they restart. A `column ... does not exist` error in the API logs means this step was missed. Without Docker you need Node 24 (see `.nvmrc`) and [uv](https://docs.astral.sh/uv/).
+
+```bash
+cd web && npm ci && npm run dev                               # http://localhost:3000
+cd api && uv sync && uv run uvicorn app.main:app --reload     # http://localhost:8000/api/docs
+```
 
 ## Documents
 

@@ -32,7 +32,7 @@ docker-compose.yml
 | `sessions` | user, hashed id, expiry |
 | `login_tokens` | email, hashed token, expiry, used_at |
 | `houses` | name, country |
-| `perfumes` | name, house, year, concentration, family, secondary_family, seasons, times_of_day, description, source (`scento` or `user`), owner (only for `user`) |
+| `perfumes` | name, house, year, concentration, family, secondary_family, wheel_family, wheel_secondary_family, seasons, times_of_day, description, source (`scento` or `user`), owner (only for `user`) |
 | `notes` | name, material_family |
 | `perfume_notes` | perfume, note, layer (top, heart, base, unspecified) |
 | `list_entries` | user, perfume, list (owned, wishlist, liked, tried); unique together |

@@ -1,0 +1,99 @@
+"""Public catalogue routes: search, and one perfume with its notes."""
+
+from typing import Annotated, Any
+
+from fastapi import APIRouter, Depends, HTTPException, Path, Query
+from sqlalchemy import ColumnElement, func, or_, select
+from sqlalchemy.orm import Session, joinedload, selectinload
+
+from app.db import get_session
+from app.models import House, Perfume, PerfumeNote
+from app.schemas import (
+    NoteOut,
+    PerfumeDetail,
+    PerfumeSummary,
+    Pyramid,
+    SearchParams,
+    SearchResults,
+)
+
+router = APIRouter(prefix="/api/perfumes", tags=["perfumes"])
+
+SessionDep = Annotated[Session, Depends(get_session)]
+
+# How alike a word must be to count as a match: 0 is anything, 1 is identical.
+SIMILARITY_THRESHOLD = 0.4
+
+
+def summary(perfume: Perfume) -> PerfumeSummary:
+    return PerfumeSummary(
+        id=perfume.id,
+        name=perfume.name,
+        house=perfume.house.name,
+        year=perfume.year,
+        concentration=perfume.concentration,
+        wheel_family=perfume.wheel_family,
+    )
+
+
+@router.get("")
+def search(params: Annotated[SearchParams, Query()], session: SessionDep) -> SearchResults:
+    """Best matches first. With no search text, everything by house and name."""
+    query = select(Perfume).join(Perfume.house)
+    order: list[ColumnElement[Any]] = [House.name.asc(), Perfume.name.asc(), Perfume.id.asc()]
+
+    if params.q:
+        text = func.lower(func.unaccent(House.name + " " + Perfume.name))
+        wanted = func.lower(func.unaccent(params.q))
+        contains = func.strpos(text, wanted) > 0
+        score = func.word_similarity(wanted, text)
+        query = query.where(or_(contains, score >= SIMILARITY_THRESHOLD))
+        # Among equal matches, prefer the name that is closest as a whole: searching
+        # "libre" should show Libre before everything by Etat Libre d'Orange.
+        closeness = func.similarity(wanted, func.lower(func.unaccent(Perfume.name)))
+        order = [contains.desc(), score.desc(), closeness.desc(), *order]
+
+    total = session.scalar(select(func.count()).select_from(query.subquery())) or 0
+    page = (
+        query.options(joinedload(Perfume.house))
+        .order_by(*order)
+        .offset((params.page - 1) * params.page_size)
+        .limit(params.page_size)
+    )
+    return SearchResults(
+        items=[summary(perfume) for perfume in session.scalars(page)],
+        total=total,
+        page=params.page,
+        page_size=params.page_size,
+    )
+
+
+@router.get("/{perfume_id}", responses={404: {"description": "No such perfume"}})
+def detail(
+    perfume_id: Annotated[int, Path(ge=1, le=2_147_483_647)], session: SessionDep
+) -> PerfumeDetail:
+    perfume = session.get(
+        Perfume,
+        perfume_id,
+        options=[
+            joinedload(Perfume.house),
+            selectinload(Perfume.notes).joinedload(PerfumeNote.note),
+        ],
+    )
+    if perfume is None:
+        raise HTTPException(status_code=404, detail="Perfume not found")
+
+    pyramid = Pyramid()
+    for link in sorted(perfume.notes, key=lambda link: link.note.name):
+        note = NoteOut(name=link.note.name, material_family=link.note.material_family)
+        getattr(pyramid, link.layer).append(note)
+
+    return PerfumeDetail(
+        **summary(perfume).model_dump(),
+        house_country=perfume.house.country,
+        wheel_secondary_family=perfume.wheel_secondary_family,
+        seasons=perfume.seasons,
+        times_of_day=perfume.times_of_day,
+        description=perfume.description,
+        pyramid=pyramid,
+    )

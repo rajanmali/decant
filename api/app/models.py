@@ -1,0 +1,68 @@
+"""The catalogue tables: houses, perfumes, notes and which notes each perfume has."""
+
+from sqlalchemy import CheckConstraint, ForeignKey, String, Text
+from sqlalchemy.dialects.postgresql import ARRAY
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.db import Base
+
+LAYERS = ("top", "heart", "base", "unspecified")
+
+
+class House(Base):
+    __tablename__ = "houses"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(Text, unique=True)
+    country: Mapped[str | None] = mapped_column(Text)
+
+    perfumes: Mapped[list["Perfume"]] = relationship(back_populates="house")
+
+
+class Perfume(Base):
+    __tablename__ = "perfumes"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    # The dataset's own id, so importing twice updates rows instead of duplicating them.
+    external_id: Mapped[str | None] = mapped_column(Text, unique=True)
+    house_id: Mapped[int] = mapped_column(ForeignKey("houses.id"), index=True)
+    name: Mapped[str] = mapped_column(Text)
+    year: Mapped[int | None]
+    concentration: Mapped[str | None] = mapped_column(Text)
+    family: Mapped[str] = mapped_column(Text)
+    secondary_family: Mapped[str | None] = mapped_column(Text)
+    # Where it sits on our wheel. `family` above keeps the dataset's own wording.
+    wheel_family: Mapped[str] = mapped_column(Text)
+    wheel_secondary_family: Mapped[str | None] = mapped_column(Text)
+    seasons: Mapped[list[str]] = mapped_column(ARRAY(Text), default=list, server_default="{}")
+    times_of_day: Mapped[list[str]] = mapped_column(ARRAY(Text), default=list, server_default="{}")
+    description: Mapped[str | None] = mapped_column(Text)
+
+    house: Mapped[House] = relationship(back_populates="perfumes")
+    notes: Mapped[list["PerfumeNote"]] = relationship(
+        back_populates="perfume", cascade="all, delete-orphan"
+    )
+
+
+class Note(Base):
+    __tablename__ = "notes"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(Text, unique=True)
+    material_family: Mapped[str | None] = mapped_column(Text)
+
+
+class PerfumeNote(Base):
+    """One note in one layer of one perfume's pyramid."""
+
+    __tablename__ = "perfume_notes"
+    __table_args__ = (CheckConstraint(f"layer IN {LAYERS}", name="layer"),)
+
+    perfume_id: Mapped[int] = mapped_column(
+        ForeignKey("perfumes.id", ondelete="CASCADE"), primary_key=True
+    )
+    note_id: Mapped[int] = mapped_column(ForeignKey("notes.id"), primary_key=True)
+    layer: Mapped[str] = mapped_column(String(16), primary_key=True)
+
+    perfume: Mapped[Perfume] = relationship(back_populates="notes")
+    note: Mapped[Note] = relationship()

@@ -1,0 +1,6 @@
+.next
+next-env.d.ts
+package-lock.json
+AGENTS.md
+openapi.json
+src/lib/api-types.ts
