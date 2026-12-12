@@ -61,6 +61,10 @@ Claude writes the Python. **Rajan reviews every PR that touches `api/` before it
 
 Work one issue at a time, without parallel subagents, unless Rajan asks.
 
+## Build notes
+
+The owner is writing about building this app. After notable problems, decisions or firsts, add a short factual entry to `../decant-journal.md` (outside the repo, never committed). Leave the "My notes" lines for the owner.
+
 ## Env vars
 
 Defined in `.env.example`. Never commit `.env` or any real secret.
