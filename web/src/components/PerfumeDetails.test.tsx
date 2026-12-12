@@ -16,6 +16,7 @@ const libre: PerfumeDetail = {
   year: 2019,
   concentration: "eau-de-parfum",
   wheel_family: "Floral",
+  mine: false,
   wheel_secondary_family: "Citrus",
   seasons: ["spring", "summer", "autumn"],
   times_of_day: [],

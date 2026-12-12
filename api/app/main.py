@@ -5,7 +5,7 @@ from typing import Literal
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-from app import auth, google, perfumes
+from app import auth, google, my_perfumes, perfumes
 from app.csrf import require_own_origin
 
 # Everything lives under /api so the web app can forward one path prefix here.
@@ -13,6 +13,7 @@ app = FastAPI(title="Decant API", docs_url="/api/docs", openapi_url="/api/openap
 app.middleware("http")(require_own_origin)
 app.include_router(auth.router)
 app.include_router(google.router)
+app.include_router(my_perfumes.router)
 app.include_router(perfumes.router)
 
 

@@ -109,6 +109,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/my/perfumes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Perfume */
+        post: operations["add_perfume_api_my_perfumes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/perfumes": {
         parameters: {
             query?: never;
@@ -198,6 +215,36 @@ export interface components {
             /** Material Family */
             material_family: string | null;
         };
+        /**
+         * OwnPerfumeIn
+         * @description A perfume a user adds. Only three fields are required, so adding one is quick.
+         */
+        OwnPerfumeIn: {
+            /** Name */
+            name: string;
+            /** House */
+            house: string;
+            /**
+             * Wheel Family
+             * @enum {string}
+             */
+            wheel_family: "Floral" | "Soft Floral" | "Floral Amber" | "Soft Amber" | "Amber" | "Woody Amber" | "Woods" | "Mossy Woods" | "Dry Woods" | "Aromatic" | "Citrus" | "Water" | "Green" | "Fruity";
+            /** Wheel Secondary Family */
+            wheel_secondary_family?: ("Floral" | "Soft Floral" | "Floral Amber" | "Soft Amber" | "Amber" | "Woody Amber" | "Woods" | "Mossy Woods" | "Dry Woods" | "Aromatic" | "Citrus" | "Water" | "Green" | "Fruity") | null;
+            /** Concentration */
+            concentration?: ("parfum" | "extrait" | "eau-de-parfum" | "eau-de-toilette" | "eau-de-cologne" | "elixir") | null;
+            /** Year */
+            year?: number | null;
+            /**
+             * @default {
+             *       "top": [],
+             *       "heart": [],
+             *       "base": [],
+             *       "unspecified": []
+             *     }
+             */
+            pyramid: components["schemas"]["PyramidIn"];
+        };
         /** PerfumeDetail */
         PerfumeDetail: {
             /** Id */
@@ -212,6 +259,8 @@ export interface components {
             concentration: string | null;
             /** Wheel Family */
             wheel_family: string;
+            /** Mine */
+            mine: boolean;
             /** House Country */
             house_country: string | null;
             /** Wheel Secondary Family */
@@ -238,6 +287,8 @@ export interface components {
             concentration: string | null;
             /** Wheel Family */
             wheel_family: string;
+            /** Mine */
+            mine: boolean;
         };
         /** Pyramid */
         Pyramid: {
@@ -261,6 +312,29 @@ export interface components {
              * @default []
              */
             unspecified: components["schemas"]["NoteOut"][];
+        };
+        /** PyramidIn */
+        PyramidIn: {
+            /**
+             * Top
+             * @default []
+             */
+            top: string[];
+            /**
+             * Heart
+             * @default []
+             */
+            heart: string[];
+            /**
+             * Base
+             * @default []
+             */
+            base: string[];
+            /**
+             * Unspecified
+             * @default []
+             */
+            unspecified: string[];
         };
         /** SearchResults */
         SearchResults: {
@@ -522,6 +596,48 @@ export interface operations {
             };
         };
     };
+    add_perfume_api_my_perfumes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnPerfumeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerfumeDetail"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     search_api_perfumes_get: {
         parameters: {
             query?: {
@@ -531,7 +647,9 @@ export interface operations {
             };
             header?: never;
             path?: never;
-            cookie?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
         };
         requestBody?: never;
         responses: {
@@ -562,7 +680,9 @@ export interface operations {
             path: {
                 perfume_id: number;
             };
-            cookie?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
         };
         requestBody?: never;
         responses: {

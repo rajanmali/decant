@@ -45,9 +45,13 @@ def import_rows(
 ) -> None:
     """Insert or update every row. The caller commits."""
     # Load what exists once, instead of querying inside the loop.
-    houses = {house.name: house for house in session.scalars(select(House))}
+    # Only the dataset's own rows: what users added is never touched.
+    dataset_houses = select(House).where(House.owner_id.is_(None))
+    houses = {house.name: house for house in session.scalars(dataset_houses)}
     notes = {note.name: note for note in session.scalars(select(Note))}
-    with_notes = select(Perfume).options(selectinload(Perfume.notes))
+    with_notes = (
+        select(Perfume).where(Perfume.owner_id.is_(None)).options(selectinload(Perfume.notes))
+    )
     perfumes = {p.external_id: p for p in session.scalars(with_notes)}
 
     for row in rows:

@@ -1,14 +1,16 @@
 """The 14 families of the scent wheel, and how dataset families translate to them."""
 
 from collections.abc import Iterable
+from typing import Literal, get_args
 
 # In ring order, clockwise.
-FAMILIES = (
+Family = Literal[
     "Floral", "Soft Floral", "Floral Amber",
     "Soft Amber", "Amber", "Woody Amber",
     "Woods", "Mossy Woods", "Dry Woods",
     "Aromatic", "Citrus", "Water", "Green", "Fruity",
-)  # fmt: skip
+]  # fmt: skip
+FAMILIES: tuple[Family, ...] = get_args(Family)
 
 FROM_DATASET = {
     "Petal Garden": "Floral",
