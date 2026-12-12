@@ -23,6 +23,7 @@ const libre = {
   year: null,
   concentration: "eau-de-parfum",
   wheel_family: "Floral",
+  mine: false,
 };
 
 test("the search box is labelled and keeps the current search", () => {

@@ -2,7 +2,15 @@
 
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, Text, func
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+)
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -13,9 +21,16 @@ LAYERS = ("top", "heart", "base", "unspecified")
 
 class House(Base):
     __tablename__ = "houses"
+    # One name once in the dataset, and once per user. Without the second part of this,
+    # PostgreSQL would treat every empty owner as different and allow duplicates.
+    __table_args__ = (UniqueConstraint("name", "owner_id", postgresql_nulls_not_distinct=True),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    name: Mapped[str] = mapped_column(Text, unique=True)
+    name: Mapped[str] = mapped_column(Text)
+    # Empty for dataset houses. A house a user typed is theirs alone.
+    owner_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
     country: Mapped[str | None] = mapped_column(Text)
 
     perfumes: Mapped[list["Perfume"]] = relationship(back_populates="house")
@@ -28,6 +43,10 @@ class Perfume(Base):
     # The dataset's own id, so importing twice updates rows instead of duplicating them.
     external_id: Mapped[str | None] = mapped_column(Text, unique=True)
     house_id: Mapped[int] = mapped_column(ForeignKey("houses.id"), index=True)
+    # Empty for dataset perfumes. Otherwise only this user may see it.
+    owner_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
     name: Mapped[str] = mapped_column(Text)
     year: Mapped[int | None]
     concentration: Mapped[str | None] = mapped_column(Text)

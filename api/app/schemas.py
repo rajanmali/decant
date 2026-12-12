@@ -1,6 +1,29 @@
 """The shapes of API requests and responses."""
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from typing import Annotated, Literal
+
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, StringConstraints
+
+from app.wheel import Family
+
+Concentration = Literal[
+    "parfum", "extrait", "eau-de-parfum", "eau-de-toilette", "eau-de-cologne", "elixir"
+]
+
+
+def short_text(max_length: int) -> StringConstraints:
+    """One line of user text: trimmed, not empty, no control characters."""
+    return StringConstraints(
+        strip_whitespace=True,
+        min_length=1,
+        max_length=max_length,
+        pattern=r"^[^\x00-\x1f\x7f]*$",
+    )
+
+
+Name = Annotated[str, short_text(100)]
+NoteName = Annotated[str, short_text(60)]
+NoteNames = Annotated[list[NoteName], Field(max_length=20)]
 
 
 class SearchParams(BaseModel):
@@ -20,6 +43,7 @@ class PerfumeSummary(BaseModel):
     year: int | None
     concentration: str | None
     wheel_family: str
+    mine: bool
 
 
 class SearchResults(BaseModel):
@@ -65,3 +89,26 @@ class TokenIn(BaseModel):
 class UserOut(BaseModel):
     email: str
     display_name: str | None
+
+
+class PyramidIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    top: NoteNames = []
+    heart: NoteNames = []
+    base: NoteNames = []
+    unspecified: NoteNames = []
+
+
+class OwnPerfumeIn(BaseModel):
+    """A perfume a user adds. Only three fields are required, so adding one is quick."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    name: Name
+    house: Name
+    wheel_family: Family
+    wheel_secondary_family: Family | None = None
+    concentration: Concentration | None = None
+    year: int | None = Field(None, ge=1700, le=2100)
+    pyramid: PyramidIn = PyramidIn()

@@ -292,6 +292,68 @@
         }
       }
     },
+    "/api/my/perfumes": {
+      "post": {
+        "tags": [
+          "own perfumes"
+        ],
+        "summary": "Add Perfume",
+        "operationId": "add_perfume_api_my_perfumes_post",
+        "parameters": [
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OwnPerfumeIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerfumeDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/perfumes": {
       "get": {
         "tags": [
@@ -334,6 +396,22 @@
               "minimum": 1,
               "default": 24,
               "title": "Page Size"
+            }
+          },
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
             }
           }
         ],
@@ -378,6 +456,22 @@
               "maximum": 2147483647,
               "minimum": 1,
               "title": "Perfume Id"
+            }
+          },
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
             }
           }
         ],
@@ -497,6 +591,121 @@
         ],
         "title": "NoteOut"
       },
+      "OwnPerfumeIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+            "title": "Name"
+          },
+          "house": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+            "title": "House"
+          },
+          "wheel_family": {
+            "type": "string",
+            "enum": [
+              "Floral",
+              "Soft Floral",
+              "Floral Amber",
+              "Soft Amber",
+              "Amber",
+              "Woody Amber",
+              "Woods",
+              "Mossy Woods",
+              "Dry Woods",
+              "Aromatic",
+              "Citrus",
+              "Water",
+              "Green",
+              "Fruity"
+            ],
+            "title": "Wheel Family"
+          },
+          "wheel_secondary_family": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Floral",
+                  "Soft Floral",
+                  "Floral Amber",
+                  "Soft Amber",
+                  "Amber",
+                  "Woody Amber",
+                  "Woods",
+                  "Mossy Woods",
+                  "Dry Woods",
+                  "Aromatic",
+                  "Citrus",
+                  "Water",
+                  "Green",
+                  "Fruity"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wheel Secondary Family"
+          },
+          "concentration": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "parfum",
+                  "extrait",
+                  "eau-de-parfum",
+                  "eau-de-toilette",
+                  "eau-de-cologne",
+                  "elixir"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Concentration"
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2100.0,
+                "minimum": 1700.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year"
+          },
+          "pyramid": {
+            "$ref": "#/components/schemas/PyramidIn",
+            "default": {
+              "top": [],
+              "heart": [],
+              "base": [],
+              "unspecified": []
+            }
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "house",
+          "wheel_family"
+        ],
+        "title": "OwnPerfumeIn",
+        "description": "A perfume a user adds. Only three fields are required, so adding one is quick."
+      },
       "PerfumeDetail": {
         "properties": {
           "id": {
@@ -536,6 +745,10 @@
           "wheel_family": {
             "type": "string",
             "title": "Wheel Family"
+          },
+          "mine": {
+            "type": "boolean",
+            "title": "Mine"
           },
           "house_country": {
             "anyOf": [
@@ -596,6 +809,7 @@
           "year",
           "concentration",
           "wheel_family",
+          "mine",
           "house_country",
           "wheel_secondary_family",
           "seasons",
@@ -644,6 +858,10 @@
           "wheel_family": {
             "type": "string",
             "title": "Wheel Family"
+          },
+          "mine": {
+            "type": "boolean",
+            "title": "Mine"
           }
         },
         "type": "object",
@@ -653,7 +871,8 @@
           "house",
           "year",
           "concentration",
-          "wheel_family"
+          "wheel_family",
+          "mine"
         ],
         "title": "PerfumeSummary"
       },
@@ -694,6 +913,61 @@
         },
         "type": "object",
         "title": "Pyramid"
+      },
+      "PyramidIn": {
+        "properties": {
+          "top": {
+            "items": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Top",
+            "default": []
+          },
+          "heart": {
+            "items": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Heart",
+            "default": []
+          },
+          "base": {
+            "items": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Base",
+            "default": []
+          },
+          "unspecified": {
+            "items": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Unspecified",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PyramidIn"
       },
       "SearchResults": {
         "properties": {

@@ -1,20 +1,8 @@
-from collections.abc import Iterator
-
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
-from app.db import get_session
-from app.main import app
 from app.models import House, Note, Perfume, PerfumeNote
-
-
-@pytest.fixture
-def client(session: Session) -> Iterator[TestClient]:
-    """An API client that reads from the test database."""
-    app.dependency_overrides[get_session] = lambda: session
-    yield TestClient(app)
-    app.dependency_overrides.clear()
 
 
 def add(session: Session, house: House, name: str) -> Perfume:

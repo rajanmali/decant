@@ -7,7 +7,7 @@ from sqlalchemy import ColumnElement, func, or_, select
 from sqlalchemy.orm import Session, joinedload, selectinload
 
 from app.db import get_session
-from app.models import House, Perfume, PerfumeNote
+from app.models import House, Perfume, PerfumeNote, User
 from app.schemas import (
     NoteOut,
     PerfumeDetail,
@@ -16,6 +16,7 @@ from app.schemas import (
     SearchParams,
     SearchResults,
 )
+from app.sessions import OptionalUser
 
 router = APIRouter(prefix="/api/perfumes", tags=["perfumes"])
 
@@ -23,6 +24,12 @@ SessionDep = Annotated[Session, Depends(get_session)]
 
 # How alike a word must be to count as a match: 0 is anything, 1 is identical.
 SIMILARITY_THRESHOLD = 0.4
+
+
+def visible_to(user: User | None) -> ColumnElement[bool]:
+    """The one rule about who sees which perfume. Every query for perfumes must use it."""
+    dataset = Perfume.owner_id.is_(None)
+    return dataset if user is None else or_(dataset, Perfume.owner_id == user.id)
 
 
 def summary(perfume: Perfume) -> PerfumeSummary:
@@ -33,13 +40,16 @@ def summary(perfume: Perfume) -> PerfumeSummary:
         year=perfume.year,
         concentration=perfume.concentration,
         wheel_family=perfume.wheel_family,
+        mine=perfume.owner_id is not None,  # other people's are never loaded
     )
 
 
 @router.get("")
-def search(params: Annotated[SearchParams, Query()], session: SessionDep) -> SearchResults:
+def search(
+    params: Annotated[SearchParams, Query()], session: SessionDep, user: OptionalUser
+) -> SearchResults:
     """Best matches first. With no search text, everything by house and name."""
-    query = select(Perfume).join(Perfume.house)
+    query = select(Perfume).join(Perfume.house).where(visible_to(user))
     order: list[ColumnElement[Any]] = [House.name.asc(), Perfume.name.asc(), Perfume.id.asc()]
 
     if params.q:
@@ -70,19 +80,26 @@ def search(params: Annotated[SearchParams, Query()], session: SessionDep) -> Sea
 
 @router.get("/{perfume_id}", responses={404: {"description": "No such perfume"}})
 def detail(
-    perfume_id: Annotated[int, Path(ge=1, le=2_147_483_647)], session: SessionDep
+    perfume_id: Annotated[int, Path(ge=1, le=2_147_483_647)],
+    session: SessionDep,
+    user: OptionalUser,
 ) -> PerfumeDetail:
-    perfume = session.get(
-        Perfume,
-        perfume_id,
-        options=[
+    perfume = session.scalar(
+        select(Perfume)
+        .where(Perfume.id == perfume_id, visible_to(user))
+        .options(
             joinedload(Perfume.house),
             selectinload(Perfume.notes).joinedload(PerfumeNote.note),
-        ],
+        )
     )
+    # Someone else's perfume gets the same answer as a missing one.
     if perfume is None:
         raise HTTPException(status_code=404, detail="Perfume not found")
+    return full(perfume)
 
+
+def full(perfume: Perfume) -> PerfumeDetail:
+    """Everything about one perfume. The caller has already checked who may see it."""
     pyramid = Pyramid()
     for link in sorted(perfume.notes, key=lambda link: link.note.name):
         note = NoteOut(name=link.note.name, material_family=link.note.material_family)

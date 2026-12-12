@@ -49,20 +49,27 @@ def end(session: Session, value: str | None, response: Response) -> None:
     response.delete_cookie(COOKIE)
 
 
-def current_user(
+def optional_user(
     session: SessionDep, value: Annotated[str | None, Cookie(alias=COOKIE)] = None
-) -> User:
-    """Dependency for any route that needs a signed-in user."""
-    user = None
-    if value:
-        user = session.scalar(
-            select(User)
-            .join(LoginSession)
-            .where(
-                LoginSession.token_hash == hashed(value),
-                LoginSession.expires_at > datetime.now(UTC),
-            )
+) -> User | None:
+    """Dependency for public routes that show a signed-in user a little more."""
+    if not value:
+        return None
+    return session.scalar(
+        select(User)
+        .join(LoginSession)
+        .where(
+            LoginSession.token_hash == hashed(value),
+            LoginSession.expires_at > datetime.now(UTC),
         )
+    )
+
+
+OptionalUser = Annotated[User | None, Depends(optional_user)]
+
+
+def current_user(user: OptionalUser) -> User:
+    """Dependency for any route that needs a signed-in user."""
     if user is None:
         raise HTTPException(status_code=401, detail="Not signed in")
     return user
