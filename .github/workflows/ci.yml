@@ -36,6 +36,20 @@ jobs:
   api:
     name: api
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: decant
+          POSTGRES_PASSWORD: decant
+          POSTGRES_DB: decant
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U decant -d decant"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
     defaults:
       run:
         working-directory: api

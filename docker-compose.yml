@@ -18,10 +18,13 @@ services:
 
   api:
     build: ./api
+    environment:
+      DATABASE_URL: postgresql+psycopg://decant:decant@db:5432/decant
     ports:
       - "127.0.0.1:8000:8000"
     volumes:
       - ./api/app:/app/app
+      - ./api/migrations:/app/migrations
     depends_on:
       db:
         condition: service_healthy

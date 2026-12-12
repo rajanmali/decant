@@ -25,6 +25,8 @@ docker compose up --build     # web :3000, api :8000, PostgreSQL :5432
 docker compose down           # stop (add -v to also delete the database)
 ```
 
+The API applies database migrations when it starts. API tests need the database: `docker compose up -d db`, then `cd api && uv run pytest`.
+
 Rebuild after changing dependencies. Without Docker you need Node 24 (see `.nvmrc`) and [uv](https://docs.astral.sh/uv/).
 
 ```bash
