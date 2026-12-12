@@ -39,7 +39,7 @@ Claude writes the Python. **Rajan reviews every PR that touches `api/` before it
 
 - **Every read and write of user data is scoped to the signed-in user on the server.** Never take a user id from the request.
 - **User-added perfumes are private.** They must not appear in another user's search, pages or API responses.
-- **The wheel is an original design.** Do not copy the artwork, wording or classification data of Michael Edwards' Fragrance Wheel or any retailer's printed material.
+- **The wheel is our own design.** It uses the 14 family names of Michael Edwards' Fragrance Wheel, with a "not affiliated" credit. Do not copy its artwork, logo, text or per-perfume classifications, or any retailer's printed material.
 - **Perfume data comes only from licensed sources.** Do not scrape Fragrantica or any other site. Keep the Scento credit (CC BY 4.0) visible in the app and README.
 - **No bottle photos** unless their licence allows it. Use our own placeholder.
 - **This repo is public.** No secrets, personal contact details or private notes in any file, commit or issue.
