@@ -7,6 +7,10 @@ export type PerfumeSummary = components["schemas"]["PerfumeSummary"];
 export type PerfumeDetail = components["schemas"]["PerfumeDetail"];
 export type Pyramid = components["schemas"]["Pyramid"];
 export type User = components["schemas"]["UserOut"];
+export type CollectionItem = components["schemas"]["CollectionItem"];
+export type MyDetails = components["schemas"]["MyDetails"];
+export type ListName = MyDetails["lists"][number];
+export type Format = NonNullable<MyDetails["format"]>;
 
 const API_URL = process.env.API_URL ?? "http://localhost:8000";
 
@@ -38,6 +42,23 @@ export async function getPerfume(id: string): Promise<PerfumeDetail | null> {
   if (response.status === 404 || response.status === 422) return null;
   if (!response.ok) throw new Error(`Loading the perfume failed with status ${response.status}`);
   return response.json();
+}
+
+// What the signed-in user has saved about a perfume. null when signed out.
+export async function getMyDetails(id: number): Promise<MyDetails | null> {
+  const response = await fetch(`${API_URL}/api/my/perfumes/${id}/details`, await asVisitor());
+  if (response.status === 401) return null;
+  if (!response.ok) throw new Error(`Loading your details failed with status ${response.status}`);
+  return response.json();
+}
+
+// Everything on the user's lists. null when signed out.
+export async function getCollection(): Promise<CollectionItem[] | null> {
+  const response = await fetch(`${API_URL}/api/my/lists`, await asVisitor());
+  if (response.status === 401) return null;
+  if (!response.ok)
+    throw new Error(`Loading your collection failed with status ${response.status}`);
+  return (await response.json()).items;
 }
 
 export async function getUser(session: string): Promise<User | null> {

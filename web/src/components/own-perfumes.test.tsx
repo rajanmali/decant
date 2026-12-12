@@ -12,6 +12,7 @@ vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => ({ value: "abc" }) }),
 }));
 vi.mock("@/lib/navigate", () => ({ loadPage: vi.fn() }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }), notFound: vi.fn() }));
 
 afterEach(() => {
   cleanup();
@@ -118,10 +119,18 @@ test("asks before deleting", async () => {
 });
 
 test("sends the cookie, and marks your own perfume", async () => {
-  const fetch = respondWith(200, mine);
+  const saved = { lists: [], format: null, rating: null, note: null };
+  const fetch = vi
+    .fn()
+    .mockImplementation(async (url: string) =>
+      Response.json(url.endsWith("/details") ? saved : mine),
+    );
+  vi.stubGlobal("fetch", fetch);
   render(await PerfumeDetails({ id: "7" }));
 
   expect(screen.getByText("Added by you. Only you can see it.")).toBeTruthy();
   expect(screen.getByRole("link", { name: "Edit" }).getAttribute("href")).toBe("/perfumes/7/edit");
-  expect(fetch.mock.calls[0][1].headers).toEqual({ cookie: "decant_session=abc" });
+  for (const [, request] of fetch.mock.calls) {
+    expect(request.headers).toEqual({ cookie: "decant_session=abc" });
+  }
 });

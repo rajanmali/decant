@@ -15,6 +15,9 @@ export default async function AccountNav() {
 
   return (
     <>
+      <Link href="/collection" className="mr-auto shrink-0 py-2 underline">
+        Collection
+      </Link>
       <span className="text-muted min-w-0 truncate">{user.display_name ?? user.email}</span>
       <SignOutButton />
     </>

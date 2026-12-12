@@ -32,7 +32,12 @@ const libre: PerfumeDetail = {
 };
 
 function respondWith(body: unknown, status = 200) {
-  const fetch = vi.fn().mockResolvedValue(new Response(JSON.stringify(body), { status }));
+  // The visitor is signed out, so asking for their own details is refused.
+  const fetch = vi.fn(async (url: string) =>
+    url.endsWith("/details")
+      ? new Response(null, { status: 401 })
+      : Response.json(body, { status }),
+  );
   vi.stubGlobal("fetch", fetch);
   return fetch;
 }
@@ -42,6 +47,7 @@ test("shows the perfume, leaving out what it does not have", async () => {
   render(await PerfumeDetails({ id: "1" }));
 
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Libre");
+  expect(screen.getByRole("link", { name: "Sign in" })).toBeTruthy();
   expect(screen.getByText("Eau de Parfum · 2019")).toBeTruthy();
   expect(screen.getByText("Floral, leaning Citrus")).toBeTruthy();
   expect(screen.getByText("spring, summer and autumn")).toBeTruthy();
