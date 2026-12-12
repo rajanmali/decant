@@ -18,6 +18,7 @@ from app.db import Base
 
 LAYERS = ("top", "heart", "base", "unspecified")
 LISTS = ("owned", "wishlist", "liked", "tried")
+FORMATS = ("bottle", "decant", "sample")
 
 
 class House(Base):
@@ -117,6 +118,26 @@ class ListEntry(Base):
     added_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     perfume: Mapped[Perfume] = relationship()
+
+
+class UserPerfume(Base):
+    """What one user says about one perfume. Kept apart from which lists it is on."""
+
+    __tablename__ = "user_perfumes"
+    __table_args__ = (
+        CheckConstraint(f"format IN {FORMATS}", name="format"),
+        CheckConstraint("rating BETWEEN 1 AND 5", name="rating"),
+    )
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    perfume_id: Mapped[int] = mapped_column(
+        ForeignKey("perfumes.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    format: Mapped[str | None] = mapped_column(String(16))
+    rating: Mapped[int | None]
+    note: Mapped[str | None] = mapped_column(Text)
 
 
 class LoginSession(Base):

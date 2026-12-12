@@ -75,6 +75,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/my/perfumes/{perfume_id}/details": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Details */
+        get: operations["read_details_api_my_perfumes__perfume_id__details_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Change Details
+         * @description Change only the fields that were sent. Sending null clears one.
+         */
+        patch: operations["change_details_api_my_perfumes__perfume_id__details_patch"];
+        trace?: never;
+    };
     "/api/auth/google/start": {
         parameters: {
             query?: never;
@@ -262,6 +283,22 @@ export interface components {
             perfume: components["schemas"]["PerfumeSummary"];
             /** Lists */
             lists: ("owned" | "wishlist" | "liked" | "tried")[];
+            /** Format */
+            format?: ("bottle" | "decant" | "sample") | null;
+            /** Rating */
+            rating?: number | null;
+        };
+        /**
+         * DetailsIn
+         * @description A change to what you say about a perfume. Fields left out stay as they are.
+         */
+        DetailsIn: {
+            /** Format */
+            format?: ("bottle" | "decant" | "sample") | null;
+            /** Rating */
+            rating?: number | null;
+            /** Note */
+            note?: string | null;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -283,6 +320,17 @@ export interface components {
              * Format: email
              */
             email: string;
+        };
+        /** MyDetails */
+        MyDetails: {
+            /** Lists */
+            lists: ("owned" | "wishlist" | "liked" | "tried")[];
+            /** Format */
+            format: ("bottle" | "decant" | "sample") | null;
+            /** Rating */
+            rating: number | null;
+            /** Note */
+            note: string | null;
         };
         /** NoteOut */
         NoteOut: {
@@ -595,6 +643,104 @@ export interface operations {
         responses: {
             /** @description Successful Response */
             204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_details_api_my_perfumes__perfume_id__details_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                perfume_id: number;
+            };
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_details_api_my_perfumes__perfume_id__details_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                perfume_id: number;
+            };
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DetailsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

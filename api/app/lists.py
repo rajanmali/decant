@@ -2,15 +2,15 @@
 
 from typing import cast
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from sqlalchemy import delete, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import joinedload
 
-from app.models import LISTS, House, ListEntry, Perfume
+from app.models import LISTS, House, ListEntry, Perfume, UserPerfume
 from app.my_perfumes import PerfumeId
-from app.perfumes import summary, visible_to
-from app.schemas import Collection, CollectionItem, ListName
+from app.perfumes import require_visible, summary, visible_to
+from app.schemas import Collection, CollectionItem, Format, ListName
 from app.sessions import CurrentUser, SessionDep
 
 router = APIRouter(prefix="/api/my/lists", tags=["lists"])
@@ -35,6 +35,11 @@ def collection(user: CurrentUser, session: SessionDep) -> Collection:
             item = CollectionItem(perfume=summary(entry.perfume), lists=[])
             items[entry.perfume_id] = item
         item.lists.append(cast(ListName, entry.list))  # the database allows no other
+    about = session.scalars(select(UserPerfume).where(UserPerfume.user_id == user.id))
+    for details in about:
+        if found := items.get(details.perfume_id):  # rated but on no list: not shown
+            found.format = cast(Format | None, details.format)
+            found.rating = details.rating
     for item in items.values():
         item.lists.sort(key=LISTS.index)
     return Collection(items=list(items.values()))
@@ -45,9 +50,7 @@ def add_to_list(
     list_name: ListName, perfume_id: PerfumeId, user: CurrentUser, session: SessionDep
 ) -> None:
     """Adding twice is not an error, so a double tap does no harm."""
-    visible = select(Perfume.id).where(Perfume.id == perfume_id, visible_to(user))
-    if session.scalar(visible) is None:
-        raise HTTPException(status_code=404, detail="Perfume not found")
+    require_visible(session, user, perfume_id)
     session.execute(
         insert(ListEntry)
         .values(user_id=user.id, perfume_id=perfume_id, list=list_name)

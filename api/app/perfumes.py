@@ -32,6 +32,13 @@ def visible_to(user: User | None) -> ColumnElement[bool]:
     return dataset if user is None else or_(dataset, Perfume.owner_id == user.id)
 
 
+def require_visible(session: Session, user: User, perfume_id: int) -> None:
+    """Stop here unless this user may see the perfume."""
+    query = select(Perfume.id).where(Perfume.id == perfume_id, visible_to(user))
+    if session.scalar(query) is None:
+        raise HTTPException(status_code=404, detail="Perfume not found")
+
+
 def summary(perfume: Perfume) -> PerfumeSummary:
     return PerfumeSummary(
         id=perfume.id,
