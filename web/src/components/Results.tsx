@@ -10,14 +10,19 @@ function Perfume({ perfume }: { perfume: PerfumeSummary }) {
   ].filter(Boolean);
 
   return (
-    <li className="border-line flex items-start justify-between gap-3 border-b py-3">
-      <div className="min-w-0">
-        <h2 className="font-serif text-lg wrap-break-word">{perfume.name}</h2>
-        <p className="text-muted text-sm">{details.join(" · ")}</p>
-      </div>
-      <span className="border-line shrink-0 rounded-full border px-2 py-0.5 text-xs">
-        {perfume.wheel_family}
-      </span>
+    <li className="border-line border-b">
+      {/* The whole row is the link, so it is easy to tap. */}
+      <Link href={`/perfumes/${perfume.id}`} className="group flex justify-between gap-3 py-3">
+        <div className="min-w-0">
+          <h2 className="font-serif text-lg wrap-break-word group-hover:underline">
+            {perfume.name}
+          </h2>
+          <p className="text-muted text-sm">{details.join(" · ")}</p>
+        </div>
+        <span className="border-line shrink-0 self-start rounded-full border px-2 py-0.5 text-xs">
+          {perfume.wheel_family}
+        </span>
+      </Link>
     </li>
   );
 }
