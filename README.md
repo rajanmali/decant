@@ -2,7 +2,7 @@
 
 Track the fragrances you own and want, log what you wear, and see your taste on a scent wheel.
 
-**Status:** setting up. Nothing runs yet. See the [milestones](https://github.com/rajanmali/decant/milestones).
+**Status:** setting up. A placeholder page and an API health check run so far. See the [milestones](https://github.com/rajanmali/decant/milestones).
 
 ## Planned features
 
@@ -15,6 +15,15 @@ Track the fragrances you own and want, log what you wear, and see your taste on 
 ## Stack
 
 Next.js and TypeScript · FastAPI and Python · PostgreSQL · Docker · AWS
+
+## Running it
+
+Needs Node 24 (see `.nvmrc`) and [uv](https://docs.astral.sh/uv/).
+
+```bash
+cd web && npm ci && npm run dev                               # http://localhost:3000
+cd api && uv sync && uv run uvicorn app.main:app --reload     # http://localhost:8000/api/docs
+```
 
 ## Documents
 
