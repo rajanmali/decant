@@ -48,7 +48,7 @@ A perfume can be on several lists, and can be logged without being on any.
 |---|---|
 | `GET /api/perfumes?q=` | Search (PostgreSQL trigram matching) |
 | `GET /api/perfumes/{id}` | Detail with notes |
-| `POST/PATCH/DELETE /api/my/perfumes` | Own entries |
+| `POST/PUT/DELETE /api/my/perfumes` | Own entries |
 | `PUT/DELETE /api/my/lists/{list}/{perfume_id}` | List membership |
 | `PATCH /api/my/perfumes/{id}/details` | Format, rating, note, occasions, override |
 | `GET/POST/DELETE /api/my/wears` | Wear log |
