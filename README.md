@@ -2,7 +2,7 @@
 
 Track the fragrances you own and want, log what you wear, and see your taste on a scent wheel.
 
-**Status:** setting up. A placeholder page and an API health check run so far. See the [milestones](https://github.com/rajanmali/decant/milestones).
+**Status:** v0.1.0. You can search 1,479 perfumes and see each one’s notes pyramid. Sign-in, lists, the wear log and the scent wheel are not built yet, and it is not deployed.
 
 ## Planned features
 
