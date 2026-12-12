@@ -19,6 +19,7 @@ from app.db import Base
 LAYERS = ("top", "heart", "base", "unspecified")
 LISTS = ("owned", "wishlist", "liked", "tried")
 FORMATS = ("bottle", "decant", "sample")
+OCCASIONS = ("work", "weekends", "evenings", "special")
 
 
 class House(Base):
@@ -138,6 +139,21 @@ class UserPerfume(Base):
     format: Mapped[str | None] = mapped_column(String(16))
     rating: Mapped[int | None]
     note: Mapped[str | None] = mapped_column(Text)
+
+
+class OccasionTag(Base):
+    """One occasion a user would wear a perfume for."""
+
+    __tablename__ = "occasion_tags"
+    __table_args__ = (CheckConstraint(f"occasion IN {OCCASIONS}", name="occasion"),)
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    perfume_id: Mapped[int] = mapped_column(
+        ForeignKey("perfumes.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    occasion: Mapped[str] = mapped_column(String(16), primary_key=True)
 
 
 class LoginSession(Base):

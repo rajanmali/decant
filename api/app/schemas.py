@@ -57,6 +57,7 @@ ListName = Literal["owned", "wishlist", "liked", "tried"]
 
 
 Format = Literal["bottle", "decant", "sample"]
+Occasion = Literal["work", "weekends", "evenings", "special"]
 # Several lines are fine. Other control characters are not: PostgreSQL cannot store a null byte.
 NoteText = Annotated[
     str,
@@ -76,6 +77,8 @@ class DetailsIn(BaseModel):
     format: Format | None = None
     rating: int | None = Field(None, ge=1, le=5)
     note: NoteText | None = None
+    # The whole set, not one to add: what is sent replaces what was there.
+    occasions: list[Occasion] | None = Field(None, max_length=4)
 
 
 class MyDetails(BaseModel):
@@ -83,6 +86,7 @@ class MyDetails(BaseModel):
     format: Format | None
     rating: int | None
     note: str | None
+    occasions: list[Occasion]
 
 
 class CollectionItem(BaseModel):
@@ -90,6 +94,7 @@ class CollectionItem(BaseModel):
     lists: list[ListName]
     format: Format | None = None
     rating: int | None = None
+    occasions: list[Occasion] = []
 
 
 class Collection(BaseModel):

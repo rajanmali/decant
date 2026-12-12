@@ -287,6 +287,11 @@ export interface components {
             format?: ("bottle" | "decant" | "sample") | null;
             /** Rating */
             rating?: number | null;
+            /**
+             * Occasions
+             * @default []
+             */
+            occasions: ("work" | "weekends" | "evenings" | "special")[];
         };
         /**
          * DetailsIn
@@ -299,6 +304,8 @@ export interface components {
             rating?: number | null;
             /** Note */
             note?: string | null;
+            /** Occasions */
+            occasions?: ("work" | "weekends" | "evenings" | "special")[] | null;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -331,6 +338,8 @@ export interface components {
             rating: number | null;
             /** Note */
             note: string | null;
+            /** Occasions */
+            occasions: ("work" | "weekends" | "evenings" | "special")[];
         };
         /** NoteOut */
         NoteOut: {

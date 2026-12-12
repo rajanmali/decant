@@ -16,7 +16,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-const nothing: MyDetails = { lists: [], format: null, rating: null, note: null };
+const nothing: MyDetails = { lists: [], format: null, rating: null, note: null, occasions: [] };
 
 function respondWith(status: number, body: unknown = null) {
   const text = body === null ? null : JSON.stringify(body);
@@ -83,6 +83,7 @@ const item: CollectionItem = {
   lists: ["owned", "liked"],
   format: "decant",
   rating: 4,
+  occasions: [],
 };
 
 test("shows one list, with how you own it and the rating", async () => {
