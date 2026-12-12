@@ -1,3 +1,4 @@
+from collections.abc import Callable
 from typing import Any
 
 import pytest
@@ -126,3 +127,60 @@ def test_rejects_bad_input(client: TestClient, session: Session, changes: dict[s
     sign_in(client, session, "a@example.com")
 
     assert add(client, **changes).status_code == 422
+
+
+def change(client: TestClient, perfume_id: int, **changes: Any) -> Any:
+    return client.put(
+        f"/api/my/perfumes/{perfume_id}",
+        json=MINE | changes,
+        headers={"origin": config.app_url()},
+    )
+
+
+def remove(client: TestClient, perfume_id: int) -> Any:
+    return client.delete(f"/api/my/perfumes/{perfume_id}", headers={"origin": config.app_url()})
+
+
+def test_the_owner_can_change_it(client: TestClient, session: Session) -> None:
+    sign_in(client, session, "a@example.com")
+    perfume_id = add(client, pyramid={"top": ["Lemon", "Fig"]}).json()["id"]
+
+    body = change(
+        client, perfume_id, name="Renamed", house="tiny house", pyramid={"top": ["fig"]}
+    ).json()
+
+    assert (body["name"], body["house"]) == ("Renamed", "tiny house")
+    assert [note["name"] for note in body["pyramid"]["top"]] == ["Fig"]
+    assert session.scalars(select(Note.name)).all() == ["Fig"]
+
+
+def test_deleting_removes_what_only_it_used(client: TestClient, session: Session) -> None:
+    session.add(House(name="Creed"))
+    sign_in(client, session, "a@example.com")
+    first = add(client, pyramid={"top": ["Lemon", "Fig"]}).json()["id"]
+    add(client, name="Second", pyramid={"top": ["Fig"]})
+    other = add(client, house="Creed").json()["id"]
+
+    assert remove(client, first).status_code == 204
+    assert remove(client, other).status_code == 204
+
+    assert client.get(f"/api/perfumes/{first}").status_code == 404
+    assert session.scalars(select(Note.name)).all() == ["Fig"]
+    assert set(session.scalars(select(House.name))) == {"Creed", "Tiny House"}
+
+
+@pytest.mark.parametrize("act", [change, remove])
+def test_only_the_owner_can_change_or_delete(
+    client: TestClient, session: Session, act: Callable[[TestClient, int], Any]
+) -> None:
+    dataset = Perfume(name="Aventus", house=House(name="Creed"), family="x", wheel_family="Woods")
+    session.add(dataset)
+    sign_in(client, session, "a@example.com")
+    owned = add(client).json()["id"]
+
+    assert act(client, dataset.id).status_code == 404
+    sign_in(client, session, "b@example.com")
+    assert act(client, owned).status_code == 404
+    client.cookies.clear()
+    assert act(client, owned).status_code == 401
+    assert set(session.scalars(select(Perfume.name))) == {"Aventus", "Corner Shop Oud"}
