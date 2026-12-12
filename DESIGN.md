@@ -40,7 +40,7 @@ The Scento dataset has its own families, so the import translates them. This map
 | Green Leaf | Green |
 | Orchard Fruit | Fruity |
 
-No dataset family maps to **Mossy Woods** or **Aromatic**. The import assigns them from notes (for example oakmoss for Mossy Woods, lavender or sage for Aromatic), and the rule is settled and tested in #7. Spice Route to Floral Amber is the weakest match; review it there.
+No dataset family maps to **Mossy Woods** or **Aromatic**, so notes decide: a Wood & Root perfume with oakmoss or treemoss is Mossy Woods, and a Green Leaf perfume with a herb (lavender, sage, clary sage, rosemary, thyme, basil, artemisia) is Aromatic. The code is `api/app/wheel.py`. Spice Route to Floral Amber is the weakest match.
 
 ### Placing a perfume
 

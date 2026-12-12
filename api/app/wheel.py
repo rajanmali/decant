@@ -1,0 +1,50 @@
+"""The 14 families of the scent wheel, and how dataset families translate to them."""
+
+from collections.abc import Iterable
+
+# In ring order, clockwise.
+FAMILIES = (
+    "Floral", "Soft Floral", "Floral Amber",
+    "Soft Amber", "Amber", "Woody Amber",
+    "Woods", "Mossy Woods", "Dry Woods",
+    "Aromatic", "Citrus", "Water", "Green", "Fruity",
+)  # fmt: skip
+
+FROM_DATASET = {
+    "Petal Garden": "Floral",
+    "White Bloom": "Floral",
+    "Powder Veil": "Soft Floral",
+    "Skin Musk": "Soft Floral",
+    "Spice Route": "Floral Amber",
+    "Velvet Sweet": "Soft Amber",
+    "Amber & Resin": "Amber",
+    "Oud Court": "Woody Amber",
+    "Wood & Root": "Woods",
+    "Smoke & Leather": "Dry Woods",
+    "Sunlit Citrus": "Citrus",
+    "Salt & Mineral": "Water",
+    "Green Leaf": "Green",
+    "Orchard Fruit": "Fruity",
+}
+
+# No dataset family means "Mossy Woods" or "Aromatic", so notes decide.
+MOSSES = {"oakmoss", "treemoss"}
+HERBS = {"lavender", "sage", "clary sage", "rosemary", "thyme", "basil", "artemisia"}
+
+
+def wheel_family(dataset_family: str, notes: Iterable[str]) -> str:
+    """The main wheel family. An unknown dataset family raises KeyError on purpose."""
+    names = {note.lower() for note in notes}
+    if dataset_family == "Wood & Root" and names & MOSSES:
+        return "Mossy Woods"
+    if dataset_family == "Green Leaf" and names & HERBS:
+        return "Aromatic"
+    return FROM_DATASET[dataset_family]
+
+
+def wheel_secondary_family(dataset_secondary: str, primary: str) -> str | None:
+    """The second family, or None when there is none or it adds nothing."""
+    if not dataset_secondary:
+        return None
+    family = FROM_DATASET[dataset_secondary]
+    return None if family == primary else family
