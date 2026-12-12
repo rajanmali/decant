@@ -249,6 +249,53 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/my/wears": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * History
+         * @description This user's wears, newest day first.
+         */
+        get: operations["history_api_my_wears_get"];
+        put?: never;
+        /**
+         * Log Wear
+         * @description Log a perfume for a day.
+         *
+         *     Logging it again for the same day adds no second entry. It fills in the occasion or
+         *     note if one is sent, so "wore today" can be tapped first and described afterwards.
+         */
+        post: operations["log_wear_api_my_wears_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/my/wears/{wear_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove Wear
+         * @description Someone else's entry gets the same answer as a missing one.
+         */
+        delete: operations["remove_wear_api_my_wears__wear_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -504,6 +551,49 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /** Wear */
+        Wear: {
+            /** Id */
+            id: number;
+            perfume: components["schemas"]["PerfumeSummary"];
+            /**
+             * Worn On
+             * Format: date
+             */
+            worn_on: string;
+            /** Occasion */
+            occasion: ("work" | "weekends" | "evenings" | "special") | null;
+            /** Note */
+            note: string | null;
+        };
+        /**
+         * WearIn
+         * @description A day you wore something. The browser sends the date, as only it knows your "today".
+         */
+        WearIn: {
+            /** Perfume Id */
+            perfume_id: number;
+            /**
+             * Worn On
+             * Format: date
+             */
+            worn_on: string;
+            /** Occasion */
+            occasion?: ("work" | "weekends" | "evenings" | "special") | null;
+            /** Note */
+            note?: string | null;
+        };
+        /** Wears */
+        Wears: {
+            /** Items */
+            items: components["schemas"]["Wear"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
         };
     };
     responses: never;
@@ -1146,6 +1236,141 @@ export interface operations {
                 };
             };
             /** @description No such perfume */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    history_api_my_wears_get: {
+        parameters: {
+            query?: {
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Wears"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    log_wear_api_my_wears_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WearIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Wear"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_wear_api_my_wears__wear_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                wear_id: number;
+            };
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
             404: {
                 headers: {
                     [name: string]: unknown;
