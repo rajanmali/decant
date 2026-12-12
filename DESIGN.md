@@ -8,16 +8,39 @@ This is a direction, not a copy of any shop's material.
 
 ## The scent wheel
 
-An original ring of 14 families, using the family names in the Scento dataset. Clockwise, in four groups:
+Our own ring design, using the 14 family names of Michael Edwards' Fragrance Wheel, in the same order. Show the credit "Family names follow Michael Edwards' Fragrance Wheel. Decant is not affiliated." Do not use his artwork, logo or text, and do not copy his classification of any perfume.
+
+Clockwise, in four groups:
 
 | Group | Families, in ring order |
 |---|---|
-| Fresh | Sunlit Citrus, Salt & Mineral, Green Leaf, Orchard Fruit |
-| Floral | Petal Garden, White Bloom, Powder Veil, Skin Musk |
-| Warm | Velvet Sweet, Spice Route, Amber & Resin |
-| Deep | Oud Court, Smoke & Leather, Wood & Root |
+| Floral | Floral, Soft Floral, Floral Amber |
+| Ambery | Soft Amber, Amber, Woody Amber |
+| Woody | Woods, Mossy Woods, Dry Woods |
+| Fresh | Aromatic, Citrus, Water, Green, Fruity |
 
-The order is our first proposal. Adjust it if it reads wrong. Colours are chosen in the wheel issue (#17), checked for contrast and colour blindness.
+Colours are chosen in the wheel issue (#17), checked for contrast and colour blindness.
+
+### Mapping from the dataset
+
+The Scento dataset has its own families, so the import translates them. This mapping is our approximation; a user can override any placement.
+
+| Scento family | Wheel family |
+|---|---|
+| Petal Garden, White Bloom | Floral |
+| Powder Veil, Skin Musk | Soft Floral |
+| Spice Route | Floral Amber |
+| Velvet Sweet | Soft Amber |
+| Amber & Resin | Amber |
+| Oud Court | Woody Amber |
+| Wood & Root | Woods |
+| Smoke & Leather | Dry Woods |
+| Sunlit Citrus | Citrus |
+| Salt & Mineral | Water |
+| Green Leaf | Green |
+| Orchard Fruit | Fruity |
+
+No dataset family maps to **Mossy Woods** or **Aromatic**. The import assigns them from notes (for example oakmoss for Mossy Woods, lavender or sage for Aromatic), and the rule is settled and tested in #7. Spice Route to Floral Amber is the weakest match; review it there.
 
 ### Placing a perfume
 
