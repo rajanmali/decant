@@ -109,6 +109,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/my/lists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Collection
+         * @description Every perfume on any of this user's lists, by house and name.
+         */
+        get: operations["collection_api_my_lists_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/my/lists/{list_name}/{perfume_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Add To List
+         * @description Adding twice is not an error, so a double tap does no harm.
+         */
+        put: operations["add_to_list_api_my_lists__list_name___perfume_id__put"];
+        post?: never;
+        /**
+         * Remove From List
+         * @description Removing what is not there succeeds too. Only this user's own row can match.
+         */
+        delete: operations["remove_from_list_api_my_lists__list_name___perfume_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/my/perfumes": {
         parameters: {
             query?: never;
@@ -208,6 +252,17 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Collection */
+        Collection: {
+            /** Items */
+            items: components["schemas"]["CollectionItem"][];
+        };
+        /** CollectionItem */
+        CollectionItem: {
+            perfume: components["schemas"]["PerfumeSummary"];
+            /** Lists */
+            lists: ("owned" | "wishlist" | "liked" | "tried")[];
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -605,6 +660,129 @@ export interface operations {
                 content: {
                     "application/json": unknown;
                 };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    collection_api_my_lists_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Collection"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_to_list_api_my_lists__list_name___perfume_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                list_name: "owned" | "wishlist" | "liked" | "tried";
+                perfume_id: number;
+            };
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_from_list_api_my_lists__list_name___perfume_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                list_name: "owned" | "wishlist" | "liked" | "tried";
+                perfume_id: number;
+            };
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Validation Error */
             422: {

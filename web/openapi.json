@@ -292,6 +292,204 @@
         }
       }
     },
+    "/api/my/lists": {
+      "get": {
+        "tags": [
+          "lists"
+        ],
+        "summary": "Collection",
+        "description": "Every perfume on any of this user's lists, by house and name.",
+        "operationId": "collection_api_my_lists_get",
+        "parameters": [
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Collection"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/my/lists/{list_name}/{perfume_id}": {
+      "put": {
+        "tags": [
+          "lists"
+        ],
+        "summary": "Add To List",
+        "description": "Adding twice is not an error, so a double tap does no harm.",
+        "operationId": "add_to_list_api_my_lists__list_name___perfume_id__put",
+        "parameters": [
+          {
+            "name": "list_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "owned",
+                "wishlist",
+                "liked",
+                "tried"
+              ],
+              "type": "string",
+              "title": "List Name"
+            }
+          },
+          {
+            "name": "perfume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "title": "Perfume Id"
+            }
+          },
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "lists"
+        ],
+        "summary": "Remove From List",
+        "description": "Removing what is not there succeeds too. Only this user's own row can match.",
+        "operationId": "remove_from_list_api_my_lists__list_name___perfume_id__delete",
+        "parameters": [
+          {
+            "name": "list_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "owned",
+                "wishlist",
+                "liked",
+                "tried"
+              ],
+              "type": "string",
+              "title": "List Name"
+            }
+          },
+          {
+            "name": "perfume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "title": "Perfume Id"
+            }
+          },
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/my/perfumes": {
       "post": {
         "tags": [
@@ -658,6 +856,48 @@
   },
   "components": {
     "schemas": {
+      "Collection": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CollectionItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "Collection"
+      },
+      "CollectionItem": {
+        "properties": {
+          "perfume": {
+            "$ref": "#/components/schemas/PerfumeSummary"
+          },
+          "lists": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "owned",
+                "wishlist",
+                "liked",
+                "tried"
+              ]
+            },
+            "type": "array",
+            "title": "Lists"
+          }
+        },
+        "type": "object",
+        "required": [
+          "perfume",
+          "lists"
+        ],
+        "title": "CollectionItem"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {

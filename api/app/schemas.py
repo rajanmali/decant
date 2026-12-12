@@ -53,6 +53,18 @@ class SearchResults(BaseModel):
     page_size: int
 
 
+ListName = Literal["owned", "wishlist", "liked", "tried"]
+
+
+class CollectionItem(BaseModel):
+    perfume: PerfumeSummary
+    lists: list[ListName]
+
+
+class Collection(BaseModel):
+    items: list[CollectionItem]
+
+
 class NoteOut(BaseModel):
     name: str
     material_family: str | None

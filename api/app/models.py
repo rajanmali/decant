@@ -1,4 +1,4 @@
-"""The tables: the catalogue (houses, perfumes, notes) and sign-in (users, sessions, links)."""
+"""The tables: the catalogue, sign-in (users, sessions, links) and each user's lists."""
 
 from datetime import datetime
 
@@ -17,6 +17,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db import Base
 
 LAYERS = ("top", "heart", "base", "unspecified")
+LISTS = ("owned", "wishlist", "liked", "tried")
 
 
 class House(Base):
@@ -97,6 +98,25 @@ class User(Base):
     display_name: Mapped[str | None] = mapped_column(Text)
     is_demo: Mapped[bool] = mapped_column(default=False, server_default="false")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class ListEntry(Base):
+    """One perfume on one of a user's lists."""
+
+    __tablename__ = "list_entries"
+    __table_args__ = (CheckConstraint(f"list IN {LISTS}", name="list"),)
+
+    # The three together are the key, so a perfume is on a list once or not at all.
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    perfume_id: Mapped[int] = mapped_column(
+        ForeignKey("perfumes.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    list: Mapped[str] = mapped_column(String(16), primary_key=True)
+    added_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    perfume: Mapped[Perfume] = relationship()
 
 
 class LoginSession(Base):
