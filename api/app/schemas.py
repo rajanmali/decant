@@ -56,9 +56,40 @@ class SearchResults(BaseModel):
 ListName = Literal["owned", "wishlist", "liked", "tried"]
 
 
+Format = Literal["bottle", "decant", "sample"]
+# Several lines are fine. Other control characters are not: PostgreSQL cannot store a null byte.
+NoteText = Annotated[
+    str,
+    StringConstraints(
+        strip_whitespace=True,
+        max_length=1000,
+        pattern=r"^[^\x00-\x08\x0b\x0c\x0e-\x1f\x7f]*$",
+    ),
+]
+
+
+class DetailsIn(BaseModel):
+    """A change to what you say about a perfume. Fields left out stay as they are."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    format: Format | None = None
+    rating: int | None = Field(None, ge=1, le=5)
+    note: NoteText | None = None
+
+
+class MyDetails(BaseModel):
+    lists: list[ListName]
+    format: Format | None
+    rating: int | None
+    note: str | None
+
+
 class CollectionItem(BaseModel):
     perfume: PerfumeSummary
     lists: list[ListName]
+    format: Format | None = None
+    rating: int | None = None
 
 
 class Collection(BaseModel):
