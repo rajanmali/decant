@@ -14,3 +14,11 @@ def resend_api_key() -> str:
 
 def email_from() -> str:
     return os.environ.get("EMAIL_FROM", "")
+
+
+def google_client_id() -> str:
+    return os.environ.get("GOOGLE_CLIENT_ID", "")
+
+
+def google_client_secret() -> str:
+    return os.environ.get("GOOGLE_CLIENT_SECRET", "")

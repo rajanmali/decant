@@ -6,9 +6,9 @@ from typing import Annotated
 from fastapi import APIRouter, Cookie, HTTPException, Response
 from sqlalchemy import delete, func, select, update
 
-from app import config, sessions
+from app import accounts, config, sessions
 from app.email import EmailNotSent, send_sign_in_link
-from app.models import LoginToken, User
+from app.models import LoginToken
 from app.schemas import LinkRequest, TokenIn, UserOut
 from app.sessions import CurrentUser, SessionDep
 
@@ -70,10 +70,7 @@ def verify_link(body: TokenIn, response: Response, session: SessionDep) -> UserO
     if email is None:
         raise HTTPException(status_code=400, detail="This link has expired or been used.")
 
-    user = session.scalar(select(User).where(User.email == email))
-    if user is None:
-        user = User(email=email)
-        session.add(user)
+    user = accounts.find_or_create(session, email)
     sessions.start(session, user, response)
     session.commit()
     return UserOut(email=user.email, display_name=user.display_name)
