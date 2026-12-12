@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import NotesPyramid from "@/components/NotesPyramid";
+import OwnActions from "@/components/OwnActions";
 import { getPerfume } from "@/lib/api";
 import { concentrationLabel } from "@/lib/search";
 
@@ -34,6 +35,13 @@ export default async function PerfumeDetails({ id }: { id: string }) {
         </p>
         {release.length > 0 && <p className="text-muted text-sm">{release.join(" · ")}</p>}
       </header>
+
+      {perfume.mine && (
+        <div className="flex flex-col gap-1">
+          <p className="text-muted text-sm">Added by you. Only you can see it.</p>
+          <OwnActions id={perfume.id} />
+        </div>
+      )}
 
       {perfume.description && <p>{perfume.description}</p>}
 

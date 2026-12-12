@@ -3,6 +3,8 @@ import { afterEach, expect, test, vi } from "vitest";
 import type { PerfumeDetail } from "@/lib/api";
 import PerfumeDetails from "./PerfumeDetails";
 
+vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();

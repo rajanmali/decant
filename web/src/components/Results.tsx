@@ -7,6 +7,7 @@ function Perfume({ perfume }: { perfume: PerfumeSummary }) {
     perfume.house,
     perfume.concentration && concentrationLabel(perfume.concentration),
     perfume.year,
+    perfume.mine && "Added by you",
   ].filter(Boolean);
 
   return (
@@ -27,16 +28,27 @@ function Perfume({ perfume }: { perfume: PerfumeSummary }) {
   );
 }
 
+function AddYourOwn({ label }: { label: string }) {
+  return (
+    <Link href="/add" className="self-start py-2 underline">
+      {label}
+    </Link>
+  );
+}
+
 export default async function Results({ q, page }: { q: string; page: number }) {
   const { items, total, page_size } = await searchPerfumes(q, page);
   const pages = Math.ceil(total / page_size);
 
   if (total === 0) {
     return (
-      <p role="status">
-        No perfumes match “{q}”. Check the spelling, or try the house name. The catalogue does not
-        include every house yet.
-      </p>
+      <>
+        <p role="status">
+          No perfumes match “{q}”. Check the spelling, or try the house name. The catalogue does not
+          include every house yet.
+        </p>
+        <AddYourOwn label="Add it yourself" />
+      </>
     );
   }
 
@@ -82,6 +94,7 @@ export default async function Results({ q, page }: { q: string; page: number }) 
           )}
         </nav>
       )}
+      <AddYourOwn label="Not here? Add your own perfume" />
     </>
   );
 }
