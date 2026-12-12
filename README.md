@@ -27,6 +27,8 @@ docker compose down           # stop (add -v to also delete the database)
 
 The API applies database migrations when it starts. API tests need the database: `docker compose up -d db`, then `cd api && uv run pytest`.
 
+After changing an API route or model, run `npm run generate:api` in `web/` and commit the result.
+
 Rebuild after changing dependencies. Without Docker you need Node 24 (see `.nvmrc`) and [uv](https://docs.astral.sh/uv/).
 
 ```bash

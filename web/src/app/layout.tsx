@@ -9,7 +9,21 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {children}
+        {/* The dataset's licence requires this credit. */}
+        <footer className="text-muted mx-auto w-full max-w-xl px-4 py-6 text-xs">
+          Perfume data:{" "}
+          <a href="https://www.scento.com/perfume-database" className="underline">
+            Scento Perfume Database
+          </a>
+          , adapted, under{" "}
+          <a href="https://creativecommons.org/licenses/by/4.0/" className="underline">
+            CC BY 4.0
+          </a>
+          .
+        </footer>
+      </body>
     </html>
   );
 }
