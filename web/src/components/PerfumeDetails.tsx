@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import MyCollection from "@/components/MyCollection";
 import NotesPyramid from "@/components/NotesPyramid";
 import OwnActions from "@/components/OwnActions";
-import { getPerfume } from "@/lib/api";
+import { getMyDetails, getPerfume } from "@/lib/api";
 import { concentrationLabel } from "@/lib/search";
 
 const list = (values: string[]) => new Intl.ListFormat("en-AU").format(values);
@@ -9,6 +11,7 @@ const list = (values: string[]) => new Intl.ListFormat("en-AU").format(values);
 export default async function PerfumeDetails({ id }: { id: string }) {
   const perfume = await getPerfume(id);
   if (!perfume) notFound();
+  const saved = await getMyDetails(perfume.id);
 
   const release = [
     perfume.concentration && concentrationLabel(perfume.concentration),
@@ -41,6 +44,17 @@ export default async function PerfumeDetails({ id }: { id: string }) {
           <p className="text-muted text-sm">Added by you. Only you can see it.</p>
           <OwnActions id={perfume.id} />
         </div>
+      )}
+
+      {saved ? (
+        <MyCollection id={perfume.id} saved={saved} />
+      ) : (
+        <p>
+          <Link href="/sign-in" className="underline">
+            Sign in
+          </Link>{" "}
+          to add this to your collection.
+        </p>
       )}
 
       {perfume.description && <p>{perfume.description}</p>}
