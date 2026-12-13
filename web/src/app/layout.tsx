@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import AccountNav from "@/components/AccountNav";
 import "./globals.css";
@@ -30,6 +31,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             CC BY 4.0
           </a>
           .
+          <Link href="/privacy" className="mt-2 block w-fit py-1 underline">
+            Privacy
+          </Link>
         </footer>
       </body>
     </html>
