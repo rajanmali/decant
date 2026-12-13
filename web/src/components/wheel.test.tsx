@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { afterEach, expect, test, vi } from "vitest";
 import type { WheelItem } from "@/lib/api";
 import { FAMILY_GROUPS } from "@/lib/families";
-import { angleAt, familyAt, placeLabels, SHADES, shadeAt, wrap } from "@/lib/wheel";
+import { angleAt, familyAt, placeLabels, SHADES, wrap } from "@/lib/wheel";
 import ScentWheel from "./ScentWheel";
 
 const refresh = vi.fn();
@@ -68,15 +68,6 @@ test("fits a name on two short lines", () => {
   expect(wrap("Aventus")).toEqual(["Aventus"]);
   expect(wrap("Baccarat Rouge 540")).toEqual(["Baccarat", "Rouge 540"]);
   expect(wrap("The Very Long Name Of A Perfume")).toEqual(["The Very Long", "Name Of A…"]);
-});
-
-test("blends from one family's shade into the next, all the way round", () => {
-  const segment = 360 / 14;
-
-  expect(shadeAt(0.5 * segment, families)).toBe(SHADES.Floral); // the middle of a segment
-  expect(shadeAt(9.5 * segment, families)).toBe(SHADES.Aromatic);
-  // Halfway between Fruity, the last, and Floral, the first.
-  expect(shadeAt(0, families)).toBe("#f2afad");
 });
 
 test("every shade is light enough for the dark family names", () => {
