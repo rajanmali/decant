@@ -119,6 +119,8 @@ def test_limits_links_per_address(client: TestClient, outbox: list[tuple[str, st
     for _ in range(5):
         request_token(client, outbox)
 
+    # From another machine, so it is the limit for this email address that answers.
+    client.headers["x-forwarded-for"] = "203.0.113.9"
     assert client.post("/api/auth/email", json={"email": EMAIL}).status_code == 429
     request_token(client, outbox, "someone.else@example.com")
 
