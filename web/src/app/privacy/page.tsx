@@ -67,6 +67,9 @@ export default function PrivacyPage() {
 
       <Section title="Other services">
         <ul className="list-disc pl-5">
+          <li>
+            Decant runs on Amazon Web Services in Sydney, which holds the database and its backups.
+          </li>
           <li>Sign-in emails are sent by Resend, which receives your email address.</li>
           <li>If you choose Google, Google tells Decant your email address and name.</li>
         </ul>
@@ -77,6 +80,10 @@ export default function PrivacyPage() {
         <p>
           Deleting your account removes everything listed under “What is stored”, straight away. A
           note name you typed stays only if another perfume uses it.
+        </p>
+        <p>
+          The database is backed up every night. Each backup is kept for 14 days, so deleted data
+          can remain in backups for that long.
         </p>
         <Suspense fallback={<p role="status">Loading…</p>}>
           <YourAccount />
