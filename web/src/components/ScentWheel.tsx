@@ -10,14 +10,17 @@ import { FAMILY_GROUPS } from "@/lib/families";
 import { LIST_LABELS } from "@/lib/lists";
 import { SHADES } from "@/lib/wheel";
 
-// One family's shade, or several blended in order.
+// One family's shade, or a stripe for each of several.
 function Swatch({ families }: { families: (keyof typeof SHADES)[] }) {
-  const shades = families.map((family) => SHADES[family]);
+  const width = 100 / families.length;
+  const stripes = families.map(
+    (family, index) => `${SHADES[family]} ${index * width}% ${(index + 1) * width}%`,
+  );
   return (
     <span
       aria-hidden="true"
       className="border-line inline-block size-3 shrink-0 rounded-sm border"
-      style={{ background: `linear-gradient(90deg, ${[shades[0], ...shades].join(", ")})` }}
+      style={{ background: `linear-gradient(90deg, ${stripes.join(", ")})` }}
     />
   );
 }

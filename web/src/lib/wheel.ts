@@ -3,7 +3,7 @@ import type { WheelItem } from "./api";
 import type { Family } from "./families";
 
 // Our own soft shades, one per family. All are light enough for dark text on top.
-// Neighbours look alike on purpose, so family names are always written too.
+// Some neighbours look alike, so family names are always written too.
 export const SHADES: Record<Family, string> = {
   Floral: "#eeabc1",
   "Soft Floral": "#f6cdd8",
@@ -29,21 +29,6 @@ export const familyAt = (angle: number, families: Family[]) =>
 export function angleAt(right: number, down: number): number {
   const degrees = (Math.atan2(right, -down) * 180) / Math.PI;
   return Math.round(degrees + 360) % 360;
-}
-
-// The colour at any angle: a mix of the two family shades whose middles are either side.
-export function shadeAt(angle: number, families: Family[]): string {
-  const position = angle / (360 / families.length) - 0.5;
-  const before = Math.floor(position);
-  const share = position - before;
-  const [from, to] = [before, before + 1].map(
-    (index) => SHADES[families[(index + families.length) % families.length]],
-  );
-  const channel = (colour: string, at: number) => parseInt(colour.slice(at, at + 2), 16);
-  const mixed = [1, 3, 5].map((at) =>
-    Math.round(channel(from, at) * (1 - share) + channel(to, at) * share),
-  );
-  return `#${mixed.map((value) => value.toString(16).padStart(2, "0")).join("")}`;
 }
 
 export const WIDTH = 360;

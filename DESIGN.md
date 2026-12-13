@@ -19,7 +19,7 @@ Clockwise, in four groups:
 | Woody | Woods, Mossy Woods, Dry Woods |
 | Fresh | Aromatic, Citrus, Water, Green, Fruity |
 
-Each family has its own soft shade, and the shades blend into each other around the ring (`web/src/lib/wheel.ts`). Neighbouring shades are alike, so family names are always written as well.
+Each family has its own soft shade, filling its segment as a flat block with no blending (`web/src/lib/wheel.ts`). Some neighbouring shades are alike, so family names are always written as well.
 
 ### Mapping from the dataset
 
