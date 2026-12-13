@@ -36,17 +36,17 @@ def test_an_override_moves_it_for_you_only(client: TestClient, session: Session)
     put(client, "owned", perfume_id)
     [before] = wheel(client)["items"]
 
-    saved = change(client, perfume_id, {"family_override": "Water"}).json()
+    saved = change(client, perfume_id, {"angle_override": 300}).json()
 
-    assert saved["family_override"] == "Water"
+    assert saved["angle_override"] == 300
     [moved] = wheel(client)["items"]
     assert (moved["family"], moved["wheel_secondary_family"]) == ("Water", None)
-    assert moved["angle"] == 295.71  # the middle of Water
+    assert moved["angle"] == 300  # off centre in Water, exactly where it was put
 
-    change(client, perfume_id, {"family_override": None})
+    change(client, perfume_id, {"angle_override": None})
     assert wheel(client)["items"] == [before]
 
-    change(client, perfume_id, {"family_override": "Water"})
+    change(client, perfume_id, {"angle_override": 300})
     sign_in(client, session, "b@example.com")
     put(client, "owned", perfume_id)
     assert wheel(client)["items"] == [before]

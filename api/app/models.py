@@ -15,7 +15,6 @@ from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
-from app.wheel import FAMILIES
 
 LAYERS = ("top", "heart", "base", "unspecified")
 LISTS = ("owned", "wishlist", "liked", "tried")
@@ -129,7 +128,7 @@ class UserPerfume(Base):
     __table_args__ = (
         CheckConstraint(f"format IN {FORMATS}", name="format"),
         CheckConstraint("rating BETWEEN 1 AND 5", name="rating"),
-        CheckConstraint(f"family_override IN {FAMILIES}", name="family_override"),
+        CheckConstraint("angle_override >= 0 AND angle_override < 360", name="angle_override"),
     )
 
     user_id: Mapped[int] = mapped_column(
@@ -141,8 +140,8 @@ class UserPerfume(Base):
     format: Mapped[str | None] = mapped_column(String(16))
     rating: Mapped[int | None]
     note: Mapped[str | None] = mapped_column(Text)
-    # Where this user says it sits on their wheel. Empty means where the data puts it.
-    family_override: Mapped[str | None] = mapped_column(Text)
+    # Where this user has put it on their wheel. Empty means where the data puts it.
+    angle_override: Mapped[float | None]
 
 
 class OccasionTag(Base):

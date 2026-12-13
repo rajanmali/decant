@@ -36,7 +36,7 @@ docker-compose.yml
 | `notes` | name, material_family |
 | `perfume_notes` | perfume, note, layer (top, heart, base, unspecified) |
 | `list_entries` | user, perfume, list (owned, wishlist, liked, tried); unique together |
-| `user_perfumes` | user, perfume, format (bottle, decant, sample), rating, note, family_override |
+| `user_perfumes` | user, perfume, format (bottle, decant, sample), rating, note, angle_override |
 | `occasion_tags` | user, perfume, occasion |
 | `wear_logs` | user, perfume, worn_on, occasion, note |
 

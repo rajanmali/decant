@@ -2,7 +2,9 @@
 
 from typing import Literal
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from app import auth, details, google, lists, my_account, my_perfumes, my_wheel, perfumes, wears
@@ -20,6 +22,17 @@ app.include_router(my_perfumes.router)
 app.include_router(my_wheel.router)
 app.include_router(perfumes.router)
 app.include_router(wears.router)
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid_input(request: Request, error: RequestValidationError) -> JSONResponse:
+    """Say what was wrong without repeating what was sent.
+
+    FastAPI echoes the value by default, and NaN or Infinity cannot be written as JSON,
+    so refusing one crashed with a 500.
+    """
+    detail = [{key: item[key] for key in ("type", "loc", "msg")} for item in error.errors()]
+    return JSONResponse({"detail": detail}, status_code=422)
 
 
 class Health(BaseModel):

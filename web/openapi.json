@@ -1445,32 +1445,18 @@
             ],
             "title": "Occasions"
           },
-          "family_override": {
+          "angle_override": {
             "anyOf": [
               {
-                "type": "string",
-                "enum": [
-                  "Floral",
-                  "Soft Floral",
-                  "Floral Amber",
-                  "Soft Amber",
-                  "Amber",
-                  "Woody Amber",
-                  "Woods",
-                  "Mossy Woods",
-                  "Dry Woods",
-                  "Aromatic",
-                  "Citrus",
-                  "Water",
-                  "Green",
-                  "Fruity"
-                ]
+                "type": "number",
+                "exclusiveMaximum": 360.0,
+                "minimum": 0.0
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Family Override"
+            "title": "Angle Override"
           }
         },
         "additionalProperties": false,
@@ -1586,32 +1572,16 @@
             "type": "array",
             "title": "Occasions"
           },
-          "family_override": {
+          "angle_override": {
             "anyOf": [
               {
-                "type": "string",
-                "enum": [
-                  "Floral",
-                  "Soft Floral",
-                  "Floral Amber",
-                  "Soft Amber",
-                  "Amber",
-                  "Woody Amber",
-                  "Woods",
-                  "Mossy Woods",
-                  "Dry Woods",
-                  "Aromatic",
-                  "Citrus",
-                  "Water",
-                  "Green",
-                  "Fruity"
-                ]
+                "type": "number"
               },
               {
                 "type": "null"
               }
             ],
-            "title": "Family Override"
+            "title": "Angle Override"
           }
         },
         "type": "object",
@@ -1621,7 +1591,7 @@
           "rating",
           "note",
           "occasions",
-          "family_override"
+          "angle_override"
         ],
         "title": "MyDetails"
       },
