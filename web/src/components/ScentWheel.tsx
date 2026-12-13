@@ -27,7 +27,11 @@ function Swatch({ families }: { families: (keyof typeof SHADES)[] }) {
 }
 
 // The wheel, the choice of lists to show on it, and the same perfumes as a list.
-export default function ScentWheel({ families, items }: MyWheel) {
+export default function ScentWheel({
+  families,
+  items,
+  readOnly,
+}: MyWheel & { readOnly?: boolean }) {
   const [lists, setLists] = useState<ListName[]>(["owned"]);
   // Which perfume is being moved, and which "Move" button to give the focus back to.
   const [moving, setMoving] = useState<number | null>(null);
@@ -98,7 +102,7 @@ export default function ScentWheel({ families, items }: MyWheel) {
                         .join(" · ")}
                     </span>
                   </Link>
-                  {moving === perfume.id ? (
+                  {readOnly ? null : moving === perfume.id ? (
                     <PlaceOnWheel
                       id={perfume.id}
                       name={perfume.name}

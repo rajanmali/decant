@@ -7,7 +7,9 @@ import { currentUser } from "@/lib/api";
 export const metadata: Metadata = { title: "Add a perfume · Decant" };
 
 async function AddForm() {
-  if (await currentUser()) return <PerfumeForm />;
+  const user = await currentUser();
+  if (user?.is_demo) return <p>The demo cannot add perfumes.</p>;
+  if (user) return <PerfumeForm />;
   return (
     <p>
       <Link href="/sign-in" className="underline">

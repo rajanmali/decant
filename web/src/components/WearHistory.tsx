@@ -1,10 +1,10 @@
 import Link from "next/link";
 import RemoveWear from "@/components/RemoveWear";
-import { getWears, type Wear } from "@/lib/api";
+import { getWears, isDemo, type Wear } from "@/lib/api";
 import { formatDay } from "@/lib/dates";
 import { OCCASION_LABELS } from "@/lib/lists";
 
-function Entry({ entry }: { entry: Wear }) {
+function Entry({ entry, readOnly }: { entry: Wear; readOnly: boolean }) {
   const { perfume, occasion, note } = entry;
   const details = [perfume.house, occasion && OCCASION_LABELS[occasion]].filter(Boolean);
 
@@ -15,7 +15,9 @@ function Entry({ entry }: { entry: Wear }) {
       </Link>
       <p className="text-muted text-sm">{details.join(" · ")}</p>
       {note && <p className="text-sm wrap-anywhere whitespace-pre-line">{note}</p>}
-      <RemoveWear id={entry.id} name={`${perfume.name}, ${formatDay(entry.worn_on)}`} />
+      {!readOnly && (
+        <RemoveWear id={entry.id} name={`${perfume.name}, ${formatDay(entry.worn_on)}`} />
+      )}
     </li>
   );
 }
@@ -35,6 +37,7 @@ export default async function WearHistory({ page }: { page: number }) {
   }
 
   const { items, total, page_size } = wears;
+  const readOnly = await isDemo();
   const pages = Math.ceil(total / page_size);
 
   if (total === 0) {
@@ -59,7 +62,7 @@ export default async function WearHistory({ page }: { page: number }) {
           <h2 className="border-line border-b pb-1 text-sm font-semibold">{formatDay(day)}</h2>
           <ul>
             {entries.map((entry) => (
-              <Entry key={entry.id} entry={entry} />
+              <Entry key={entry.id} entry={entry} readOnly={readOnly} />
             ))}
           </ul>
         </section>
