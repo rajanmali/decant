@@ -45,8 +45,8 @@ export default function PrivacyPage() {
         <ul className="list-disc pl-5">
           <li>Your email address, and your name if you sign in with Google.</li>
           <li>
-            What you enter: lists, bottle or sample, occasions, ratings, notes, your wear log and
-            any perfumes you add.
+            What you enter: lists, bottle or sample, occasions, ratings, notes, wheel positions,
+            your wear log and any perfumes you add.
           </li>
           <li>There is no password.</li>
         </ul>

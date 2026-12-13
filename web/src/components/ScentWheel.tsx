@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import PlaceOnWheel from "@/components/PlaceOnWheel";
 import Toggle from "@/components/Toggle";
 import Wheel from "@/components/Wheel";
 import type { ListName, MyWheel } from "@/lib/api";
@@ -24,6 +25,9 @@ function Swatch({ families }: { families: (keyof typeof SHADES)[] }) {
 // The wheel, the choice of lists to show on it, and the same perfumes as a list.
 export default function ScentWheel({ families, items }: MyWheel) {
   const [lists, setLists] = useState<ListName[]>(["owned"]);
+  // Which perfume is being moved, and which "Move" button to give the focus back to.
+  const [moving, setMoving] = useState<number | null>(null);
+  const [moved, setMoved] = useState<number | null>(null);
   const shown = items.filter((item) => item.lists.some((list) => lists.includes(list)));
 
   function toggle(list: ListName) {
@@ -72,7 +76,7 @@ export default function ScentWheel({ families, items }: MyWheel) {
               {family}
             </h2>
             <ul>
-              {here.map(({ perfume, wheel_secondary_family, lists: on }) => (
+              {here.map(({ perfume, wheel_secondary_family, lists: on, angle }) => (
                 <li key={perfume.id} className="border-line border-b">
                   <Link href={`/perfumes/${perfume.id}`} className="group block py-3">
                     <span className="font-serif text-lg wrap-break-word group-hover:underline">
@@ -88,6 +92,28 @@ export default function ScentWheel({ families, items }: MyWheel) {
                         .join(" · ")}
                     </span>
                   </Link>
+                  {moving === perfume.id ? (
+                    <PlaceOnWheel
+                      id={perfume.id}
+                      name={perfume.name}
+                      start={angle}
+                      families={families}
+                      onClose={() => {
+                        setMoving(null);
+                        setMoved(perfume.id);
+                      }}
+                    />
+                  ) : (
+                    <button
+                      type="button"
+                      autoFocus={moved === perfume.id}
+                      aria-label={`Move ${perfume.name} on the wheel`}
+                      onClick={() => setMoving(perfume.id)}
+                      className="mb-3 py-1 text-sm underline"
+                    >
+                      Move on wheel
+                    </button>
+                  )}
                 </li>
               ))}
             </ul>

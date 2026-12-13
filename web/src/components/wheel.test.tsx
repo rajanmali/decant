@@ -1,11 +1,18 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { afterEach, expect, test } from "vitest";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, expect, test, vi } from "vitest";
 import type { WheelItem } from "@/lib/api";
 import { FAMILY_GROUPS } from "@/lib/families";
-import { placeLabels, SHADES, shadeAt, wrap } from "@/lib/wheel";
+import { angleAt, familyAt, placeLabels, SHADES, shadeAt, wrap } from "@/lib/wheel";
 import ScentWheel from "./ScentWheel";
 
-afterEach(cleanup);
+const refresh = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  vi.clearAllMocks();
+});
 
 const families = Object.values(FAMILY_GROUPS).flat();
 
@@ -82,4 +89,38 @@ test("every shade is light enough for the dark family names", () => {
   };
   for (const shade of Object.values(SHADES))
     expect((light(shade) + 0.05) / (light("#26221c") + 0.05)).toBeGreaterThan(4.5);
+});
+
+test("reads an angle from where the wheel was touched", () => {
+  expect(angleAt(0, -10)).toBe(0); // straight up
+  expect(angleAt(10, 0)).toBe(90);
+  expect(angleAt(0, 10)).toBe(180);
+  expect(angleAt(-10, 0)).toBe(270);
+  expect(familyAt(0, families)).toBe("Floral");
+  expect(familyAt(300, families)).toBe("Water");
+});
+
+test("moves a perfume and saves where it was put", async () => {
+  const fetch = vi.fn().mockImplementation(async () => new Response("{}", { status: 200 }));
+  vi.stubGlobal("fetch", fetch);
+  render(<ScentWheel families={families} items={[item(1)]} />);
+  const move = () => screen.getByRole("button", { name: "Move Perfume 1 on the wheel" });
+  const saved = () => JSON.parse(fetch.mock.lastCall![1].body);
+
+  fireEvent.click(move());
+  const slider = screen.getByRole("slider");
+  fireEvent.change(slider, { target: { value: "300" } });
+  expect(slider.getAttribute("aria-valuetext")).toBe("Water, 300 degrees");
+  fireEvent.click(screen.getByRole("button", { name: "Move clockwise" }));
+  fireEvent.click(screen.getByRole("button", { name: "Save position" }));
+
+  await waitFor(() => expect(refresh).toHaveBeenCalled());
+  expect(fetch.mock.lastCall![0]).toBe("/api/my/perfumes/1/details");
+  expect(saved()).toEqual({ angle_override: 305 });
+  expect(screen.queryByRole("slider")).toBeNull();
+
+  fireEvent.click(move());
+  fireEvent.click(screen.getByRole("button", { name: "Use the default spot" }));
+  await waitFor(() => expect(screen.queryByRole("slider")).toBeNull());
+  expect(saved()).toEqual({ angle_override: null });
 });
