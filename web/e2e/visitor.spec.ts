@@ -32,7 +32,8 @@ test("sign-in pages and their error messages", async ({ page }) => {
   await expect(page.getByRole("alert").filter({ hasText: "Google" })).toBeVisible();
   await expectAccessible(page);
 
-  // There is no email service in tests, so asking for a link fails.
+  // The failure is faked, so that running this often does not use up the limit on links.
+  await page.route("**/api/auth/email", (route) => route.fulfill({ status: 502 }));
   await page.getByRole("textbox", { name: "Email address" }).fill("someone@example.com");
   await page.getByRole("button", { name: "Email me a sign-in link" }).click();
   await expect(page.getByRole("alert").filter({ hasText: "could not be sent" })).toBeVisible();
