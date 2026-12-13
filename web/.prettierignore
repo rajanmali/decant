@@ -4,3 +4,5 @@ package-lock.json
 AGENTS.md
 openapi.json
 src/lib/api-types.ts
+test-results
+playwright-report
