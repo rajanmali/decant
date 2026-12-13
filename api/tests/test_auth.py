@@ -53,7 +53,7 @@ def test_signs_in_then_out(
     token = request_token(client, outbox, "Person@Example.com")
     response = client.post("/api/auth/email/verify", json={"token": token})
 
-    assert response.json() == {"email": EMAIL, "display_name": None}
+    assert response.json() == {"email": EMAIL, "display_name": None, "is_demo": False}
     cookie = response.headers["set-cookie"].lower()
     assert "httponly" in cookie and "samesite=lax" in cookie
     assert client.get("/api/auth/me").json()["email"] == EMAIL

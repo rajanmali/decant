@@ -11,6 +11,7 @@ Family = Literal[
     "Aromatic", "Citrus", "Water", "Green", "Fruity",
 ]  # fmt: skip
 FAMILIES: tuple[Family, ...] = get_args(Family)
+SEGMENT_DEGREES = 360 / len(FAMILIES)
 
 FROM_DATASET = {
     "Petal Garden": "Floral",
@@ -50,3 +51,25 @@ def wheel_secondary_family(dataset_secondary: str, primary: str) -> str | None:
         return None
     family = FROM_DATASET[dataset_secondary]
     return None if family == primary else family
+
+
+def family_at(angle: float) -> Family:
+    """The family whose segment holds this angle. A boundary belongs to the one after it."""
+    return FAMILIES[int(angle // SEGMENT_DEGREES) % len(FAMILIES)]
+
+
+def wheel_angle(family: str, secondary: str | None) -> float:
+    """Where a perfume sits on the ring, in degrees clockwise from the start of Floral.
+
+    It starts at the middle of its family's segment, and moves a third of the way towards
+    its second family along the shorter arc.
+    """
+    start = FAMILIES.index(family)
+    steps = 0
+    if secondary is not None:
+        half = len(FAMILIES) // 2
+        # How many segments away, from -7 (anticlockwise) to 6 (clockwise).
+        steps = (FAMILIES.index(secondary) - start + half) % len(FAMILIES) - half
+        if abs(steps) == half:  # exactly opposite: neither way is shorter
+            steps = 0
+    return round((start + 0.5 + steps / 3) * SEGMENT_DEGREES % 360, 2)

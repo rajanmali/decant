@@ -18,7 +18,9 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 async function YourAccount() {
-  if (await currentUser()) return <DeleteAccount />;
+  const user = await currentUser();
+  if (user?.is_demo) return <p>The demo account cannot be deleted.</p>;
+  if (user) return <DeleteAccount />;
   return (
     <p>
       <Link href="/sign-in" className="underline">
@@ -45,8 +47,8 @@ export default function PrivacyPage() {
         <ul className="list-disc pl-5">
           <li>Your email address, and your name if you sign in with Google.</li>
           <li>
-            What you enter: lists, bottle or sample, occasions, ratings, notes, your wear log and
-            any perfumes you add.
+            What you enter: lists, bottle or sample, occasions, ratings, notes, wheel positions,
+            your wear log and any perfumes you add.
           </li>
           <li>There is no password.</li>
         </ul>

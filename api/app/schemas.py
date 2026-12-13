@@ -87,6 +87,15 @@ class DetailsIn(BaseModel):
     note: NoteText | None = None
     # The whole set, not one to add: what is sent replaces what was there.
     occasions: list[Occasion] | None = Field(None, max_length=4)
+    # Moves the perfume on your wheel, in degrees clockwise from the start of Floral.
+    # Null puts it back.
+    angle_override: float | None = Field(None, ge=0, lt=360, allow_inf_nan=False)
+
+    @field_validator("angle_override")
+    @classmethod
+    def two_decimals(cls, value: float | None) -> float | None:
+        # Rounding can turn 359.999 into 360, which is the same place as 0.
+        return None if value is None else round(value, 2) % 360
 
 
 class MyDetails(BaseModel):
@@ -95,6 +104,7 @@ class MyDetails(BaseModel):
     rating: int | None
     note: str | None
     occasions: list[Occasion]
+    angle_override: float | None
 
 
 class CollectionItem(BaseModel):
@@ -107,6 +117,22 @@ class CollectionItem(BaseModel):
 
 class Collection(BaseModel):
     items: list[CollectionItem]
+
+
+class WheelItem(BaseModel):
+    perfume: PerfumeSummary
+    # The family it is placed in, which follows your override if you set one.
+    family: Family
+    wheel_secondary_family: str | None
+    lists: list[ListName]
+    # Degrees clockwise from the start of the Floral segment.
+    angle: float
+
+
+class MyWheel(BaseModel):
+    # The 14 families in ring order, so the web app never keeps its own copy of it.
+    families: list[Family]
+    items: list[WheelItem]
 
 
 class WearIn(BaseModel):
@@ -186,6 +212,7 @@ class TokenIn(BaseModel):
 class UserOut(BaseModel):
     email: str
     display_name: str | None
+    is_demo: bool
 
 
 class PyramidIn(BaseModel):

@@ -119,7 +119,14 @@ test("asks before deleting", async () => {
 });
 
 test("sends the cookie, and marks your own perfume", async () => {
-  const saved = { lists: [], format: null, rating: null, note: null, occasions: [] };
+  const saved = {
+    lists: [],
+    format: null,
+    rating: null,
+    note: null,
+    occasions: [],
+    angle_override: null,
+  };
   const fetch = vi
     .fn()
     .mockImplementation(async (url: string) =>

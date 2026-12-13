@@ -1,5 +1,5 @@
-"""What a user says about a perfume: bottle, decant or sample, a rating, a note
-and the occasions it suits.
+"""What a user says about a perfume: bottle, decant or sample, a rating, a note,
+the occasions it suits and where it sits on their wheel.
 
 This works for any perfume they can see, whether or not it is on one of their lists.
 """
@@ -38,6 +38,7 @@ def my_details(session: Session, user: User, perfume_id: int) -> MyDetails:
         rating=saved.rating if saved else None,
         note=saved.note if saved else None,
         occasions=[cast(Occasion, name) for name in sorted(tags, key=OCCASIONS.index)],
+        angle_override=saved.angle_override if saved else None,
     )
 
 

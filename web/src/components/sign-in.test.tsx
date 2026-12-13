@@ -93,7 +93,7 @@ test("the header offers sign in, without asking the API, when there is no cookie
 
 test("the header shows who is signed in", async () => {
   session.value = "secret";
-  respondWith(200, { email: "person@example.com", display_name: null });
+  respondWith(200, { email: "person@example.com", display_name: null, is_demo: false });
   render(await AccountNav());
 
   expect(screen.getByText("person@example.com")).toBeTruthy();

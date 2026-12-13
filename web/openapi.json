@@ -147,6 +147,31 @@
         }
       }
     },
+    "/api/auth/demo": {
+      "post": {
+        "tags": [
+          "sign-in"
+        ],
+        "summary": "Try Demo",
+        "description": "Sign this browser in to the read-only demo account. Nobody has to sign up.",
+        "operationId": "try_demo_api_auth_demo_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
     "/api/auth/signout": {
       "post": {
         "tags": [
@@ -873,6 +898,59 @@
         }
       }
     },
+    "/api/my/wheel": {
+      "get": {
+        "tags": [
+          "wheel"
+        ],
+        "summary": "My Wheel",
+        "description": "Every perfume on any of this user's lists. The page chooses which lists to show.",
+        "operationId": "my_wheel_api_my_wheel_get",
+        "parameters": [
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyWheel"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/perfumes": {
       "get": {
         "tags": [
@@ -1391,6 +1469,19 @@
               }
             ],
             "title": "Occasions"
+          },
+          "angle_override": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMaximum": 360.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Angle Override"
           }
         },
         "additionalProperties": false,
@@ -1505,6 +1596,17 @@
             },
             "type": "array",
             "title": "Occasions"
+          },
+          "angle_override": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Angle Override"
           }
         },
         "type": "object",
@@ -1513,9 +1615,50 @@
           "format",
           "rating",
           "note",
-          "occasions"
+          "occasions",
+          "angle_override"
         ],
         "title": "MyDetails"
+      },
+      "MyWheel": {
+        "properties": {
+          "families": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "Floral",
+                "Soft Floral",
+                "Floral Amber",
+                "Soft Amber",
+                "Amber",
+                "Woody Amber",
+                "Woods",
+                "Mossy Woods",
+                "Dry Woods",
+                "Aromatic",
+                "Citrus",
+                "Water",
+                "Green",
+                "Fruity"
+              ]
+            },
+            "type": "array",
+            "title": "Families"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/WheelItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "families",
+          "items"
+        ],
+        "title": "MyWheel"
       },
       "NoteOut": {
         "properties": {
@@ -1983,12 +2126,17 @@
               }
             ],
             "title": "Display Name"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
           }
         },
         "type": "object",
         "required": [
           "email",
-          "display_name"
+          "display_name",
+          "is_demo"
         ],
         "title": "UserOut"
       },
@@ -2168,6 +2316,70 @@
           "page_size"
         ],
         "title": "Wears"
+      },
+      "WheelItem": {
+        "properties": {
+          "perfume": {
+            "$ref": "#/components/schemas/PerfumeSummary"
+          },
+          "family": {
+            "type": "string",
+            "enum": [
+              "Floral",
+              "Soft Floral",
+              "Floral Amber",
+              "Soft Amber",
+              "Amber",
+              "Woody Amber",
+              "Woods",
+              "Mossy Woods",
+              "Dry Woods",
+              "Aromatic",
+              "Citrus",
+              "Water",
+              "Green",
+              "Fruity"
+            ],
+            "title": "Family"
+          },
+          "wheel_secondary_family": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wheel Secondary Family"
+          },
+          "lists": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "owned",
+                "wishlist",
+                "liked",
+                "tried"
+              ]
+            },
+            "type": "array",
+            "title": "Lists"
+          },
+          "angle": {
+            "type": "number",
+            "title": "Angle"
+          }
+        },
+        "type": "object",
+        "required": [
+          "perfume",
+          "family",
+          "wheel_secondary_family",
+          "lists",
+          "angle"
+        ],
+        "title": "WheelItem"
       }
     }
   }

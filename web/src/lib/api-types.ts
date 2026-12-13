@@ -58,6 +58,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/auth/demo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Try Demo
+         * @description Sign this browser in to the read-only demo account. Nobody has to sign up.
+         */
+        post: operations["try_demo_api_auth_demo_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/auth/signout": {
         parameters: {
             query?: never;
@@ -232,6 +252,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/my/wheel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My Wheel
+         * @description Every perfume on any of this user's lists. The page chooses which lists to show.
+         */
+        get: operations["my_wheel_api_my_wheel_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/perfumes": {
         parameters: {
             query?: never;
@@ -373,6 +413,8 @@ export interface components {
             note?: string | null;
             /** Occasions */
             occasions?: ("work" | "weekends" | "evenings" | "special")[] | null;
+            /** Angle Override */
+            angle_override?: number | null;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -407,6 +449,15 @@ export interface components {
             note: string | null;
             /** Occasions */
             occasions: ("work" | "weekends" | "evenings" | "special")[];
+            /** Angle Override */
+            angle_override: number | null;
+        };
+        /** MyWheel */
+        MyWheel: {
+            /** Families */
+            families: ("Floral" | "Soft Floral" | "Floral Amber" | "Soft Amber" | "Amber" | "Woody Amber" | "Woods" | "Mossy Woods" | "Dry Woods" | "Aromatic" | "Citrus" | "Water" | "Green" | "Fruity")[];
+            /** Items */
+            items: components["schemas"]["WheelItem"][];
         };
         /** NoteOut */
         NoteOut: {
@@ -558,6 +609,8 @@ export interface components {
             email: string;
             /** Display Name */
             display_name: string | null;
+            /** Is Demo */
+            is_demo: boolean;
         };
         /** ValidationError */
         ValidationError: {
@@ -614,6 +667,21 @@ export interface components {
             page: number;
             /** Page Size */
             page_size: number;
+        };
+        /** WheelItem */
+        WheelItem: {
+            perfume: components["schemas"]["PerfumeSummary"];
+            /**
+             * Family
+             * @enum {string}
+             */
+            family: "Floral" | "Soft Floral" | "Floral Amber" | "Soft Amber" | "Amber" | "Woody Amber" | "Woods" | "Mossy Woods" | "Dry Woods" | "Aromatic" | "Citrus" | "Water" | "Green" | "Fruity";
+            /** Wheel Secondary Family */
+            wheel_secondary_family: string | null;
+            /** Lists */
+            lists: ("owned" | "wishlist" | "liked" | "tried")[];
+            /** Angle */
+            angle: number;
         };
     };
     responses: never;
@@ -746,6 +814,33 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
+            };
+        };
+    };
+    try_demo_api_auth_demo_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserOut"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -1218,6 +1313,44 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_wheel_api_my_wheel_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyWheel"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };

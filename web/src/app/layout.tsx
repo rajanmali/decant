@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import AccountNav from "@/components/AccountNav";
+import DemoNotice from "@/components/DemoNotice";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,6 +20,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <AccountNav />
           </Suspense>
         </header>
+        <Suspense>
+          <DemoNotice />
+        </Suspense>
         {children}
         {/* The dataset's licence requires this credit. */}
         <footer className="text-muted mx-auto w-full max-w-xl px-4 py-6 text-xs">

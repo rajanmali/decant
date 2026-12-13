@@ -4,7 +4,7 @@ import LogWear from "@/components/LogWear";
 import MyCollection from "@/components/MyCollection";
 import NotesPyramid from "@/components/NotesPyramid";
 import OwnActions from "@/components/OwnActions";
-import { getMyDetails, getPerfume } from "@/lib/api";
+import { getMyDetails, getPerfume, isDemo } from "@/lib/api";
 import { concentrationLabel } from "@/lib/search";
 
 const list = (values: string[]) => new Intl.ListFormat("en-AU").format(values);
@@ -13,6 +13,7 @@ export default async function PerfumeDetails({ id }: { id: string }) {
   const perfume = await getPerfume(id);
   if (!perfume) notFound();
   const saved = await getMyDetails(perfume.id);
+  const readOnly = await isDemo();
 
   const release = [
     perfume.concentration && concentrationLabel(perfume.concentration),
@@ -48,10 +49,14 @@ export default async function PerfumeDetails({ id }: { id: string }) {
       )}
 
       {saved ? (
-        <>
+        // In the demo the saved choices still show, with every control switched off.
+        <fieldset
+          disabled={readOnly}
+          className="flex min-w-0 flex-col gap-6 [&:disabled_button]:opacity-60"
+        >
           <LogWear id={perfume.id} />
           <MyCollection id={perfume.id} saved={saved} />
-        </>
+        </fieldset>
       ) : (
         <p>
           <Link href="/sign-in" className="underline">

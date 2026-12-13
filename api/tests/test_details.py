@@ -10,7 +10,13 @@ from app.models import OccasionTag
 from tests.test_lists import dataset_perfume, put
 from tests.test_my_perfumes import add, sign_in
 
-EMPTY: dict[str, Any] = {"lists": [], "format": None, "rating": None, "note": None, "occasions": []}
+EMPTY: dict[str, Any] = {
+    "lists": [],
+    "format": None,
+    "rating": None,
+    "note": None,
+    "occasions": [],
+} | {"angle_override": None}
 
 
 def url(perfume_id: int) -> str:
@@ -107,6 +113,9 @@ def test_someone_elses_perfume_is_not_found(client: TestClient, session: Session
         {"occasions": ["gym"]},
         {"occasions": "work"},
         {"occasions": ["work"] * 5},
+        {"angle_override": -1},
+        {"angle_override": 360},
+        {"angle_override": "top"},
         {"user_id": 1},
     ],
 )
@@ -122,3 +131,26 @@ def test_signed_out_is_refused(client: TestClient, method: str) -> None:
     response = client.request(method, url(1), json={}, headers={"origin": config.app_url()})
 
     assert response.status_code == 401
+
+
+@pytest.mark.parametrize("value", ["NaN", "Infinity"])
+def test_an_angle_must_be_a_real_number(client: TestClient, session: Session, value: str) -> None:
+    perfume_id = dataset_perfume(session)
+    sign_in(client, session, "a@example.com")
+
+    # Not valid JSON, but Python's reader accepts it, so the API has to refuse it.
+    response = client.patch(
+        url(perfume_id),
+        content=f'{{"angle_override": {value}}}',
+        headers={"origin": config.app_url(), "content-type": "application/json"},
+    )
+
+    assert response.status_code == 422
+
+
+def test_an_angle_is_kept_to_two_decimals(client: TestClient, session: Session) -> None:
+    perfume_id = dataset_perfume(session)
+    sign_in(client, session, "a@example.com")
+
+    assert change(client, perfume_id, {"angle_override": 12.3456}).json()["angle_override"] == 12.35
+    assert change(client, perfume_id, {"angle_override": 359.999}).json()["angle_override"] == 0
