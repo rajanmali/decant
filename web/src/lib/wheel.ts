@@ -21,6 +21,16 @@ export const SHADES: Record<Family, string> = {
   Fruity: "#f5b298",
 };
 
+// The family whose segment holds this angle, matching the API's own rule.
+export const familyAt = (angle: number, families: Family[]) =>
+  families[Math.floor(angle / (360 / families.length)) % families.length];
+
+// The angle of a point, given how far it is right of and below the middle of the ring.
+export function angleAt(right: number, down: number): number {
+  const degrees = (Math.atan2(right, -down) * 180) / Math.PI;
+  return Math.round(degrees + 360) % 360;
+}
+
 // The colour at any angle: a mix of the two family shades whose middles are either side.
 export function shadeAt(angle: number, families: Family[]): string {
   const position = angle / (360 / families.length) - 0.5;
