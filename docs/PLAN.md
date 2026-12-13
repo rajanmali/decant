@@ -74,11 +74,17 @@ FastAPI owns sign-in, so it is part of the Python work. Email links are sent wit
 
 ## Hosting
 
-Proposed: one small AWS Lightsail instance running Docker Compose (web, api, PostgreSQL) behind Caddy, with nightly database backups to S3. This is meant to stay under US$20 a month; **check current prices before creating anything, and set a billing alert first.** Record the final choice here.
+One small AWS Lightsail instance running Docker Compose (web, api, PostgreSQL) behind Caddy, with nightly database backups to S3. This is meant to stay under US$20 a month; **check current prices before creating anything, and set a billing alert first.** Steps are in [`DEPLOY.md`](./DEPLOY.md).
+
+**AWS account** (set up 13 December 2026, no server yet):
+
+- Uses AWS's newer project-based sign-up, so there are no IAM users. The project is `decant`, with two-factor sign-in.
+- On the Free plan, with US$100 of credits until 13 June 2027. Access ends when the plan does, so **upgrade to the Paid plan before the site goes live**.
+- When upgrading, set a budget alert at US$20. A monthly spend limit pauses the project when reached, so set it well above the expected cost (suggested US$30).
 
 ## Needed from Rajan
 
-- AWS account (#22)
+- Upgrade the AWS account to the Paid plan before going live (#22)
 - Google OAuth client and a Resend API key (#11)
 - House and family for demo perfumes missing from the dataset (#19)
 - DNS record for `decant.rajanmali.com` (#22)

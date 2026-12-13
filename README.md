@@ -2,7 +2,7 @@
 
 Track the fragrances you own and want, log what you wear, and see your taste on a scent wheel.
 
-**Status:** You can search 1,479 perfumes, see each one’s notes pyramid, sign in and add private perfumes of your own. Lists, the wear log and the scent wheel are not built yet, and it is not deployed. See the [milestones](https://github.com/rajanmali/decant/milestones).
+**Status:** You can search 1,479 perfumes, see each one’s notes pyramid, sign in, keep lists, log what you wear and see your collection on a scent wheel. A read-only demo is at `/demo`. It is not deployed yet. See the [milestones](https://github.com/rajanmali/decant/milestones).
 
 ## Planned features
 
@@ -46,6 +46,7 @@ Docker loads the read-only demo account on start; try it at `/demo`. Without Doc
 |---|---|
 | [PRODUCT.md](./PRODUCT.md) | Who it is for and what is in scope |
 | [docs/PLAN.md](./docs/PLAN.md) | Phases, data model, routes, hosting |
+| [docs/DEPLOY.md](./docs/DEPLOY.md) | Putting it on AWS |
 | [DESIGN.md](./DESIGN.md) | Visual direction and the wheel |
 | [SECURITY.md](./SECURITY.md) | Access rules |
 | [AGENTS.md](./AGENTS.md) | Branches, commits, pull requests |
