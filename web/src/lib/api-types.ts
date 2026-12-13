@@ -393,8 +393,8 @@ export interface components {
             note?: string | null;
             /** Occasions */
             occasions?: ("work" | "weekends" | "evenings" | "special")[] | null;
-            /** Family Override */
-            family_override?: ("Floral" | "Soft Floral" | "Floral Amber" | "Soft Amber" | "Amber" | "Woody Amber" | "Woods" | "Mossy Woods" | "Dry Woods" | "Aromatic" | "Citrus" | "Water" | "Green" | "Fruity") | null;
+            /** Angle Override */
+            angle_override?: number | null;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -429,8 +429,8 @@ export interface components {
             note: string | null;
             /** Occasions */
             occasions: ("work" | "weekends" | "evenings" | "special")[];
-            /** Family Override */
-            family_override: ("Floral" | "Soft Floral" | "Floral Amber" | "Soft Amber" | "Amber" | "Woody Amber" | "Woods" | "Mossy Woods" | "Dry Woods" | "Aromatic" | "Citrus" | "Water" | "Green" | "Fruity") | null;
+            /** Angle Override */
+            angle_override: number | null;
         };
         /** MyWheel */
         MyWheel: {

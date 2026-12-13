@@ -22,7 +22,7 @@ const nothing: MyDetails = {
   rating: null,
   note: null,
   occasions: [],
-  family_override: null,
+  angle_override: null,
 };
 
 function respondWith(status: number, body: unknown = null) {

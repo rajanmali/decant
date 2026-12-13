@@ -125,7 +125,7 @@ test("sends the cookie, and marks your own perfume", async () => {
     rating: null,
     note: null,
     occasions: [],
-    family_override: null,
+    angle_override: null,
   };
   const fetch = vi
     .fn()
