@@ -2,7 +2,7 @@
 
 One Amazon Lightsail instance runs `docker-compose.prod.yml`: Caddy (HTTPS) → web → API → PostgreSQL. Only ports 80 and 443 are public.
 
-This is the **bare** deployment: the catalogue and the demo work. Sign-in and backups are not set up yet (see the end).
+This is the **bare** deployment until sign-in is turned on: the catalogue and the demo work.
 
 ## Before creating anything
 
@@ -40,6 +40,37 @@ cd decant
 
 The password is only read when the database is first created; changing it in `.env` later does not change it in PostgreSQL.
 
+## Backups (once)
+
+The database is copied every night to a Lightsail bucket, and each copy is kept for 14 days. The server is allowed into the bucket directly, so there are no access keys to store.
+
+1. In Lightsail → Storage, create a bucket in the same region as the server, on the smallest plan (about US$1 a month; check the price). Keep it **private** and leave versioning off, so old copies really are overwritten.
+2. In the bucket's Permissions, under **Resource access**, attach the instance.
+3. On the server:
+
+```bash
+sudo snap install aws-cli --classic
+cd ~/decant
+echo 'BACKUP_BUCKET=<the bucket name>' >> .env
+./deploy/backup.sh
+echo "17 3 * * * $USER $PWD/deploy/backup.sh 2>&1 | logger -t decant-backup" | sudo tee /etc/cron.d/decant-backup
+```
+
+The last line runs it at 03:17 UTC every night. Its output is in `journalctl -t decant-backup`.
+
+To be told when a night is missed, create a cron monitor in Sentry (schedule `17 3 * * *`, UTC) and add its check-in address, without `?status=...`, to `.env` as `BACKUP_CHECKIN_URL`.
+
+### Restoring
+
+```bash
+aws s3 ls s3://<the bucket name>/db/        # pick a copy by its date
+./deploy/restore.sh db/decant-<n>.dump
+```
+
+The site is down for a few seconds. The database it replaced is kept as `decant_old` until the next restore. A restore brings back anything deleted since the copy was made, including accounts.
+
+Try a restore once after setting up, before sign-in is turned on. A backup that has never been restored is not known to work.
+
 ## Releasing
 
 After a `dev` → `main` PR is merged, on the server: `cd decant && ./deploy/deploy.sh`.
@@ -53,5 +84,5 @@ docker compose -f docker-compose.prod.yml logs --tail 100 caddy web api
 
 ## Not done yet (#22)
 
-- Sign-in: `RESEND_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env`. **Leave them out until backups are in place.**
-- Nightly database backups to S3. Until sign-in is on, the database holds only the dataset and the demo, which are rebuilt on every start.
+- Sign-in: `RESEND_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env`. **Leave them out until backups are running and a restore has been tried.**
+- Error monitoring with Sentry.
