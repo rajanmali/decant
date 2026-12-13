@@ -82,7 +82,9 @@ docker compose -f docker-compose.prod.yml exec api uv run --no-sync python -c \
   "from app import monitoring; import sentry_sdk; monitoring.start(); sentry_sdk.capture_message('Test from the server')"
 ```
 
-A report holds the route, the lines of code and the kind of error. `api/app/monitoring.py` leaves out request bodies, headers, cookies, query strings, variables and error messages.
+The web server uses the same `SENTRY_DSN`, so its errors arrive in the same project.
+
+A report holds the route, the lines of code and the kind of error. `api/app/monitoring.py` and `web/src/lib/monitoring.ts` leave out request bodies, headers, cookies, query strings, variables and error messages.
 
 ## Releasing
 
@@ -98,4 +100,3 @@ docker compose -f docker-compose.prod.yml logs --tail 100 caddy web api
 ## Not done yet (#22)
 
 - Sign-in: `RESEND_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env`. **Leave them out until backups are running and a restore has been tried.**
-- Error reports from the web server.
