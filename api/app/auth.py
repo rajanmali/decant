@@ -1,0 +1,91 @@
+"""Sign-in routes. There are no passwords: a link is emailed instead."""
+
+from datetime import UTC, datetime, timedelta
+from typing import Annotated
+
+from fastapi import APIRouter, Cookie, HTTPException, Response
+from sqlalchemy import delete, func, select, update
+
+from app import accounts, config, sessions
+from app.email import EmailNotSent, send_sign_in_link
+from app.models import LoginToken
+from app.schemas import LinkRequest, TokenIn, UserOut
+from app.sessions import CurrentUser, SessionDep
+
+router = APIRouter(prefix="/api/auth", tags=["sign-in"])
+
+LINK_LIFETIME = timedelta(minutes=15)
+LIMIT_WINDOW = timedelta(minutes=15)
+LINKS_PER_WINDOW = 5
+
+
+@router.post("/email", status_code=202, responses={429: {}, 502: {}})
+def request_link(body: LinkRequest, session: SessionDep) -> None:
+    """Email a sign-in link. The answer is the same whether or not an account exists."""
+    email = body.email.lower()
+    now = datetime.now(UTC)
+
+    session.execute(delete(LoginToken).where(LoginToken.expires_at < now - LIMIT_WINDOW))
+    recent = session.scalar(
+        select(func.count())
+        .select_from(LoginToken)
+        .where(LoginToken.email == email, LoginToken.created_at > now - LIMIT_WINDOW)
+    )
+    if (recent or 0) >= LINKS_PER_WINDOW:
+        raise HTTPException(status_code=429, detail="Too many links requested. Try again later.")
+
+    token = sessions.new_secret()
+    session.add(
+        LoginToken(
+            email=email,
+            token_hash=sessions.hashed(token),
+            created_at=now,
+            expires_at=now + LINK_LIFETIME,
+        )
+    )
+    session.commit()
+
+    # After "#" the token stays in the browser, so it never reaches a server log. The page
+    # behind it needs a button press, so mail scanners that open links do not use it up.
+    try:
+        send_sign_in_link(email, f"{config.app_url()}/sign-in/verify#token={token}")
+    except EmailNotSent:
+        raise HTTPException(status_code=502, detail="The email could not be sent.") from None
+
+
+@router.post("/email/verify", responses={400: {}})
+def verify_link(body: TokenIn, response: Response, session: SessionDep) -> UserOut:
+    now = datetime.now(UTC)
+    # Marking it used and checking it is unused happen in one statement, so it works once.
+    email = session.scalar(
+        update(LoginToken)
+        .where(
+            LoginToken.token_hash == sessions.hashed(body.token),
+            LoginToken.used_at.is_(None),
+            LoginToken.expires_at > now,
+        )
+        .values(used_at=now)
+        .returning(LoginToken.email)
+    )
+    if email is None:
+        raise HTTPException(status_code=400, detail="This link has expired or been used.")
+
+    user = accounts.find_or_create(session, email)
+    sessions.start(session, user, response)
+    session.commit()
+    return UserOut(email=user.email, display_name=user.display_name)
+
+
+@router.get("/me", responses={401: {}})
+def me(user: CurrentUser) -> UserOut:
+    return UserOut(email=user.email, display_name=user.display_name)
+
+
+@router.post("/signout", status_code=204)
+def sign_out(
+    response: Response,
+    session: SessionDep,
+    value: Annotated[str | None, Cookie(alias=sessions.COOKIE)] = None,
+) -> None:
+    sessions.end(session, value, response)
+    session.commit()

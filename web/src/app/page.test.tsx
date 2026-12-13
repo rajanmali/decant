@@ -4,6 +4,8 @@ import Results from "@/components/Results";
 import SearchForm from "@/components/SearchForm";
 import type { SearchResults } from "@/lib/api";
 
+vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
+
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
@@ -23,6 +25,7 @@ const libre = {
   year: null,
   concentration: "eau-de-parfum",
   wheel_family: "Floral",
+  mine: false,
 };
 
 test("the search box is labelled and keeps the current search", () => {

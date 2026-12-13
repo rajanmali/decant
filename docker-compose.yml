@@ -18,6 +18,9 @@ services:
 
   api:
     build: ./api
+    env_file:
+      - path: .env
+        required: false # secrets for sign-in; the catalogue works without them
     environment:
       DATABASE_URL: postgresql+psycopg://decant:decant@db:5432/decant
     ports:

@@ -5,6 +5,874 @@
     "version": "0.1.0"
   },
   "paths": {
+    "/api/auth/email": {
+      "post": {
+        "tags": [
+          "sign-in"
+        ],
+        "summary": "Request Link",
+        "description": "Email a sign-in link. The answer is the same whether or not an account exists.",
+        "operationId": "request_link_api_auth_email_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests"
+          },
+          "502": {
+            "description": "Bad Gateway"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/email/verify": {
+      "post": {
+        "tags": [
+          "sign-in"
+        ],
+        "summary": "Verify Link",
+        "operationId": "verify_link_api_auth_email_verify_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "sign-in"
+        ],
+        "summary": "Me",
+        "operationId": "me_api_auth_me_get",
+        "parameters": [
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/signout": {
+      "post": {
+        "tags": [
+          "sign-in"
+        ],
+        "summary": "Sign Out",
+        "operationId": "sign_out_api_auth_signout_post",
+        "parameters": [
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/my/perfumes/{perfume_id}/details": {
+      "get": {
+        "tags": [
+          "my details"
+        ],
+        "summary": "Read Details",
+        "operationId": "read_details_api_my_perfumes__perfume_id__details_get",
+        "parameters": [
+          {
+            "name": "perfume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "title": "Perfume Id"
+            }
+          },
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "my details"
+        ],
+        "summary": "Change Details",
+        "description": "Change only the fields that were sent. Sending null clears one.",
+        "operationId": "change_details_api_my_perfumes__perfume_id__details_patch",
+        "parameters": [
+          {
+            "name": "perfume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "title": "Perfume Id"
+            }
+          },
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DetailsIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/google/start": {
+      "get": {
+        "tags": [
+          "sign-in"
+        ],
+        "summary": "Start",
+        "operationId": "start_api_auth_google_start_get",
+        "responses": {
+          "303": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/auth/google/callback": {
+      "get": {
+        "tags": [
+          "sign-in"
+        ],
+        "summary": "Callback",
+        "operationId": "callback_api_auth_google_callback_get",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 2048
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Code"
+            }
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 2048
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "State"
+            }
+          },
+          {
+            "name": "decant_google",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Google"
+            }
+          }
+        ],
+        "responses": {
+          "303": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/my/lists": {
+      "get": {
+        "tags": [
+          "lists"
+        ],
+        "summary": "Collection",
+        "description": "Every perfume on any of this user's lists, by house and name.",
+        "operationId": "collection_api_my_lists_get",
+        "parameters": [
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Collection"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/my/lists/{list_name}/{perfume_id}": {
+      "put": {
+        "tags": [
+          "lists"
+        ],
+        "summary": "Add To List",
+        "description": "Adding twice is not an error, so a double tap does no harm.",
+        "operationId": "add_to_list_api_my_lists__list_name___perfume_id__put",
+        "parameters": [
+          {
+            "name": "list_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "owned",
+                "wishlist",
+                "liked",
+                "tried"
+              ],
+              "type": "string",
+              "title": "List Name"
+            }
+          },
+          {
+            "name": "perfume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "title": "Perfume Id"
+            }
+          },
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "lists"
+        ],
+        "summary": "Remove From List",
+        "description": "Removing what is not there succeeds too. Only this user's own row can match.",
+        "operationId": "remove_from_list_api_my_lists__list_name___perfume_id__delete",
+        "parameters": [
+          {
+            "name": "list_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "owned",
+                "wishlist",
+                "liked",
+                "tried"
+              ],
+              "type": "string",
+              "title": "List Name"
+            }
+          },
+          {
+            "name": "perfume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "title": "Perfume Id"
+            }
+          },
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/my/account": {
+      "delete": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Delete Account",
+        "description": "Delete the signed-in user for good. There is no undo.",
+        "operationId": "delete_account_api_my_account_delete",
+        "parameters": [
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/my/perfumes": {
+      "post": {
+        "tags": [
+          "own perfumes"
+        ],
+        "summary": "Add Perfume",
+        "operationId": "add_perfume_api_my_perfumes_post",
+        "parameters": [
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OwnPerfumeIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerfumeDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/my/perfumes/{perfume_id}": {
+      "put": {
+        "tags": [
+          "own perfumes"
+        ],
+        "summary": "Change Perfume",
+        "description": "Replace every field: the edit form always sends the whole perfume.",
+        "operationId": "change_perfume_api_my_perfumes__perfume_id__put",
+        "parameters": [
+          {
+            "name": "perfume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "title": "Perfume Id"
+            }
+          },
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OwnPerfumeIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PerfumeDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "own perfumes"
+        ],
+        "summary": "Remove Perfume",
+        "operationId": "remove_perfume_api_my_perfumes__perfume_id__delete",
+        "parameters": [
+          {
+            "name": "perfume_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "title": "Perfume Id"
+            }
+          },
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/perfumes": {
       "get": {
         "tags": [
@@ -47,6 +915,22 @@
               "minimum": 1,
               "default": 24,
               "title": "Page Size"
+            }
+          },
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
             }
           }
         ],
@@ -92,6 +976,22 @@
               "minimum": 1,
               "title": "Perfume Id"
             }
+          },
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
           }
         ],
         "responses": {
@@ -107,6 +1007,207 @@
           },
           "404": {
             "description": "No such perfume"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/my/wears": {
+      "get": {
+        "tags": [
+          "wear log"
+        ],
+        "summary": "History",
+        "description": "This user's wears, newest day first.",
+        "operationId": "history_api_my_wears_get",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 30,
+              "title": "Page Size"
+            }
+          },
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Wears"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "wear log"
+        ],
+        "summary": "Log Wear",
+        "description": "Log a perfume for a day.\n\nLogging it again for the same day adds no second entry. It fills in the occasion or\nnote if one is sent, so \"wore today\" can be tapped first and described afterwards.",
+        "operationId": "log_wear_api_my_wears_post",
+        "parameters": [
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WearIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Wear"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/my/wears/{wear_id}": {
+      "delete": {
+        "tags": [
+          "wear log"
+        ],
+        "summary": "Remove Wear",
+        "description": "Someone else's entry gets the same answer as a missing one.",
+        "operationId": "remove_wear_api_my_wears__wear_id__delete",
+        "parameters": [
+          {
+            "name": "wear_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 2147483647,
+              "minimum": 1,
+              "title": "Wear Id"
+            }
+          },
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
           },
           "422": {
             "description": "Validation Error",
@@ -143,6 +1244,160 @@
   },
   "components": {
     "schemas": {
+      "Collection": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CollectionItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "Collection"
+      },
+      "CollectionItem": {
+        "properties": {
+          "perfume": {
+            "$ref": "#/components/schemas/PerfumeSummary"
+          },
+          "lists": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "owned",
+                "wishlist",
+                "liked",
+                "tried"
+              ]
+            },
+            "type": "array",
+            "title": "Lists"
+          },
+          "format": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "bottle",
+                  "decant",
+                  "sample"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Format"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "occasions": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "work",
+                "weekends",
+                "evenings",
+                "special"
+              ]
+            },
+            "type": "array",
+            "title": "Occasions",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "perfume",
+          "lists"
+        ],
+        "title": "CollectionItem"
+      },
+      "DetailsIn": {
+        "properties": {
+          "format": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "bottle",
+                  "decant",
+                  "sample"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Format"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 5.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000,
+                "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "occasions": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "work",
+                    "weekends",
+                    "evenings",
+                    "special"
+                  ]
+                },
+                "type": "array",
+                "maxItems": 4
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Occasions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "DetailsIn",
+        "description": "A change to what you say about a perfume. Fields left out stay as they are."
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -170,6 +1425,98 @@
         ],
         "title": "Health"
       },
+      "LinkRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "title": "LinkRequest"
+      },
+      "MyDetails": {
+        "properties": {
+          "lists": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "owned",
+                "wishlist",
+                "liked",
+                "tried"
+              ]
+            },
+            "type": "array",
+            "title": "Lists"
+          },
+          "format": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "bottle",
+                  "decant",
+                  "sample"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Format"
+          },
+          "rating": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rating"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "occasions": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "work",
+                "weekends",
+                "evenings",
+                "special"
+              ]
+            },
+            "type": "array",
+            "title": "Occasions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "lists",
+          "format",
+          "rating",
+          "note",
+          "occasions"
+        ],
+        "title": "MyDetails"
+      },
       "NoteOut": {
         "properties": {
           "name": {
@@ -194,6 +1541,121 @@
           "material_family"
         ],
         "title": "NoteOut"
+      },
+      "OwnPerfumeIn": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+            "title": "Name"
+          },
+          "house": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$",
+            "title": "House"
+          },
+          "wheel_family": {
+            "type": "string",
+            "enum": [
+              "Floral",
+              "Soft Floral",
+              "Floral Amber",
+              "Soft Amber",
+              "Amber",
+              "Woody Amber",
+              "Woods",
+              "Mossy Woods",
+              "Dry Woods",
+              "Aromatic",
+              "Citrus",
+              "Water",
+              "Green",
+              "Fruity"
+            ],
+            "title": "Wheel Family"
+          },
+          "wheel_secondary_family": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Floral",
+                  "Soft Floral",
+                  "Floral Amber",
+                  "Soft Amber",
+                  "Amber",
+                  "Woody Amber",
+                  "Woods",
+                  "Mossy Woods",
+                  "Dry Woods",
+                  "Aromatic",
+                  "Citrus",
+                  "Water",
+                  "Green",
+                  "Fruity"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wheel Secondary Family"
+          },
+          "concentration": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "parfum",
+                  "extrait",
+                  "eau-de-parfum",
+                  "eau-de-toilette",
+                  "eau-de-cologne",
+                  "elixir"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Concentration"
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2100.0,
+                "minimum": 1700.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Year"
+          },
+          "pyramid": {
+            "$ref": "#/components/schemas/PyramidIn",
+            "default": {
+              "top": [],
+              "heart": [],
+              "base": [],
+              "unspecified": []
+            }
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "house",
+          "wheel_family"
+        ],
+        "title": "OwnPerfumeIn",
+        "description": "A perfume a user adds. Only three fields are required, so adding one is quick."
       },
       "PerfumeDetail": {
         "properties": {
@@ -234,6 +1696,10 @@
           "wheel_family": {
             "type": "string",
             "title": "Wheel Family"
+          },
+          "mine": {
+            "type": "boolean",
+            "title": "Mine"
           },
           "house_country": {
             "anyOf": [
@@ -294,6 +1760,7 @@
           "year",
           "concentration",
           "wheel_family",
+          "mine",
           "house_country",
           "wheel_secondary_family",
           "seasons",
@@ -342,6 +1809,10 @@
           "wheel_family": {
             "type": "string",
             "title": "Wheel Family"
+          },
+          "mine": {
+            "type": "boolean",
+            "title": "Mine"
           }
         },
         "type": "object",
@@ -351,7 +1822,8 @@
           "house",
           "year",
           "concentration",
-          "wheel_family"
+          "wheel_family",
+          "mine"
         ],
         "title": "PerfumeSummary"
       },
@@ -393,6 +1865,61 @@
         "type": "object",
         "title": "Pyramid"
       },
+      "PyramidIn": {
+        "properties": {
+          "top": {
+            "items": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Top",
+            "default": []
+          },
+          "heart": {
+            "items": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Heart",
+            "default": []
+          },
+          "base": {
+            "items": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Base",
+            "default": []
+          },
+          "unspecified": {
+            "items": {
+              "type": "string",
+              "maxLength": 60,
+              "minLength": 1,
+              "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Unspecified",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PyramidIn"
+      },
       "SearchResults": {
         "properties": {
           "items": {
@@ -423,6 +1950,47 @@
           "page_size"
         ],
         "title": "SearchResults"
+      },
+      "TokenIn": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Token"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "token"
+        ],
+        "title": "TokenIn"
+      },
+      "UserOut": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "display_name"
+        ],
+        "title": "UserOut"
       },
       "ValidationError": {
         "properties": {
@@ -463,6 +2031,143 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "Wear": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "perfume": {
+            "$ref": "#/components/schemas/PerfumeSummary"
+          },
+          "worn_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Worn On"
+          },
+          "occasion": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "work",
+                  "weekends",
+                  "evenings",
+                  "special"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Occasion"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "perfume",
+          "worn_on",
+          "occasion",
+          "note"
+        ],
+        "title": "Wear"
+      },
+      "WearIn": {
+        "properties": {
+          "perfume_id": {
+            "type": "integer",
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Perfume Id"
+          },
+          "worn_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Worn On"
+          },
+          "occasion": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "work",
+                  "weekends",
+                  "evenings",
+                  "special"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Occasion"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000,
+                "pattern": "^[^\\x00-\\x08\\x0b\\x0c\\x0e-\\x1f\\x7f]*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "perfume_id",
+          "worn_on"
+        ],
+        "title": "WearIn",
+        "description": "A day you wore something. The browser sends the date, as only it knows your \"today\"."
+      },
+      "Wears": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Wear"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total",
+          "page",
+          "page_size"
+        ],
+        "title": "Wears"
       }
     }
   }

@@ -4,6 +4,234 @@
  */
 
 export interface paths {
+    "/api/auth/email": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Request Link
+         * @description Email a sign-in link. The answer is the same whether or not an account exists.
+         */
+        post: operations["request_link_api_auth_email_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/email/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Verify Link */
+        post: operations["verify_link_api_auth_email_verify_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Me */
+        get: operations["me_api_auth_me_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/signout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Sign Out */
+        post: operations["sign_out_api_auth_signout_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/my/perfumes/{perfume_id}/details": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Details */
+        get: operations["read_details_api_my_perfumes__perfume_id__details_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Change Details
+         * @description Change only the fields that were sent. Sending null clears one.
+         */
+        patch: operations["change_details_api_my_perfumes__perfume_id__details_patch"];
+        trace?: never;
+    };
+    "/api/auth/google/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Start */
+        get: operations["start_api_auth_google_start_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/google/callback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Callback */
+        get: operations["callback_api_auth_google_callback_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/my/lists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Collection
+         * @description Every perfume on any of this user's lists, by house and name.
+         */
+        get: operations["collection_api_my_lists_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/my/lists/{list_name}/{perfume_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Add To List
+         * @description Adding twice is not an error, so a double tap does no harm.
+         */
+        put: operations["add_to_list_api_my_lists__list_name___perfume_id__put"];
+        post?: never;
+        /**
+         * Remove From List
+         * @description Removing what is not there succeeds too. Only this user's own row can match.
+         */
+        delete: operations["remove_from_list_api_my_lists__list_name___perfume_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/my/account": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete Account
+         * @description Delete the signed-in user for good. There is no undo.
+         */
+        delete: operations["delete_account_api_my_account_delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/my/perfumes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Perfume */
+        post: operations["add_perfume_api_my_perfumes_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/my/perfumes/{perfume_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Change Perfume
+         * @description Replace every field: the edit form always sends the whole perfume.
+         */
+        put: operations["change_perfume_api_my_perfumes__perfume_id__put"];
+        post?: never;
+        /** Remove Perfume */
+        delete: operations["remove_perfume_api_my_perfumes__perfume_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/perfumes": {
         parameters: {
             query?: never;
@@ -41,6 +269,53 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/my/wears": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * History
+         * @description This user's wears, newest day first.
+         */
+        get: operations["history_api_my_wears_get"];
+        put?: never;
+        /**
+         * Log Wear
+         * @description Log a perfume for a day.
+         *
+         *     Logging it again for the same day adds no second entry. It fills in the occasion or
+         *     note if one is sent, so "wore today" can be tapped first and described afterwards.
+         */
+        post: operations["log_wear_api_my_wears_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/my/wears/{wear_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Remove Wear
+         * @description Someone else's entry gets the same answer as a missing one.
+         */
+        delete: operations["remove_wear_api_my_wears__wear_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -65,6 +340,40 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** Collection */
+        Collection: {
+            /** Items */
+            items: components["schemas"]["CollectionItem"][];
+        };
+        /** CollectionItem */
+        CollectionItem: {
+            perfume: components["schemas"]["PerfumeSummary"];
+            /** Lists */
+            lists: ("owned" | "wishlist" | "liked" | "tried")[];
+            /** Format */
+            format?: ("bottle" | "decant" | "sample") | null;
+            /** Rating */
+            rating?: number | null;
+            /**
+             * Occasions
+             * @default []
+             */
+            occasions: ("work" | "weekends" | "evenings" | "special")[];
+        };
+        /**
+         * DetailsIn
+         * @description A change to what you say about a perfume. Fields left out stay as they are.
+         */
+        DetailsIn: {
+            /** Format */
+            format?: ("bottle" | "decant" | "sample") | null;
+            /** Rating */
+            rating?: number | null;
+            /** Note */
+            note?: string | null;
+            /** Occasions */
+            occasions?: ("work" | "weekends" | "evenings" | "special")[] | null;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -78,12 +387,63 @@ export interface components {
              */
             status: "ok";
         };
+        /** LinkRequest */
+        LinkRequest: {
+            /**
+             * Email
+             * Format: email
+             */
+            email: string;
+        };
+        /** MyDetails */
+        MyDetails: {
+            /** Lists */
+            lists: ("owned" | "wishlist" | "liked" | "tried")[];
+            /** Format */
+            format: ("bottle" | "decant" | "sample") | null;
+            /** Rating */
+            rating: number | null;
+            /** Note */
+            note: string | null;
+            /** Occasions */
+            occasions: ("work" | "weekends" | "evenings" | "special")[];
+        };
         /** NoteOut */
         NoteOut: {
             /** Name */
             name: string;
             /** Material Family */
             material_family: string | null;
+        };
+        /**
+         * OwnPerfumeIn
+         * @description A perfume a user adds. Only three fields are required, so adding one is quick.
+         */
+        OwnPerfumeIn: {
+            /** Name */
+            name: string;
+            /** House */
+            house: string;
+            /**
+             * Wheel Family
+             * @enum {string}
+             */
+            wheel_family: "Floral" | "Soft Floral" | "Floral Amber" | "Soft Amber" | "Amber" | "Woody Amber" | "Woods" | "Mossy Woods" | "Dry Woods" | "Aromatic" | "Citrus" | "Water" | "Green" | "Fruity";
+            /** Wheel Secondary Family */
+            wheel_secondary_family?: ("Floral" | "Soft Floral" | "Floral Amber" | "Soft Amber" | "Amber" | "Woody Amber" | "Woods" | "Mossy Woods" | "Dry Woods" | "Aromatic" | "Citrus" | "Water" | "Green" | "Fruity") | null;
+            /** Concentration */
+            concentration?: ("parfum" | "extrait" | "eau-de-parfum" | "eau-de-toilette" | "eau-de-cologne" | "elixir") | null;
+            /** Year */
+            year?: number | null;
+            /**
+             * @default {
+             *       "top": [],
+             *       "heart": [],
+             *       "base": [],
+             *       "unspecified": []
+             *     }
+             */
+            pyramid: components["schemas"]["PyramidIn"];
         };
         /** PerfumeDetail */
         PerfumeDetail: {
@@ -99,6 +459,8 @@ export interface components {
             concentration: string | null;
             /** Wheel Family */
             wheel_family: string;
+            /** Mine */
+            mine: boolean;
             /** House Country */
             house_country: string | null;
             /** Wheel Secondary Family */
@@ -125,6 +487,8 @@ export interface components {
             concentration: string | null;
             /** Wheel Family */
             wheel_family: string;
+            /** Mine */
+            mine: boolean;
         };
         /** Pyramid */
         Pyramid: {
@@ -149,6 +513,29 @@ export interface components {
              */
             unspecified: components["schemas"]["NoteOut"][];
         };
+        /** PyramidIn */
+        PyramidIn: {
+            /**
+             * Top
+             * @default []
+             */
+            top: string[];
+            /**
+             * Heart
+             * @default []
+             */
+            heart: string[];
+            /**
+             * Base
+             * @default []
+             */
+            base: string[];
+            /**
+             * Unspecified
+             * @default []
+             */
+            unspecified: string[];
+        };
         /** SearchResults */
         SearchResults: {
             /** Items */
@@ -159,6 +546,18 @@ export interface components {
             page: number;
             /** Page Size */
             page_size: number;
+        };
+        /** TokenIn */
+        TokenIn: {
+            /** Token */
+            token: string;
+        };
+        /** UserOut */
+        UserOut: {
+            /** Email */
+            email: string;
+            /** Display Name */
+            display_name: string | null;
         };
         /** ValidationError */
         ValidationError: {
@@ -173,6 +572,49 @@ export interface components {
             /** Context */
             ctx?: Record<string, never>;
         };
+        /** Wear */
+        Wear: {
+            /** Id */
+            id: number;
+            perfume: components["schemas"]["PerfumeSummary"];
+            /**
+             * Worn On
+             * Format: date
+             */
+            worn_on: string;
+            /** Occasion */
+            occasion: ("work" | "weekends" | "evenings" | "special") | null;
+            /** Note */
+            note: string | null;
+        };
+        /**
+         * WearIn
+         * @description A day you wore something. The browser sends the date, as only it knows your "today".
+         */
+        WearIn: {
+            /** Perfume Id */
+            perfume_id: number;
+            /**
+             * Worn On
+             * Format: date
+             */
+            worn_on: string;
+            /** Occasion */
+            occasion?: ("work" | "weekends" | "evenings" | "special") | null;
+            /** Note */
+            note?: string | null;
+        };
+        /** Wears */
+        Wears: {
+            /** Items */
+            items: components["schemas"]["Wear"][];
+            /** Total */
+            total: number;
+            /** Page */
+            page: number;
+            /** Page Size */
+            page_size: number;
+        };
     };
     responses: never;
     parameters: never;
@@ -182,6 +624,616 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    request_link_api_auth_email_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LinkRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bad Gateway */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    verify_link_api_auth_email_verify_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TokenIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserOut"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    me_api_auth_me_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    sign_out_api_auth_signout_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    read_details_api_my_perfumes__perfume_id__details_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                perfume_id: number;
+            };
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_details_api_my_perfumes__perfume_id__details_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                perfume_id: number;
+            };
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DetailsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    start_api_auth_google_start_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    callback_api_auth_google_callback_get: {
+        parameters: {
+            query?: {
+                code?: string | null;
+                state?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                decant_google?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            303: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    collection_api_my_lists_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Collection"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_to_list_api_my_lists__list_name___perfume_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                list_name: "owned" | "wishlist" | "liked" | "tried";
+                perfume_id: number;
+            };
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_from_list_api_my_lists__list_name___perfume_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                list_name: "owned" | "wishlist" | "liked" | "tried";
+                perfume_id: number;
+            };
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    delete_account_api_my_account_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    add_perfume_api_my_perfumes_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnPerfumeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerfumeDetail"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    change_perfume_api_my_perfumes__perfume_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                perfume_id: number;
+            };
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnPerfumeIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PerfumeDetail"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_perfume_api_my_perfumes__perfume_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                perfume_id: number;
+            };
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     search_api_perfumes_get: {
         parameters: {
             query?: {
@@ -191,7 +1243,9 @@ export interface operations {
             };
             header?: never;
             path?: never;
-            cookie?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
         };
         requestBody?: never;
         responses: {
@@ -222,7 +1276,9 @@ export interface operations {
             path: {
                 perfume_id: number;
             };
-            cookie?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
         };
         requestBody?: never;
         responses: {
@@ -236,6 +1292,141 @@ export interface operations {
                 };
             };
             /** @description No such perfume */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    history_api_my_wears_get: {
+        parameters: {
+            query?: {
+                page?: number;
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Wears"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    log_wear_api_my_wears_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WearIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Wear"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    remove_wear_api_my_wears__wear_id__delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                wear_id: number;
+            };
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
             404: {
                 headers: {
                     [name: string]: unknown;

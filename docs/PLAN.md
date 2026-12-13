@@ -31,8 +31,8 @@ docker-compose.yml
 | `users` | email, display_name, is_demo |
 | `sessions` | user, hashed id, expiry |
 | `login_tokens` | email, hashed token, expiry, used_at |
-| `houses` | name, country |
-| `perfumes` | name, house, year, concentration, family, secondary_family, wheel_family, wheel_secondary_family, seasons, times_of_day, description, source (`scento` or `user`), owner (only for `user`) |
+| `houses` | name, country, owner (only for a house a user typed) |
+| `perfumes` | name, house, year, concentration, family, secondary_family, wheel_family, wheel_secondary_family, seasons, times_of_day, description, owner (empty for dataset perfumes) |
 | `notes` | name, material_family |
 | `perfume_notes` | perfume, note, layer (top, heart, base, unspecified) |
 | `list_entries` | user, perfume, list (owned, wishlist, liked, tried); unique together |
@@ -48,8 +48,10 @@ A perfume can be on several lists, and can be logged without being on any.
 |---|---|
 | `GET /api/perfumes?q=` | Search (PostgreSQL trigram matching) |
 | `GET /api/perfumes/{id}` | Detail with notes |
-| `POST/PATCH/DELETE /api/my/perfumes` | Own entries |
+| `POST/PUT/DELETE /api/my/perfumes` | Own entries |
+| `GET /api/my/lists` | Your collection |
 | `PUT/DELETE /api/my/lists/{list}/{perfume_id}` | List membership |
+| `GET /api/my/perfumes/{id}/details` | Your lists, format, rating and note for one perfume |
 | `PATCH /api/my/perfumes/{id}/details` | Format, rating, note, occasions, override |
 | `GET/POST/DELETE /api/my/wears` | Wear log |
 | `GET /api/my/wheel` | Placement data |

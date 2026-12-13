@@ -2,7 +2,7 @@
 
 Track the fragrances you own and want, log what you wear, and see your taste on a scent wheel.
 
-**Status:** v0.1.0. You can search 1,479 perfumes and see each one’s notes pyramid. Sign-in, lists, the wear log and the scent wheel are not built yet, and it is not deployed. See the [milestones](https://github.com/rajanmali/decant/milestones).
+**Status:** You can search 1,479 perfumes, see each one’s notes pyramid, sign in and add private perfumes of your own. Lists, the wear log and the scent wheel are not built yet, and it is not deployed. See the [milestones](https://github.com/rajanmali/decant/milestones).
 
 ## Planned features
 
@@ -26,6 +26,8 @@ docker compose down           # stop (add -v to also delete the database)
 ```
 
 The API applies database migrations when it starts. API tests need the database: `docker compose up -d db`, then `cd api && uv run pytest`.
+
+Sign-in needs a `.env` (copy `.env.example`) with a [Resend](https://resend.com) key. Without it the catalogue still works.
 
 After changing an API route or model, run `npm run generate:api` in `web/` and commit the result.
 

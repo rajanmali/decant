@@ -1,6 +1,10 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import LogWear from "@/components/LogWear";
+import MyCollection from "@/components/MyCollection";
 import NotesPyramid from "@/components/NotesPyramid";
-import { getPerfume } from "@/lib/api";
+import OwnActions from "@/components/OwnActions";
+import { getMyDetails, getPerfume } from "@/lib/api";
 import { concentrationLabel } from "@/lib/search";
 
 const list = (values: string[]) => new Intl.ListFormat("en-AU").format(values);
@@ -8,6 +12,7 @@ const list = (values: string[]) => new Intl.ListFormat("en-AU").format(values);
 export default async function PerfumeDetails({ id }: { id: string }) {
   const perfume = await getPerfume(id);
   if (!perfume) notFound();
+  const saved = await getMyDetails(perfume.id);
 
   const release = [
     perfume.concentration && concentrationLabel(perfume.concentration),
@@ -34,6 +39,27 @@ export default async function PerfumeDetails({ id }: { id: string }) {
         </p>
         {release.length > 0 && <p className="text-muted text-sm">{release.join(" · ")}</p>}
       </header>
+
+      {perfume.mine && (
+        <div className="flex flex-col gap-1">
+          <p className="text-muted text-sm">Added by you. Only you can see it.</p>
+          <OwnActions id={perfume.id} />
+        </div>
+      )}
+
+      {saved ? (
+        <>
+          <LogWear id={perfume.id} />
+          <MyCollection id={perfume.id} saved={saved} />
+        </>
+      ) : (
+        <p>
+          <Link href="/sign-in" className="underline">
+            Sign in
+          </Link>{" "}
+          to add this to your collection.
+        </p>
+      )}
 
       {perfume.description && <p>{perfume.description}</p>}
 

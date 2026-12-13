@@ -1,19 +1,39 @@
-"""The catalogue tables: houses, perfumes, notes and which notes each perfume has."""
+"""The tables: the catalogue, sign-in (users, sessions, links) and each user's lists."""
 
-from sqlalchemy import CheckConstraint, ForeignKey, String, Text
+from datetime import date, datetime
+
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+)
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
 
 LAYERS = ("top", "heart", "base", "unspecified")
+LISTS = ("owned", "wishlist", "liked", "tried")
+FORMATS = ("bottle", "decant", "sample")
+OCCASIONS = ("work", "weekends", "evenings", "special")
 
 
 class House(Base):
     __tablename__ = "houses"
+    # One name once in the dataset, and once per user. Without the second part of this,
+    # PostgreSQL would treat every empty owner as different and allow duplicates.
+    __table_args__ = (UniqueConstraint("name", "owner_id", postgresql_nulls_not_distinct=True),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    name: Mapped[str] = mapped_column(Text, unique=True)
+    name: Mapped[str] = mapped_column(Text)
+    # Empty for dataset houses. A house a user typed is theirs alone.
+    owner_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
     country: Mapped[str | None] = mapped_column(Text)
 
     perfumes: Mapped[list["Perfume"]] = relationship(back_populates="house")
@@ -26,6 +46,10 @@ class Perfume(Base):
     # The dataset's own id, so importing twice updates rows instead of duplicating them.
     external_id: Mapped[str | None] = mapped_column(Text, unique=True)
     house_id: Mapped[int] = mapped_column(ForeignKey("houses.id"), index=True)
+    # Empty for dataset perfumes. Otherwise only this user may see it.
+    owner_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), index=True
+    )
     name: Mapped[str] = mapped_column(Text)
     year: Mapped[int | None]
     concentration: Mapped[str | None] = mapped_column(Text)
@@ -66,3 +90,113 @@ class PerfumeNote(Base):
 
     perfume: Mapped[Perfume] = relationship(back_populates="notes")
     note: Mapped[Note] = relationship()
+
+
+class User(Base):
+    __tablename__ = "users"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(Text, unique=True)  # stored lower-cased
+    display_name: Mapped[str | None] = mapped_column(Text)
+    is_demo: Mapped[bool] = mapped_column(default=False, server_default="false")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class ListEntry(Base):
+    """One perfume on one of a user's lists."""
+
+    __tablename__ = "list_entries"
+    __table_args__ = (CheckConstraint(f"list IN {LISTS}", name="list"),)
+
+    # The three together are the key, so a perfume is on a list once or not at all.
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    perfume_id: Mapped[int] = mapped_column(
+        ForeignKey("perfumes.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    list: Mapped[str] = mapped_column(String(16), primary_key=True)
+    added_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+    perfume: Mapped[Perfume] = relationship()
+
+
+class UserPerfume(Base):
+    """What one user says about one perfume. Kept apart from which lists it is on."""
+
+    __tablename__ = "user_perfumes"
+    __table_args__ = (
+        CheckConstraint(f"format IN {FORMATS}", name="format"),
+        CheckConstraint("rating BETWEEN 1 AND 5", name="rating"),
+    )
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    perfume_id: Mapped[int] = mapped_column(
+        ForeignKey("perfumes.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    format: Mapped[str | None] = mapped_column(String(16))
+    rating: Mapped[int | None]
+    note: Mapped[str | None] = mapped_column(Text)
+
+
+class OccasionTag(Base):
+    """One occasion a user would wear a perfume for."""
+
+    __tablename__ = "occasion_tags"
+    __table_args__ = (CheckConstraint(f"occasion IN {OCCASIONS}", name="occasion"),)
+
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    perfume_id: Mapped[int] = mapped_column(
+        ForeignKey("perfumes.id", ondelete="CASCADE"), primary_key=True, index=True
+    )
+    occasion: Mapped[str] = mapped_column(String(16), primary_key=True)
+
+
+class WearLog(Base):
+    """A day on which a user wore a perfume."""
+
+    __tablename__ = "wear_logs"
+    __table_args__ = (
+        # One entry per perfume per day, so a double tap cannot log it twice.
+        UniqueConstraint("user_id", "perfume_id", "worn_on"),
+        CheckConstraint(f"occasion IN {OCCASIONS}", name="occasion"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    perfume_id: Mapped[int] = mapped_column(
+        ForeignKey("perfumes.id", ondelete="CASCADE"), index=True
+    )
+    worn_on: Mapped[date]
+    occasion: Mapped[str | None] = mapped_column(String(16))
+    note: Mapped[str | None] = mapped_column(Text)
+
+    perfume: Mapped[Perfume] = relationship()
+
+
+class LoginSession(Base):
+    """One signed-in browser. Only a hash of the cookie is kept."""
+
+    __tablename__ = "sessions"
+
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+    user: Mapped[User] = relationship()
+
+
+class LoginToken(Base):
+    """One emailed sign-in link."""
+
+    __tablename__ = "login_tokens"
+
+    token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
+    email: Mapped[str] = mapped_column(Text, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

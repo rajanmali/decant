@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import AccountNav from "@/components/AccountNav";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,6 +13,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
+        <header className="mx-auto flex min-h-12 w-full max-w-xl items-center justify-end gap-3 px-4 pt-2 text-sm">
+          {/* Who is signed in depends on the request, so it streams in after the page. */}
+          <Suspense>
+            <AccountNav />
+          </Suspense>
+        </header>
         {children}
         {/* The dataset's licence requires this credit. */}
         <footer className="text-muted mx-auto w-full max-w-xl px-4 py-6 text-xs">
@@ -22,6 +31,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             CC BY 4.0
           </a>
           .
+          <Link href="/privacy" className="mt-2 block w-fit py-1 underline">
+            Privacy
+          </Link>
         </footer>
       </body>
     </html>
