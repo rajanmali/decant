@@ -10,7 +10,13 @@ from app.models import OccasionTag
 from tests.test_lists import dataset_perfume, put
 from tests.test_my_perfumes import add, sign_in
 
-EMPTY: dict[str, Any] = {"lists": [], "format": None, "rating": None, "note": None, "occasions": []}
+EMPTY: dict[str, Any] = {
+    "lists": [],
+    "format": None,
+    "rating": None,
+    "note": None,
+    "occasions": [],
+} | {"family_override": None}
 
 
 def url(perfume_id: int) -> str:
@@ -107,6 +113,7 @@ def test_someone_elses_perfume_is_not_found(client: TestClient, session: Session
         {"occasions": ["gym"]},
         {"occasions": "work"},
         {"occasions": ["work"] * 5},
+        {"family_override": "Gourmand"},
         {"user_id": 1},
     ],
 )

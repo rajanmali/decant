@@ -20,6 +20,7 @@ function item(id: number, changes: Partial<WheelItem> = {}): WheelItem {
       wheel_family: "Woods",
       mine: false,
     },
+    family: "Woods",
     wheel_secondary_family: null,
     lists: ["owned"],
     angle: 167.14,

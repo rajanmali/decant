@@ -4,7 +4,8 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
 from app.wheel import FAMILIES
-from tests.test_lists import put
+from tests.test_details import change
+from tests.test_lists import dataset_perfume, put
 from tests.test_my_perfumes import add, sign_in
 
 
@@ -27,6 +28,28 @@ def test_listed_perfumes_are_placed(client: TestClient, session: Session) -> Non
     assert item["lists"] == ["owned", "tried"]
     assert item["wheel_secondary_family"] == "Dry Woods"
     assert item["angle"] == 184.29  # middle of Woods (167.14), then two thirds of a segment on
+
+
+def test_an_override_moves_it_for_you_only(client: TestClient, session: Session) -> None:
+    perfume_id = dataset_perfume(session)  # a dataset perfume, which everyone can list
+    sign_in(client, session, "a@example.com")
+    put(client, "owned", perfume_id)
+    [before] = wheel(client)["items"]
+
+    saved = change(client, perfume_id, {"family_override": "Water"}).json()
+
+    assert saved["family_override"] == "Water"
+    [moved] = wheel(client)["items"]
+    assert (moved["family"], moved["wheel_secondary_family"]) == ("Water", None)
+    assert moved["angle"] == 295.71  # the middle of Water
+
+    change(client, perfume_id, {"family_override": None})
+    assert wheel(client)["items"] == [before]
+
+    change(client, perfume_id, {"family_override": "Water"})
+    sign_in(client, session, "b@example.com")
+    put(client, "owned", perfume_id)
+    assert wheel(client)["items"] == [before]
 
 
 def test_the_wheel_is_private(client: TestClient, session: Session) -> None:

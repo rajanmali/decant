@@ -1,5 +1,5 @@
-"""What a user says about a perfume: bottle, decant or sample, a rating, a note
-and the occasions it suits.
+"""What a user says about a perfume: bottle, decant or sample, a rating, a note,
+the occasions it suits and where it sits on their wheel.
 
 This works for any perfume they can see, whether or not it is on one of their lists.
 """
@@ -16,6 +16,7 @@ from app.my_perfumes import PerfumeId
 from app.perfumes import require_visible
 from app.schemas import DetailsIn, Format, ListName, MyDetails, Occasion
 from app.sessions import CurrentUser, SessionDep
+from app.wheel import Family
 
 router = APIRouter(prefix="/api/my/perfumes", tags=["my details"])
 
@@ -38,6 +39,7 @@ def my_details(session: Session, user: User, perfume_id: int) -> MyDetails:
         rating=saved.rating if saved else None,
         note=saved.note if saved else None,
         occasions=[cast(Occasion, name) for name in sorted(tags, key=OCCASIONS.index)],
+        family_override=cast(Family | None, saved.family_override) if saved else None,
     )
 
 
