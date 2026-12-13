@@ -1,5 +1,5 @@
 // Server-side calls to the FastAPI app. Types come from its OpenAPI schema.
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import type { components } from "./api-types";
 
 export type SearchResults = components["schemas"]["SearchResults"];
@@ -33,9 +33,16 @@ async function asVisitor(): Promise<RequestInit> {
   return session ? { headers: cookieHeader(session) } : {};
 }
 
-export async function searchPerfumes(q: string, page: number): Promise<SearchResults> {
+// null means this visitor has searched too often for now.
+export async function searchPerfumes(q: string, page: number): Promise<SearchResults | null> {
   const query = new URLSearchParams({ q, page: String(page) });
-  const response = await fetch(`${API_URL}/api/perfumes?${query}`, await asVisitor());
+  const init = new Headers((await asVisitor()).headers);
+  // The API limits searches per visitor. Without their address, every page rendered here
+  // would count against one shared allowance.
+  const forwardedFor = (await headers()).get("x-forwarded-for");
+  if (forwardedFor) init.set("x-forwarded-for", forwardedFor);
+  const response = await fetch(`${API_URL}/api/perfumes?${query}`, { headers: init });
+  if (response.status === 429) return null;
   if (!response.ok) throw new Error(`Search failed with status ${response.status}`);
   return response.json();
 }
