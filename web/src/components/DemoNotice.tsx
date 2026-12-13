@@ -4,12 +4,15 @@ import { isDemo } from "@/lib/api";
 export default async function DemoNotice() {
   if (!(await isDemo())) return null;
   return (
-    <p className="border-line border-b px-4 py-2 text-center text-sm">
-      This is a demo, so nothing can be changed.{" "}
-      <Link href="/sign-in" className="underline">
-        Sign in
-      </Link>{" "}
-      to keep your own.
-    </p>
+    // A landmark, so screen reader users moving between regions do not skip past it.
+    <aside aria-label="About the demo">
+      <p className="border-line border-b px-4 py-2 text-center text-sm">
+        This is a demo, so nothing can be changed.{" "}
+        <Link href="/sign-in" className="underline">
+          Sign in
+        </Link>{" "}
+        to keep your own.
+      </p>
+    </aside>
   );
 }
