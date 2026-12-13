@@ -74,7 +74,7 @@ FastAPI owns sign-in, so it is part of the Python work. Email links are sent wit
 
 ## Hosting
 
-Proposed: one small AWS Lightsail instance running Docker Compose (web, api, PostgreSQL) behind Caddy, with nightly database backups to S3. This is meant to stay under US$20 a month; **check current prices before creating anything, and set a billing alert first.** Record the final choice here.
+One small AWS Lightsail instance running Docker Compose (web, api, PostgreSQL) behind Caddy, with nightly database backups to S3. This is meant to stay under US$20 a month; **check current prices before creating anything, and set a billing alert first.** Steps are in [`DEPLOY.md`](./DEPLOY.md).
 
 **AWS account** (set up 13 December 2026, no server yet):
 
