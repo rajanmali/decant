@@ -29,6 +29,14 @@ The API applies database migrations when it starts. API tests need the database:
 
 Sign-in needs a `.env` (copy `.env.example`) with a [Resend](https://resend.com) key. Without it the catalogue still works.
 
+Browser tests (search, the demo, signing in, keeping a collection) run the built app against a real database and check each screen with [axe](https://github.com/dequelabs/axe-core). They use their own ports and database, so your data is left alone:
+
+```bash
+docker compose up -d db
+cd web && npx playwright install chromium   # once
+npm run test:e2e
+```
+
 After changing an API route or model, run `npm run generate:api` in `web/` and commit the result.
 
 **After pulling or switching branches, run `docker compose up --build -d` again.** Code reloads while the containers run, but new migrations and dependencies only apply when they restart. A `column ... does not exist` error in the API logs means this step was missed. Without Docker you need Node 24 (see `.nvmrc`) and [uv](https://docs.astral.sh/uv/).
