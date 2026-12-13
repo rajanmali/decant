@@ -10,6 +10,8 @@ export type User = components["schemas"]["UserOut"];
 export type CollectionItem = components["schemas"]["CollectionItem"];
 export type MyDetails = components["schemas"]["MyDetails"];
 export type Wear = components["schemas"]["Wear"];
+export type MyWheel = components["schemas"]["MyWheel"];
+export type WheelItem = components["schemas"]["WheelItem"];
 export type Wears = components["schemas"]["Wears"];
 export type WearIn = components["schemas"]["WearIn"];
 export type ListName = MyDetails["lists"][number];
@@ -63,6 +65,14 @@ export async function getCollection(): Promise<CollectionItem[] | null> {
   if (!response.ok)
     throw new Error(`Loading your collection failed with status ${response.status}`);
   return (await response.json()).items;
+}
+
+// Where each listed perfume sits on the wheel. null when signed out.
+export async function getWheel(): Promise<MyWheel | null> {
+  const response = await fetch(`${API_URL}/api/my/wheel`, await asVisitor());
+  if (response.status === 401) return null;
+  if (!response.ok) throw new Error(`Loading your wheel failed with status ${response.status}`);
+  return response.json();
 }
 
 // What the user has worn, newest first. null when signed out.

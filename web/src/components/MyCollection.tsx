@@ -1,30 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { type FormEvent, type ReactNode, useRef, useState } from "react";
+import { type FormEvent, useRef, useState } from "react";
+import Toggle from "@/components/Toggle";
 import type { Format, ListName, MyDetails, Occasion } from "@/lib/api";
 import { FORMAT_LABELS, LIST_LABELS, OCCASION_LABELS } from "@/lib/lists";
 
 type Change = Partial<Pick<MyDetails, "format" | "rating" | "note" | "occasions">>;
-
-// A button that is either on or off. The tick means colour is not the only sign.
-function Toggle({ on, onClick, children }: ToggleProps) {
-  return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={onClick}
-      className={`border-line rounded-full border px-4 py-2 text-sm ${
-        on ? "bg-foreground text-background" : "bg-white"
-      }`}
-    >
-      {on && <span aria-hidden="true">✓ </span>}
-      {children}
-    </button>
-  );
-}
-
-type ToggleProps = { on: boolean; onClick: () => void; children: ReactNode };
 
 // The lists, bottle or sample, occasions, rating and note for one perfume. Each tap saves straight away.
 export default function MyCollection({ id, saved }: { id: number; saved: MyDetails }) {
