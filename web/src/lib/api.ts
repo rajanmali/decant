@@ -93,3 +93,6 @@ export async function currentUser(): Promise<User | null> {
   const session = (await cookies()).get(SESSION_COOKIE)?.value;
   return session ? getUser(session) : null;
 }
+
+// The demo account is read only, so pages leave out what would change it.
+export const isDemo = async () => (await currentUser())?.is_demo === true;

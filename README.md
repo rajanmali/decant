@@ -38,7 +38,7 @@ cd web && npm ci && npm run dev                               # http://localhost
 cd api && uv sync && uv run uvicorn app.main:app --reload     # http://localhost:8000/api/docs
 ```
 
-Docker loads the read-only demo account on start. Without Docker, run `uv run python -m app.demo` after the importer.
+Docker loads the read-only demo account on start; try it at `/demo`. Without Docker, run `uv run python -m app.demo` after the importer.
 
 ## Documents
 

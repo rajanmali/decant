@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import ScentWheel from "@/components/ScentWheel";
-import { getWheel } from "@/lib/api";
+import { getWheel, isDemo } from "@/lib/api";
 
 export const metadata: Metadata = { title: "Your scent wheel · Decant" };
 
@@ -20,7 +20,7 @@ async function YourWheel() {
     );
   }
 
-  return <ScentWheel {...wheel} />;
+  return <ScentWheel {...wheel} readOnly={await isDemo()} />;
 }
 
 export default function ProfilePage() {

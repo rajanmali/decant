@@ -18,7 +18,9 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 async function YourAccount() {
-  if (await currentUser()) return <DeleteAccount />;
+  const user = await currentUser();
+  if (user?.is_demo) return <p>The demo account cannot be deleted.</p>;
+  if (user) return <DeleteAccount />;
   return (
     <p>
       <Link href="/sign-in" className="underline">

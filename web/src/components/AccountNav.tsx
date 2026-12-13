@@ -7,9 +7,14 @@ export default async function AccountNav() {
 
   if (!user) {
     return (
-      <Link href="/sign-in" className="py-2 underline">
-        Sign in
-      </Link>
+      <>
+        <Link href="/demo" className="py-2 underline">
+          Try the demo
+        </Link>
+        <Link href="/sign-in" className="py-2 underline">
+          Sign in
+        </Link>
+      </>
     );
   }
 

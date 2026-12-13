@@ -1,9 +1,11 @@
 import Link from "next/link";
 import WoreToday from "@/components/WoreToday";
-import { type CollectionItem, getCollection, type ListName } from "@/lib/api";
+import { type CollectionItem, getCollection, isDemo, type ListName } from "@/lib/api";
 import { FORMAT_LABELS, LIST_LABELS, OCCASION_LABELS, stars } from "@/lib/lists";
 
-function Item({ item, list }: { item: CollectionItem; list: ListName }) {
+type ItemProps = { item: CollectionItem; list: ListName; readOnly: boolean };
+
+function Item({ item, list, readOnly }: ItemProps) {
   const { perfume, format, rating, occasions } = item;
   const details = [
     perfume.house,
@@ -27,7 +29,7 @@ function Item({ item, list }: { item: CollectionItem; list: ListName }) {
           </span>
         )}
       </Link>
-      {list === "owned" && (
+      {list === "owned" && !readOnly && (
         <div className="pb-3">
           <WoreToday id={perfume.id} name={perfume.name} />
         </div>
@@ -52,6 +54,7 @@ export default async function Collection({ list }: { list: ListName }) {
   }
 
   const shown = items.filter((item) => item.lists.includes(list));
+  const readOnly = await isDemo();
 
   return (
     <>
@@ -70,7 +73,7 @@ export default async function Collection({ list }: { list: ListName }) {
       {shown.length > 0 ? (
         <ul>
           {shown.map((item) => (
-            <Item key={item.perfume.id} item={item} list={list} />
+            <Item key={item.perfume.id} item={item} list={list} readOnly={readOnly} />
           ))}
         </ul>
       ) : (
