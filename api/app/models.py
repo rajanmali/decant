@@ -1,6 +1,6 @@
 """The tables: the catalogue, sign-in (users, sessions, links) and each user's lists."""
 
-from datetime import datetime
+from datetime import date, datetime
 
 from sqlalchemy import (
     CheckConstraint,
@@ -154,6 +154,28 @@ class OccasionTag(Base):
         ForeignKey("perfumes.id", ondelete="CASCADE"), primary_key=True, index=True
     )
     occasion: Mapped[str] = mapped_column(String(16), primary_key=True)
+
+
+class WearLog(Base):
+    """A day on which a user wore a perfume."""
+
+    __tablename__ = "wear_logs"
+    __table_args__ = (
+        # One entry per perfume per day, so a double tap cannot log it twice.
+        UniqueConstraint("user_id", "perfume_id", "worn_on"),
+        CheckConstraint(f"occasion IN {OCCASIONS}", name="occasion"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    perfume_id: Mapped[int] = mapped_column(
+        ForeignKey("perfumes.id", ondelete="CASCADE"), index=True
+    )
+    worn_on: Mapped[date]
+    occasion: Mapped[str | None] = mapped_column(String(16))
+    note: Mapped[str | None] = mapped_column(Text)
+
+    perfume: Mapped[Perfume] = relationship()
 
 
 class LoginSession(Base):

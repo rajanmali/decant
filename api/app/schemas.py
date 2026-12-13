@@ -1,8 +1,16 @@
 """The shapes of API requests and responses."""
 
+from datetime import UTC, date, datetime, timedelta
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, StringConstraints
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    EmailStr,
+    Field,
+    StringConstraints,
+    field_validator,
+)
 
 from app.wheel import Family
 
@@ -99,6 +107,47 @@ class CollectionItem(BaseModel):
 
 class Collection(BaseModel):
     items: list[CollectionItem]
+
+
+class WearIn(BaseModel):
+    """A day you wore something. The browser sends the date, as only it knows your "today"."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    perfume_id: int = Field(ge=1, le=2_147_483_647)
+    worn_on: date = Field(ge=date(1900, 1, 1))
+    occasion: Occasion | None = None
+    note: NoteText | None = None
+
+    @field_validator("worn_on")
+    @classmethod
+    def not_in_the_future(cls, value: date) -> date:
+        # Some time zones are already on tomorrow by the server's clock, so allow one day.
+        if value > datetime.now(UTC).date() + timedelta(days=1):
+            raise ValueError("cannot be in the future")
+        return value
+
+
+class Wear(BaseModel):
+    id: int
+    perfume: PerfumeSummary
+    worn_on: date
+    occasion: Occasion | None
+    note: str | None
+
+
+class Wears(BaseModel):
+    items: list[Wear]
+    total: int
+    page: int
+    page_size: int
+
+
+class PageParams(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    page: int = Field(1, ge=1, le=1000)
+    page_size: int = Field(30, ge=1, le=100)
 
 
 class NoteOut(BaseModel):
