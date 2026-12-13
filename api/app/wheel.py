@@ -53,6 +53,11 @@ def wheel_secondary_family(dataset_secondary: str, primary: str) -> str | None:
     return None if family == primary else family
 
 
+def family_at(angle: float) -> Family:
+    """The family whose segment holds this angle. A boundary belongs to the one after it."""
+    return FAMILIES[int(angle // SEGMENT_DEGREES) % len(FAMILIES)]
+
+
 def wheel_angle(family: str, secondary: str | None) -> float:
     """Where a perfume sits on the ring, in degrees clockwise from the start of Floral.
 

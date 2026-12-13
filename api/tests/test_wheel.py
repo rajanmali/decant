@@ -3,6 +3,7 @@ import pytest
 from app.wheel import (
     FAMILIES,
     FROM_DATASET,
+    family_at,
     wheel_angle,
     wheel_family,
     wheel_secondary_family,
@@ -53,3 +54,17 @@ def test_angle_leans_towards_the_second_family(
 ) -> None:
     expected = segments * 360 / 14 % 360
     assert wheel_angle(family, secondary) == pytest.approx(expected, abs=0.01)
+
+
+@pytest.mark.parametrize(
+    ("angle", "expected"),
+    [
+        (0, "Floral"),
+        (25.7, "Floral"),
+        (25.72, "Soft Floral"),
+        (295.71, "Water"),
+        (359.99, "Fruity"),
+    ],
+)
+def test_family_at_an_angle(angle: float, expected: str) -> None:
+    assert family_at(angle) == expected

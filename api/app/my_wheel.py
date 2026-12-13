@@ -10,7 +10,7 @@ from app.models import LISTS, House, ListEntry, Perfume, UserPerfume
 from app.perfumes import summary, visible_to
 from app.schemas import ListName, MyWheel, WheelItem
 from app.sessions import CurrentUser, SessionDep
-from app.wheel import FAMILIES, Family, wheel_angle
+from app.wheel import FAMILIES, Family, family_at, wheel_angle
 
 router = APIRouter(prefix="/api/my/wheel", tags=["wheel"])
 
@@ -27,27 +27,31 @@ def my_wheel(user: CurrentUser, session: SessionDep) -> MyWheel:
         .order_by(House.name, Perfume.name, Perfume.id)
     )
     moved = session.execute(
-        select(UserPerfume.perfume_id, UserPerfume.family_override).where(
-            UserPerfume.user_id == user.id, UserPerfume.family_override.is_not(None)
+        select(UserPerfume.perfume_id, UserPerfume.angle_override).where(
+            UserPerfume.user_id == user.id, UserPerfume.angle_override.is_not(None)
         )
     )
-    overrides = {perfume_id: family for perfume_id, family in moved}
+    overrides = {perfume_id: angle for perfume_id, angle in moved}
     # One row per perfume and list comes back; group them into one item per perfume.
     items: dict[int, WheelItem] = {}
     for entry in entries:
         item = items.get(entry.perfume_id)
         if item is None:
             perfume = entry.perfume
-            override = overrides.get(perfume.id)
-            family = override or perfume.wheel_family
-            # An override says exactly where it goes, so there is no leaning after that.
-            secondary = None if override else perfume.wheel_secondary_family
+            angle = overrides.get(perfume.id)
+            if angle is None:
+                family = cast(Family, perfume.wheel_family)
+                secondary = perfume.wheel_secondary_family
+                angle = wheel_angle(family, secondary)
+            else:
+                # The user chose the spot, so there is no leaning to describe.
+                family, secondary = family_at(angle), None
             item = WheelItem(
                 perfume=summary(perfume),
-                family=cast(Family, family),
+                family=family,
                 wheel_secondary_family=secondary,
                 lists=[],
-                angle=wheel_angle(family, secondary),
+                angle=angle,
             )
             items[entry.perfume_id] = item
         item.lists.append(cast(ListName, entry.list))  # the database allows no other
