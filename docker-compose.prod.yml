@@ -25,6 +25,7 @@ services:
     restart: unless-stopped
     environment:
       API_URL: http://api:8000
+      SENTRY_DSN: ${SENTRY_DSN:-} # error reports; empty sends none
     depends_on:
       api:
         condition: service_healthy
