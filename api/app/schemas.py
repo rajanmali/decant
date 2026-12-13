@@ -39,7 +39,8 @@ class SearchParams(BaseModel):
 
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    q: str = Field("", max_length=100)
+    # No control characters: PostgreSQL cannot compare text holding a null byte.
+    q: str = Field("", max_length=100, pattern=r"^[^\x00-\x1f\x7f]*$")
     page: int = Field(1, ge=1, le=1000)
     page_size: int = Field(24, ge=1, le=50)
 

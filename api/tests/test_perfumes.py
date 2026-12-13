@@ -94,3 +94,8 @@ def test_shows_one_perfume_with_its_pyramid(client: TestClient, session: Session
 @pytest.mark.parametrize(("perfume_id", "status"), [("999999", 404), ("0", 422), ("abc", 422)])
 def test_handles_unknown_ids(client: TestClient, perfume_id: str, status: int) -> None:
     assert client.get(f"/api/perfumes/{perfume_id}").status_code == status
+
+
+@pytest.mark.parametrize("q", ["\x00", "aven\x00tus", "aven\x1ftus"])
+def test_refuses_control_characters(client: TestClient, q: str) -> None:
+    assert client.get("/api/perfumes", params={"q": q}).status_code == 422
