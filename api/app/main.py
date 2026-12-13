@@ -5,7 +5,7 @@ from typing import Literal
 from fastapi import FastAPI
 from pydantic import BaseModel
 
-from app import auth, details, google, lists, my_account, my_perfumes, perfumes, wears
+from app import auth, details, google, lists, my_account, my_perfumes, my_wheel, perfumes, wears
 from app.csrf import require_own_origin
 
 # Everything lives under /api so the web app can forward one path prefix here.
@@ -17,6 +17,7 @@ app.include_router(google.router)
 app.include_router(lists.router)
 app.include_router(my_account.router)
 app.include_router(my_perfumes.router)
+app.include_router(my_wheel.router)
 app.include_router(perfumes.router)
 app.include_router(wears.router)
 

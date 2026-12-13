@@ -109,6 +109,20 @@ class Collection(BaseModel):
     items: list[CollectionItem]
 
 
+class WheelItem(BaseModel):
+    perfume: PerfumeSummary
+    wheel_secondary_family: str | None
+    lists: list[ListName]
+    # Degrees clockwise from the start of the Floral segment.
+    angle: float
+
+
+class MyWheel(BaseModel):
+    # The 14 families in ring order, so the web app never keeps its own copy of it.
+    families: list[Family]
+    items: list[WheelItem]
+
+
 class WearIn(BaseModel):
     """A day you wore something. The browser sends the date, as only it knows your "today"."""
 

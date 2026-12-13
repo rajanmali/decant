@@ -873,6 +873,59 @@
         }
       }
     },
+    "/api/my/wheel": {
+      "get": {
+        "tags": [
+          "wheel"
+        ],
+        "summary": "My Wheel",
+        "description": "Every perfume on any of this user's lists. The page chooses which lists to show.",
+        "operationId": "my_wheel_api_my_wheel_get",
+        "parameters": [
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyWheel"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/perfumes": {
       "get": {
         "tags": [
@@ -1516,6 +1569,46 @@
           "occasions"
         ],
         "title": "MyDetails"
+      },
+      "MyWheel": {
+        "properties": {
+          "families": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "Floral",
+                "Soft Floral",
+                "Floral Amber",
+                "Soft Amber",
+                "Amber",
+                "Woody Amber",
+                "Woods",
+                "Mossy Woods",
+                "Dry Woods",
+                "Aromatic",
+                "Citrus",
+                "Water",
+                "Green",
+                "Fruity"
+              ]
+            },
+            "type": "array",
+            "title": "Families"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/WheelItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "families",
+          "items"
+        ],
+        "title": "MyWheel"
       },
       "NoteOut": {
         "properties": {
@@ -2168,6 +2261,49 @@
           "page_size"
         ],
         "title": "Wears"
+      },
+      "WheelItem": {
+        "properties": {
+          "perfume": {
+            "$ref": "#/components/schemas/PerfumeSummary"
+          },
+          "wheel_secondary_family": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wheel Secondary Family"
+          },
+          "lists": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "owned",
+                "wishlist",
+                "liked",
+                "tried"
+              ]
+            },
+            "type": "array",
+            "title": "Lists"
+          },
+          "angle": {
+            "type": "number",
+            "title": "Angle"
+          }
+        },
+        "type": "object",
+        "required": [
+          "perfume",
+          "wheel_secondary_family",
+          "lists",
+          "angle"
+        ],
+        "title": "WheelItem"
       }
     }
   }
