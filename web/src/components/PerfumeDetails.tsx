@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import LogWear from "@/components/LogWear";
 import MyCollection from "@/components/MyCollection";
 import NotesPyramid from "@/components/NotesPyramid";
 import OwnActions from "@/components/OwnActions";
@@ -47,7 +48,10 @@ export default async function PerfumeDetails({ id }: { id: string }) {
       )}
 
       {saved ? (
-        <MyCollection id={perfume.id} saved={saved} />
+        <>
+          <LogWear id={perfume.id} />
+          <MyCollection id={perfume.id} saved={saved} />
+        </>
       ) : (
         <p>
           <Link href="/sign-in" className="underline">
