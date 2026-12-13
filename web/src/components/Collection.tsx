@@ -1,4 +1,5 @@
 import Link from "next/link";
+import WoreToday from "@/components/WoreToday";
 import { type CollectionItem, getCollection, type ListName } from "@/lib/api";
 import { FORMAT_LABELS, LIST_LABELS, OCCASION_LABELS, stars } from "@/lib/lists";
 
@@ -26,6 +27,11 @@ function Item({ item, list }: { item: CollectionItem; list: ListName }) {
           </span>
         )}
       </Link>
+      {list === "owned" && (
+        <div className="pb-3">
+          <WoreToday id={perfume.id} name={perfume.name} />
+        </div>
+      )}
     </li>
   );
 }

@@ -9,6 +9,9 @@ export type Pyramid = components["schemas"]["Pyramid"];
 export type User = components["schemas"]["UserOut"];
 export type CollectionItem = components["schemas"]["CollectionItem"];
 export type MyDetails = components["schemas"]["MyDetails"];
+export type Wear = components["schemas"]["Wear"];
+export type Wears = components["schemas"]["Wears"];
+export type WearIn = components["schemas"]["WearIn"];
 export type ListName = MyDetails["lists"][number];
 export type Format = NonNullable<MyDetails["format"]>;
 export type Occasion = MyDetails["occasions"][number];
@@ -60,6 +63,14 @@ export async function getCollection(): Promise<CollectionItem[] | null> {
   if (!response.ok)
     throw new Error(`Loading your collection failed with status ${response.status}`);
   return (await response.json()).items;
+}
+
+// What the user has worn, newest first. null when signed out.
+export async function getWears(page: number): Promise<Wears | null> {
+  const response = await fetch(`${API_URL}/api/my/wears?page=${page}`, await asVisitor());
+  if (response.status === 401) return null;
+  if (!response.ok) throw new Error(`Loading your wear log failed with status ${response.status}`);
+  return response.json();
 }
 
 export async function getUser(session: string): Promise<User | null> {
