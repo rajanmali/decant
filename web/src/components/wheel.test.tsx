@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { afterEach, expect, test } from "vitest";
 import type { WheelItem } from "@/lib/api";
 import { FAMILY_GROUPS } from "@/lib/families";
-import { placeLabels, wrap } from "@/lib/wheel";
+import { placeLabels, SHADES, shadeAt, wrap } from "@/lib/wheel";
 import ScentWheel from "./ScentWheel";
 
 afterEach(cleanup);
@@ -61,4 +61,25 @@ test("fits a name on two short lines", () => {
   expect(wrap("Aventus")).toEqual(["Aventus"]);
   expect(wrap("Baccarat Rouge 540")).toEqual(["Baccarat", "Rouge 540"]);
   expect(wrap("The Very Long Name Of A Perfume")).toEqual(["The Very Long", "Name Of A…"]);
+});
+
+test("blends from one family's shade into the next, all the way round", () => {
+  const segment = 360 / 14;
+
+  expect(shadeAt(0.5 * segment, families)).toBe(SHADES.Floral); // the middle of a segment
+  expect(shadeAt(9.5 * segment, families)).toBe(SHADES.Aromatic);
+  // Halfway between Fruity, the last, and Floral, the first.
+  expect(shadeAt(0, families)).toBe("#f2afad");
+});
+
+test("every shade is light enough for the dark family names", () => {
+  const light = (colour: string) => {
+    const [r, g, b] = [1, 3, 5].map((at) => {
+      const value = parseInt(colour.slice(at, at + 2), 16) / 255;
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  for (const shade of Object.values(SHADES))
+    expect((light(shade) + 0.05) / (light("#26221c") + 0.05)).toBeGreaterThan(4.5);
 });

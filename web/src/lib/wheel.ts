@@ -1,18 +1,40 @@
 // The geometry and colours of the scent wheel. Where a perfume sits is decided by the API.
 import type { WheelItem } from "./api";
-import { type Family, FAMILY_GROUPS } from "./families";
+import type { Family } from "./families";
 
-// Checked for colour blindness and contrast on the page's cream. Every family is also
-// named in text, so colour is never the only cue.
-export const GROUP_COLOURS: Record<string, string> = {
-  Floral: "#c2477c",
-  Ambery: "#b87a00",
-  Woody: "#8a4b12",
-  Fresh: "#1c86a8",
+// Our own soft shades, one per family. All are light enough for dark text on top.
+// Neighbours look alike on purpose, so family names are always written too.
+export const SHADES: Record<Family, string> = {
+  Floral: "#eeabc1",
+  "Soft Floral": "#f6cdd8",
+  "Floral Amber": "#ec9fb0",
+  "Soft Amber": "#e8979b",
+  Amber: "#dc8f84",
+  "Woody Amber": "#e3a080",
+  Woods: "#d8ab89",
+  "Mossy Woods": "#b6bba2",
+  "Dry Woods": "#c9b7a3",
+  Aromatic: "#c2b6d2",
+  Citrus: "#f7dc85",
+  Water: "#a5c9e8",
+  Green: "#bdd4a1",
+  Fruity: "#f5b298",
 };
 
-export const groupOf = (family: Family) =>
-  Object.keys(FAMILY_GROUPS).find((group) => FAMILY_GROUPS[group].includes(family))!;
+// The colour at any angle: a mix of the two family shades whose middles are either side.
+export function shadeAt(angle: number, families: Family[]): string {
+  const position = angle / (360 / families.length) - 0.5;
+  const before = Math.floor(position);
+  const share = position - before;
+  const [from, to] = [before, before + 1].map(
+    (index) => SHADES[families[(index + families.length) % families.length]],
+  );
+  const channel = (colour: string, at: number) => parseInt(colour.slice(at, at + 2), 16);
+  const mixed = [1, 3, 5].map((at) =>
+    Math.round(channel(from, at) * (1 - share) + channel(to, at) * share),
+  );
+  return `#${mixed.map((value) => value.toString(16).padStart(2, "0")).join("")}`;
+}
 
 export const WIDTH = 360;
 export const CENTRE_X = WIDTH / 2;

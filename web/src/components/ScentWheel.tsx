@@ -7,14 +7,16 @@ import Wheel from "@/components/Wheel";
 import type { ListName, MyWheel } from "@/lib/api";
 import { FAMILY_GROUPS } from "@/lib/families";
 import { LIST_LABELS } from "@/lib/lists";
-import { GROUP_COLOURS, groupOf } from "@/lib/wheel";
+import { SHADES } from "@/lib/wheel";
 
-function Swatch({ group }: { group: string }) {
+// One family's shade, or several blended in order.
+function Swatch({ families }: { families: (keyof typeof SHADES)[] }) {
+  const shades = families.map((family) => SHADES[family]);
   return (
     <span
       aria-hidden="true"
-      className="inline-block size-3 shrink-0 rounded-sm"
-      style={{ background: GROUP_COLOURS[group] }}
+      className="border-line inline-block size-3 shrink-0 rounded-sm border"
+      style={{ background: `linear-gradient(90deg, ${[shades[0], ...shades].join(", ")})` }}
     />
   );
 }
@@ -43,7 +45,7 @@ export default function ScentWheel({ families, items }: MyWheel) {
       <ul aria-label="Family groups" className="flex justify-center gap-4 text-sm">
         {Object.keys(FAMILY_GROUPS).map((group) => (
           <li key={group} className="flex items-center gap-1.5">
-            <Swatch group={group} />
+            <Swatch families={FAMILY_GROUPS[group]} />
             {group}
           </li>
         ))}
@@ -66,7 +68,7 @@ export default function ScentWheel({ families, items }: MyWheel) {
         return (
           <section key={family} aria-label={family}>
             <h2 className="flex items-center gap-2 font-serif text-xl">
-              <Swatch group={groupOf(family)} />
+              <Swatch families={[family]} />
               {family}
             </h2>
             <ul>

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { MyWheel } from "@/lib/api";
-import { CENTRE_X, GROUP_COLOURS, groupOf, placeLabels, point, WIDTH, wrap } from "@/lib/wheel";
+import { CENTRE_X, placeLabels, point, shadeAt, WIDTH, wrap } from "@/lib/wheel";
 
 const INNER = 26;
-const OUTER = 88;
 const RIM = 93;
+// SVG has no gradient that runs round a ring, so it is drawn as many thin slices.
+const SLICES = 140;
 
 // A slice of a ring between two angles.
 function slice(from: number, to: number, inner: number, outer: number, centreY: number) {
@@ -31,24 +32,34 @@ export default function Wheel({ families, items }: MyWheel) {
       className="w-full"
       data-testid="wheel"
     >
+      {Array.from({ length: SLICES }, (_, index) => {
+        const width = 360 / SLICES;
+        const from = index * width;
+        return (
+          <path
+            key={index}
+            // A little wider than its share, so that no hairline shows between slices.
+            d={slice(from, from + width + 0.4, INNER, RIM, centreY)}
+            fill={shadeAt(from + width / 2, families)}
+          />
+        );
+      })}
+
       {families.map((family, index) => {
         const middle = (index + 0.5) * segment;
-        const colour = GROUP_COLOURS[groupOf(family)];
-        const [x, y] = point(middle, (INNER + OUTER) / 2, centreY);
+        const [x, y] = point(middle, (INNER + RIM) / 2, centreY);
+        const [innerX, innerY] = point(index * segment, INNER, centreY);
+        const [outerX, outerY] = point(index * segment, RIM, centreY);
         return (
           <g key={family}>
-            <path
-              d={slice(index * segment, (index + 1) * segment, INNER, OUTER, centreY)}
-              fill={colour}
-              fillOpacity={0.14}
+            {/* A faint line where one family ends and the next begins. */}
+            <line
+              x1={innerX}
+              y1={innerY}
+              x2={outerX}
+              y2={outerY}
               stroke="var(--background)"
-              strokeWidth={2}
-            />
-            <path
-              d={slice(index * segment, (index + 1) * segment, OUTER, RIM, centreY)}
-              fill={colour}
-              stroke="var(--background)"
-              strokeWidth={2}
+              strokeOpacity={0.7}
             />
             {/* Written outwards from the centre, turned over on the left to stay upright. */}
             <text
