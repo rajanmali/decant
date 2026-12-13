@@ -53,6 +53,25 @@ test("shows owned perfumes until another list is turned on", () => {
   expect(screen.getByRole("status").textContent).toContain("Nothing to place");
 });
 
+test("counts the perfumes shown in each family, most first", () => {
+  const items = [
+    item(1, { family: "Citrus" }),
+    item(2),
+    item(3),
+    item(4, { family: "Amber", lists: ["wishlist"] }),
+  ];
+  render(<ScentWheel families={families} items={items} />);
+  const rows = () =>
+    within(screen.getByRole("region", { name: "Family breakdown" }))
+      .getAllByRole("listitem")
+      .map((row) => row.textContent);
+
+  expect(rows()).toEqual(["Woods2", "Citrus1"]);
+
+  fireEvent.click(screen.getByRole("button", { name: "Wishlist 1" }));
+  expect(rows()).toEqual(["Woods2", "Amber1", "Citrus1"]);
+});
+
 test("keeps crowded labels apart and inside the picture", () => {
   const crowd = Array.from({ length: 20 }, (_, id) => item(id));
 

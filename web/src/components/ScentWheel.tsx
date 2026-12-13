@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import FamilyBreakdown from "@/components/FamilyBreakdown";
 import PlaceOnWheel from "@/components/PlaceOnWheel";
 import Toggle from "@/components/Toggle";
 import Wheel from "@/components/Wheel";
@@ -67,6 +68,8 @@ export default function ScentWheel({ families, items }: MyWheel) {
           to add one.
         </p>
       )}
+
+      <FamilyBreakdown families={families} items={shown} />
 
       {/* In ring order, so the list reads the way the wheel does. */}
       {families.map((family) => {
