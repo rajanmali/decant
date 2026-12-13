@@ -87,6 +87,8 @@ class DetailsIn(BaseModel):
     note: NoteText | None = None
     # The whole set, not one to add: what is sent replaces what was there.
     occasions: list[Occasion] | None = Field(None, max_length=4)
+    # Moves the perfume on your wheel. Null puts it back.
+    family_override: Family | None = None
 
 
 class MyDetails(BaseModel):
@@ -95,6 +97,7 @@ class MyDetails(BaseModel):
     rating: int | None
     note: str | None
     occasions: list[Occasion]
+    family_override: Family | None
 
 
 class CollectionItem(BaseModel):
@@ -111,6 +114,8 @@ class Collection(BaseModel):
 
 class WheelItem(BaseModel):
     perfume: PerfumeSummary
+    # The family it is placed in: your override if you set one.
+    family: Family
     wheel_secondary_family: str | None
     lists: list[ListName]
     # Degrees clockwise from the start of the Floral segment.

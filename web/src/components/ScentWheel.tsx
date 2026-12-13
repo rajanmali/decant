@@ -61,7 +61,7 @@ export default function ScentWheel({ families, items }: MyWheel) {
 
       {/* In ring order, so the list reads the way the wheel does. */}
       {families.map((family) => {
-        const here = shown.filter((item) => item.perfume.wheel_family === family);
+        const here = shown.filter((item) => item.family === family);
         if (here.length === 0) return null;
         return (
           <section key={family} aria-label={family}>

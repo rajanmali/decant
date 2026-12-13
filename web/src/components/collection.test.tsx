@@ -16,7 +16,14 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-const nothing: MyDetails = { lists: [], format: null, rating: null, note: null, occasions: [] };
+const nothing: MyDetails = {
+  lists: [],
+  format: null,
+  rating: null,
+  note: null,
+  occasions: [],
+  family_override: null,
+};
 
 function respondWith(status: number, body: unknown = null) {
   const text = body === null ? null : JSON.stringify(body);

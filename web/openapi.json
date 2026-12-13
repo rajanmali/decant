@@ -1444,6 +1444,33 @@
               }
             ],
             "title": "Occasions"
+          },
+          "family_override": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Floral",
+                  "Soft Floral",
+                  "Floral Amber",
+                  "Soft Amber",
+                  "Amber",
+                  "Woody Amber",
+                  "Woods",
+                  "Mossy Woods",
+                  "Dry Woods",
+                  "Aromatic",
+                  "Citrus",
+                  "Water",
+                  "Green",
+                  "Fruity"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Family Override"
           }
         },
         "additionalProperties": false,
@@ -1558,6 +1585,33 @@
             },
             "type": "array",
             "title": "Occasions"
+          },
+          "family_override": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "Floral",
+                  "Soft Floral",
+                  "Floral Amber",
+                  "Soft Amber",
+                  "Amber",
+                  "Woody Amber",
+                  "Woods",
+                  "Mossy Woods",
+                  "Dry Woods",
+                  "Aromatic",
+                  "Citrus",
+                  "Water",
+                  "Green",
+                  "Fruity"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Family Override"
           }
         },
         "type": "object",
@@ -1566,7 +1620,8 @@
           "format",
           "rating",
           "note",
-          "occasions"
+          "occasions",
+          "family_override"
         ],
         "title": "MyDetails"
       },
@@ -2267,6 +2322,26 @@
           "perfume": {
             "$ref": "#/components/schemas/PerfumeSummary"
           },
+          "family": {
+            "type": "string",
+            "enum": [
+              "Floral",
+              "Soft Floral",
+              "Floral Amber",
+              "Soft Amber",
+              "Amber",
+              "Woody Amber",
+              "Woods",
+              "Mossy Woods",
+              "Dry Woods",
+              "Aromatic",
+              "Citrus",
+              "Water",
+              "Green",
+              "Fruity"
+            ],
+            "title": "Family"
+          },
           "wheel_secondary_family": {
             "anyOf": [
               {
@@ -2299,6 +2374,7 @@
         "type": "object",
         "required": [
           "perfume",
+          "family",
           "wheel_secondary_family",
           "lists",
           "angle"
