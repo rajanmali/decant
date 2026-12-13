@@ -32,10 +32,13 @@ test("add a perfume, collect it, wear it, place it and delete the account", asyn
   await expectAccessible(page);
   const perfumePage = page.url();
 
-  // Fill in everything about it, so the pressed and saved states are scanned too.
-  await page.getByRole("button", { name: "Owned" }).click();
-  await page.getByRole("button", { name: "Decant" }).click();
-  await page.getByRole("button", { name: "4 out of 5" }).click();
+  // Fill in everything about it, so the pressed and saved states are scanned too. A tap made
+  // while the last one is still saving is ignored, so wait for each to show as pressed.
+  for (const name of ["Owned", "Decant", "4 out of 5"]) {
+    const choice = page.getByRole("button", { name });
+    await choice.click();
+    await expect(choice).toHaveAttribute("aria-pressed", "true");
+  }
   await page.getByRole("textbox", { name: "Your note" }).fill("Smells of tests.");
   await page.getByRole("button", { name: "Save note" }).click();
   await expect(page.getByText("Note saved")).toBeVisible();
