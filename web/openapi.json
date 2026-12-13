@@ -147,6 +147,31 @@
         }
       }
     },
+    "/api/auth/demo": {
+      "post": {
+        "tags": [
+          "sign-in"
+        ],
+        "summary": "Try Demo",
+        "description": "Sign this browser in to the read-only demo account. Nobody has to sign up.",
+        "operationId": "try_demo_api_auth_demo_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          }
+        }
+      }
+    },
     "/api/auth/signout": {
       "post": {
         "tags": [
@@ -2101,12 +2126,17 @@
               }
             ],
             "title": "Display Name"
+          },
+          "is_demo": {
+            "type": "boolean",
+            "title": "Is Demo"
           }
         },
         "type": "object",
         "required": [
           "email",
-          "display_name"
+          "display_name",
+          "is_demo"
         ],
         "title": "UserOut"
       },

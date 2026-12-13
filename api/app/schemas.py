@@ -212,6 +212,7 @@ class TokenIn(BaseModel):
 class UserOut(BaseModel):
     email: str
     display_name: str | None
+    is_demo: bool
 
 
 class PyramidIn(BaseModel):

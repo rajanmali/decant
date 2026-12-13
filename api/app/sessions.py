@@ -5,11 +5,12 @@ import secrets
 from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
-from fastapi import Cookie, Depends, HTTPException, Response
+from fastapi import Cookie, Depends, HTTPException, Request, Response
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app import config
+from app.csrf import SAFE_METHODS
 from app.db import get_session
 from app.models import LoginSession, User
 
@@ -28,15 +29,15 @@ def hashed(secret: str) -> str:
     return hashlib.sha256(secret.encode()).hexdigest()
 
 
-def start(session: Session, user: User, response: Response) -> None:
+def start(session: Session, user: User, response: Response, lifetime: timedelta = LIFETIME) -> None:
     """Sign the user in on this browser. The caller commits."""
     value = new_secret()
-    expires = datetime.now(UTC) + LIFETIME
+    expires = datetime.now(UTC) + lifetime
     session.add(LoginSession(token_hash=hashed(value), user=user, expires_at=expires))
     response.set_cookie(
         COOKIE,
         value,
-        max_age=int(LIFETIME.total_seconds()),
+        max_age=int(lifetime.total_seconds()),
         httponly=True,  # JavaScript cannot read it
         secure=config.app_url().startswith("https://"),
         samesite="lax",
@@ -68,10 +69,16 @@ def optional_user(
 OptionalUser = Annotated[User | None, Depends(optional_user)]
 
 
-def current_user(user: OptionalUser) -> User:
-    """Dependency for any route that needs a signed-in user."""
+def current_user(request: Request, user: OptionalUser) -> User:
+    """Dependency for any route that needs a signed-in user.
+
+    Every route that changes a user's data uses it, so this is also where the demo
+    account is kept read only.
+    """
     if user is None:
         raise HTTPException(status_code=401, detail="Not signed in")
+    if user.is_demo and request.method not in SAFE_METHODS:
+        raise HTTPException(status_code=403, detail="The demo account is read only")
     return user
 
 

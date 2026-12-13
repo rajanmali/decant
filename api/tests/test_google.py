@@ -77,6 +77,7 @@ def test_signs_in(client: TestClient, session: Session, google: FakeGoogle) -> N
     assert client.get("/api/auth/me").json() == {
         "email": "person@example.com",
         "display_name": "Person",
+        "is_demo": False,
     }
 
 
