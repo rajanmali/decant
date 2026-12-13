@@ -2,10 +2,11 @@
 
 from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, HTTPException, Path, Query
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request
 from sqlalchemy import ColumnElement, func, or_, select
 from sqlalchemy.orm import Session, joinedload, selectinload
 
+from app import ratelimit
 from app.db import get_session
 from app.models import House, Perfume, PerfumeNote, User
 from app.schemas import (
@@ -51,7 +52,11 @@ def summary(perfume: Perfume) -> PerfumeSummary:
     )
 
 
-@router.get("")
+def limit_searches(request: Request) -> None:
+    ratelimit.searches.check(ratelimit.client_ip(request))
+
+
+@router.get("", dependencies=[Depends(limit_searches)], responses={429: {}})
 def search(
     params: Annotated[SearchParams, Query()], session: SessionDep, user: OptionalUser
 ) -> SearchResults:

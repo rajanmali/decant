@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, create_engine, make_url, text
 from sqlalchemy.orm import Session
 
+from app import ratelimit
 from app.db import database_url, get_session
 from app.main import app
 
@@ -58,3 +59,10 @@ def client(session: Session) -> Iterator[TestClient]:
     app.dependency_overrides[get_session] = lambda: session
     yield TestClient(app)
     app.dependency_overrides.clear()
+
+
+@pytest.fixture(autouse=True)
+def fresh_rate_limits() -> None:
+    """Every test starts with nothing counted."""
+    for limit in (ratelimit.searches, ratelimit.writes, ratelimit.sign_in_links):
+        limit.reset()

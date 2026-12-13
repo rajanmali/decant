@@ -37,7 +37,11 @@ function AddYourOwn({ label }: { label: string }) {
 }
 
 export default async function Results({ q, page }: { q: string; page: number }) {
-  const { items, total, page_size } = await searchPerfumes(q, page);
+  const results = await searchPerfumes(q, page);
+  if (!results) {
+    return <p role="status">Too many searches. Wait a minute, then try again.</p>;
+  }
+  const { items, total, page_size } = results;
   const pages = Math.ceil(total / page_size);
 
   if (total === 0) {

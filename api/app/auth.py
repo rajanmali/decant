@@ -3,10 +3,10 @@
 from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
-from fastapi import APIRouter, Cookie, HTTPException, Response
+from fastapi import APIRouter, Cookie, HTTPException, Request, Response
 from sqlalchemy import delete, func, select, update
 
-from app import accounts, config, sessions
+from app import accounts, config, ratelimit, sessions
 from app.email import EmailNotSent, send_sign_in_link
 from app.models import LoginSession, LoginToken, User
 from app.schemas import LinkRequest, TokenIn, UserOut
@@ -25,8 +25,11 @@ def user_out(user: User) -> UserOut:
 
 
 @router.post("/email", status_code=202, responses={429: {}, 502: {}})
-def request_link(body: LinkRequest, session: SessionDep) -> None:
+def request_link(body: LinkRequest, request: Request, session: SessionDep) -> None:
     """Email a sign-in link. The answer is the same whether or not an account exists."""
+    # Two limits: this one stops one machine mailing many people, the one below stops
+    # one person being mailed over and over.
+    ratelimit.sign_in_links.check(ratelimit.client_ip(request))
     email = body.email.lower()
     now = datetime.now(UTC)
 

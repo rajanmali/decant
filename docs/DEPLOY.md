@@ -2,7 +2,7 @@
 
 One Amazon Lightsail instance runs `docker-compose.prod.yml`: Caddy (HTTPS) → web → API → PostgreSQL. Only ports 80 and 443 are public.
 
-This is the **bare** deployment: the catalogue and the demo work. Sign-in, backups and rate limits are not set up yet (see the end).
+This is the **bare** deployment: the catalogue and the demo work. Sign-in and backups are not set up yet (see the end).
 
 ## Before creating anything
 
@@ -53,6 +53,5 @@ docker compose -f docker-compose.prod.yml logs --tail 100 caddy web api
 
 ## Not done yet (#22)
 
-- Search and write rate limits (#48), and the per-IP limit on sign-in links. These need the visitor's real address passed through to the API.
-- Sign-in: `RESEND_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env`. **Leave them out until the limits and backups are in place.**
+- Sign-in: `RESEND_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env`. **Leave them out until backups are in place.**
 - Nightly database backups to S3. Until sign-in is on, the database holds only the dataset and the demo, which are rebuilt on every start.

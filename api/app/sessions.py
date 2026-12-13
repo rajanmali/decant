@@ -9,7 +9,7 @@ from fastapi import Cookie, Depends, HTTPException, Request, Response
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
-from app import config
+from app import config, ratelimit
 from app.csrf import SAFE_METHODS
 from app.db import get_session
 from app.models import LoginSession, User
@@ -73,12 +73,14 @@ def current_user(request: Request, user: OptionalUser) -> User:
     """Dependency for any route that needs a signed-in user.
 
     Every route that changes a user's data uses it, so this is also where the demo
-    account is kept read only.
+    account is kept read only and where changes are rate limited.
     """
     if user is None:
         raise HTTPException(status_code=401, detail="Not signed in")
-    if user.is_demo and request.method not in SAFE_METHODS:
-        raise HTTPException(status_code=403, detail="The demo account is read only")
+    if request.method not in SAFE_METHODS:
+        if user.is_demo:
+            raise HTTPException(status_code=403, detail="The demo account is read only")
+        ratelimit.writes.check(str(user.id))
     return user
 
 

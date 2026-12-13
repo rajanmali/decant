@@ -4,7 +4,10 @@ import Results from "@/components/Results";
 import SearchForm from "@/components/SearchForm";
 import type { SearchResults } from "@/lib/api";
 
-vi.mock("next/headers", () => ({ cookies: async () => ({ get: () => undefined }) }));
+vi.mock("next/headers", () => ({
+  cookies: async () => ({ get: () => undefined }),
+  headers: async () => new Headers({ "x-forwarded-for": "203.0.113.1" }),
+}));
 
 afterEach(() => {
   cleanup();
@@ -70,4 +73,16 @@ test("offers the first page when the page number is too high", async () => {
 test("throws, so the error page shows, when the API fails", async () => {
   respondWith({}, 500);
   await expect(Results({ q: "", page: 1 })).rejects.toThrow("500");
+});
+
+test("tells the API who is searching, so each visitor has their own limit", async () => {
+  const fetch = respondWith({});
+  render(await Results({ q: "", page: 1 }));
+  expect(fetch.mock.calls[0][1].headers.get("x-forwarded-for")).toBe("203.0.113.1");
+});
+
+test("says when this visitor has searched too often", async () => {
+  respondWith({}, 429);
+  render(await Results({ q: "libre", page: 1 }));
+  expect(screen.getByRole("status").textContent).toContain("Too many searches");
 });
