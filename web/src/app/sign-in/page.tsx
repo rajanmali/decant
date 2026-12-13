@@ -30,6 +30,11 @@ export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
       </a>
       <p className="text-muted text-center text-sm">or</p>
       <EmailSignIn />
+      <p className="text-muted text-sm">
+        <Link href="/privacy" className="underline">
+          What Decant stores about you
+        </Link>
+      </p>
     </main>
   );
 }
