@@ -71,6 +71,10 @@ export default function PrivacyPage() {
             Decant runs on Amazon Web Services in Sydney, which holds the database and its backups.
           </li>
           <li>Sign-in emails are sent by Resend, which receives your email address.</li>
+          <li>
+            If something breaks, Sentry receives a report of where in the code it happened. It is
+            not sent what you typed or who you are.
+          </li>
           <li>If you choose Google, Google tells Decant your email address and name.</li>
         </ul>
         <p>Server logs record requests, which can include what you searched for.</p>

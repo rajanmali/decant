@@ -71,6 +71,19 @@ The site is down for a few seconds. The database it replaced is kept as `decant_
 
 Try a restore once after setting up, before sign-in is turned on. A backup that has never been restored is not known to work.
 
+## Error reports (once)
+
+1. Create a free account at sentry.io and a project for FastAPI. In the project's Security & Privacy settings, turn on **Prevent Storing of IP Addresses**.
+2. On the server, add the project's DSN to `.env` as `SENTRY_DSN=...`, then run `./deploy/deploy.sh`.
+3. Check that a report arrives:
+
+```bash
+docker compose -f docker-compose.prod.yml exec api uv run --no-sync python -c \
+  "from app import monitoring; import sentry_sdk; monitoring.start(); sentry_sdk.capture_message('Test from the server')"
+```
+
+A report holds the route, the lines of code and the kind of error. `api/app/monitoring.py` leaves out request bodies, headers, cookies, query strings, variables and error messages.
+
 ## Releasing
 
 After a `dev` → `main` PR is merged, on the server: `cd decant && ./deploy/deploy.sh`.
@@ -85,4 +98,4 @@ docker compose -f docker-compose.prod.yml logs --tail 100 caddy web api
 ## Not done yet (#22)
 
 - Sign-in: `RESEND_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env`. **Leave them out until backups are running and a restore has been tried.**
-- Error monitoring with Sentry.
+- Error reports from the web server.
