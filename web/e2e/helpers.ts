@@ -9,6 +9,8 @@ const RULES = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-pra
 
 // Scan what is on screen now. Wait for it to have loaded before calling this.
 export async function expectAccessible(page: Page) {
+  // After a click to another page, its title can arrive just after its content.
+  await expect(page).toHaveTitle(/Decant/);
   const { violations } = await new AxeBuilder({ page }).withTags(RULES).analyze();
   // Only the parts needed to fix a problem, so a failure is readable.
   const problems = violations.map(({ id, help, nodes }) => ({
