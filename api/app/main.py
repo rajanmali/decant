@@ -7,8 +7,21 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
-from app import auth, details, google, lists, my_account, my_perfumes, my_wheel, perfumes, wears
+from app import (
+    auth,
+    details,
+    google,
+    lists,
+    monitoring,
+    my_account,
+    my_perfumes,
+    my_wheel,
+    perfumes,
+    wears,
+)
 from app.csrf import require_own_origin
+
+monitoring.start()
 
 # Everything lives under /api so the web app can forward one path prefix here.
 app = FastAPI(title="Decant API", docs_url="/api/docs", openapi_url="/api/openapi.json")
