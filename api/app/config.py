@@ -8,6 +8,11 @@ def app_url() -> str:
     return os.environ.get("APP_URL", "http://localhost:3000").rstrip("/")
 
 
+def sentry_dsn() -> str:
+    """Where error reports go. Empty means none are sent."""
+    return os.environ.get("SENTRY_DSN", "")
+
+
 def resend_api_key() -> str:
     return os.environ.get("RESEND_API_KEY", "")
 
