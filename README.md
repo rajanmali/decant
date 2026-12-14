@@ -55,6 +55,7 @@ Docker loads the read-only demo account on start; try it at `/demo`. Without Doc
 | [PRODUCT.md](./PRODUCT.md) | Who it is for and what is in scope |
 | [docs/PLAN.md](./docs/PLAN.md) | Phases, data model, routes, hosting |
 | [docs/DEPLOY.md](./docs/DEPLOY.md) | Putting it on AWS |
+| [docs/PERFORMANCE.md](./docs/PERFORMANCE.md) | Speed budget and Core Web Vitals record |
 | [DESIGN.md](./DESIGN.md) | Visual direction and the wheel |
 | [SECURITY.md](./SECURITY.md) | Access rules |
 | [AGENTS.md](./AGENTS.md) | Branches, commits, pull requests |
