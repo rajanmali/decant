@@ -20,9 +20,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <AccountNav />
           </Suspense>
         </header>
-        <Suspense>
-          <DemoNotice />
-        </Suspense>
         {children}
         {/* The dataset's licence requires this credit. */}
         <footer className="text-muted mx-auto w-full max-w-xl px-4 py-6 text-xs">
@@ -39,6 +36,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Privacy
           </Link>
         </footer>
+        <Suspense>
+          <DemoNotice />
+        </Suspense>
       </body>
     </html>
   );
