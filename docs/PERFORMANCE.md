@@ -62,4 +62,18 @@ The live 0.000 for `/profile` and `/wears` was a matter of timing: the same code
 
 JavaScript (146 to 155 KB) and total size (167 to 188 KB) did not change in any way that matters.
 
+**After release**, on the live site the same day. Compare with the first table.
+
+| Page | Score | LCP ms | CLS | TBT ms | FCP ms | Total KB | JS KB |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| / | 100 | 1668 | 0.000 | 0 | 918 | 169 | 145 |
+| /?q=sauvage | 100 | 920 | 0.000 | 0 | 920 | 171 | 147 |
+| /perfumes/1055 | 100 | 1662 | 0.000 | 0 | 917 | 167 | 145 |
+| /demo | 100 | 915 | 0.000 | 0 | 915 | 161 | 142 |
+| /collection | 100 | 1668 | 0.000 | 0 | 922 | 176 | 150 |
+| /profile | 100 | 1557 | 0.000 | 0 | 914 | 175 | 149 |
+| /wears | 100 | 1664 | 0.000 | 0 | 914 | 176 | 150 |
+
+Every page is within the budget.
+
 **Not measured:** Interaction to Next Paint needs real visitors, and the site has too few for Chrome's public field data. Total Blocking Time was 0 ms on every page.
