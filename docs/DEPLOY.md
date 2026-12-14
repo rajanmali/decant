@@ -97,6 +97,6 @@ docker compose -f docker-compose.prod.yml ps
 docker compose -f docker-compose.prod.yml logs --tail 100 caddy web api
 ```
 
-## Not done yet (#22)
+## Not done yet (#88)
 
-- Sign-in: `RESEND_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env`. **Leave them out until backups are running and a restore has been tried.**
+- Sign-in: `RESEND_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env`, once each. **Turn it on only while nightly backups are running.**
