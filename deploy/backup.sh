@@ -5,10 +5,10 @@ set -eu
 cd "$(dirname "$0")/.."
 PATH="$PATH:/snap/bin" # where the AWS command lives; cron does not look there
 
-# A value from the environment wins over the one in .env.
+# A value from the environment wins over the one in .env. If .env repeats a line, the last wins.
 setting() {
   eval "value=\${$1:-}"
-  [ -n "$value" ] || value=$(sed -n "s/^$1=//p" .env)
+  [ -n "$value" ] || value=$(sed -n "s/^$1=//p" .env | tail -n 1)
   printf '%s' "$value"
 }
 
