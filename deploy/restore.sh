@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 PATH="$PATH:/snap/bin"
 
 name=${1:?usage: ./deploy/restore.sh db/decant-<n>.dump}
-bucket=${BACKUP_BUCKET:-$(sed -n 's/^BACKUP_BUCKET=//p' .env)}
+bucket=${BACKUP_BUCKET:-$(sed -n 's/^BACKUP_BUCKET=//p' .env | tail -n 1)}
 [ -n "$bucket" ] || { echo "Set BACKUP_BUCKET in .env" >&2; exit 1; }
 
 file=$(mktemp)
