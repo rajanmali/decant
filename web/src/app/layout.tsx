@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import AccountNav from "@/components/AccountNav";
@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "Decant",
   description: "Track the fragrances you own and want, and see your taste on a scent wheel.",
 };
+
+// Colours the phone's browser bar to match the page.
+export const viewport: Viewport = { themeColor: "#f8f3e8" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
