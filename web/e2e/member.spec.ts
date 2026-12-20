@@ -72,6 +72,14 @@ test("add a perfume, collect it, wear it, place it and delete the account", asyn
   await page.goto("/privacy");
   await page.getByRole("button", { name: "Delete my account" }).click();
   await expectAccessible(page);
-  await page.getByRole("button", { name: "Yes, delete everything" }).click();
+  const hold = page.getByRole("button", { name: "Hold to delete everything" });
+  await hold.click(); // a quick click does not delete
+  await expect(
+    page.getByRole("status").filter({ hasText: "Press and hold the button" }),
+  ).toBeVisible();
+  await hold.hover();
+  await page.mouse.down();
+  await page.waitForTimeout(1500);
+  await page.mouse.up();
   await expect(page.getByRole("banner").getByRole("link", { name: "Sign in" })).toBeVisible();
 });
