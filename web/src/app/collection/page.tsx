@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import Collection from "@/components/Collection";
+import Picks from "@/components/Picks";
 import type { ListName } from "@/lib/api";
 import { LIST_LABELS } from "@/lib/lists";
 
@@ -24,6 +25,9 @@ export default function CollectionPage({ searchParams }: PageProps<"/collection"
             }
           />
         ))}
+      </Suspense>
+      <Suspense fallback={null}>
+        <Picks />
       </Suspense>
     </main>
   );

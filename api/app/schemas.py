@@ -149,6 +149,16 @@ class MyGaps(BaseModel):
     occasions: list[Gap]
 
 
+class Recommendation(BaseModel):
+    perfume: PerfumeSummary
+    shared_notes: list[str]  # the rarest first
+
+
+class MyRecommendations(BaseModel):
+    based_on: int  # how many owned or liked perfumes the picks come from
+    items: list[Recommendation]
+
+
 class WearIn(BaseModel):
     """A day you wore something. The browser sends the date, as only it knows your "today"."""
 
