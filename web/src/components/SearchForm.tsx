@@ -16,7 +16,7 @@ export default function SearchForm({ q = "" }: { q?: string }) {
           defaultValue={q}
           maxLength={100}
           autoComplete="off"
-          className="border-line min-w-0 flex-1 rounded-md border bg-white px-3 py-2 text-base"
+          className="border-muted min-w-0 flex-1 rounded-xl border bg-surface px-3 py-2 text-base"
         />
         <SearchButton />
       </div>

@@ -33,7 +33,9 @@ export default async function PerfumeDetails({ id }: { id: string }) {
   return (
     <article className="flex flex-col gap-6">
       <header>
-        <h1 className="font-serif text-4xl wrap-break-word">{perfume.name}</h1>
+        <h1 className="font-display font-semibold tracking-tight text-4xl wrap-break-word">
+          {perfume.name}
+        </h1>
         <p className="text-lg">
           {perfume.house}
           {perfume.house_country && <span className="text-muted"> · {perfume.house_country}</span>}
@@ -66,7 +68,9 @@ export default async function PerfumeDetails({ id }: { id: string }) {
         </p>
       )}
 
-      {perfume.description && <p>{perfume.description}</p>}
+      {perfume.description && (
+        <p className="font-reading text-lg leading-relaxed">{perfume.description}</p>
+      )}
 
       <dl className="border-line grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border-y py-4 text-sm">
         {facts.map(([term, value]) => (
@@ -77,7 +81,7 @@ export default async function PerfumeDetails({ id }: { id: string }) {
         ))}
       </dl>
 
-      <NotesPyramid pyramid={perfume.pyramid} />
+      <NotesPyramid pyramid={perfume.pyramid} family={perfume.wheel_family} />
     </article>
   );
 }

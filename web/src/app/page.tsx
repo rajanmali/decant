@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Results from "@/components/Results";
+import RingMark from "@/components/RingMark";
 import SearchForm from "@/components/SearchForm";
 import { parseSearch } from "@/lib/search";
 
@@ -22,7 +23,15 @@ async function Search({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
 export default function Home({ searchParams }: PageProps<"/">) {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-5 px-4 py-8">
-      <h1 className="font-serif text-4xl">Decant</h1>
+      {/* The screen's edge crops the ring, and it hangs over the gap below, so it adds no height. */}
+      <div className="relative -mx-4 -mt-2 h-28 overflow-x-clip px-4">
+        <h1 className="font-display max-w-[55%] pt-3 text-4xl leading-[1.05] font-semibold tracking-tight">
+          Find a perfume
+        </h1>
+        <div className="absolute top-0 -right-14">
+          <RingMark size={156} draw />
+        </div>
+      </div>
       <Suspense fallback={<SearchForm />}>
         <Search searchParams={searchParams} />
       </Suspense>

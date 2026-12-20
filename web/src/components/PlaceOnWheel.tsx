@@ -80,13 +80,13 @@ export default function PlaceOnWheel({ id, name, start, families, onClose }: Pro
         />
       </svg>
 
-      <p className="text-center font-serif text-lg">{family}</p>
+      <p className="text-center font-display font-semibold tracking-tight text-lg">{family}</p>
       <div className="flex items-center gap-2">
         <button
           type="button"
           aria-label="Move anticlockwise"
           onClick={() => nudge(-5)}
-          className="border-line size-11 shrink-0 rounded-md border bg-white text-xl"
+          className="border-muted size-11 shrink-0 rounded-full border bg-surface text-xl"
         >
           ‹
         </button>
@@ -105,7 +105,7 @@ export default function PlaceOnWheel({ id, name, start, families, onClose }: Pro
           type="button"
           aria-label="Move clockwise"
           onClick={() => nudge(5)}
-          className="border-line size-11 shrink-0 rounded-md border bg-white text-xl"
+          className="border-muted size-11 shrink-0 rounded-full border bg-surface text-xl"
         >
           ›
         </button>
@@ -116,7 +116,7 @@ export default function PlaceOnWheel({ id, name, start, families, onClose }: Pro
           type="button"
           disabled={saving}
           onClick={() => save(angle)}
-          className="bg-foreground text-background rounded-md px-4 py-2 disabled:opacity-60"
+          className="bg-foreground text-background rounded-full px-5 py-2.5 font-medium disabled:opacity-60"
         >
           {saving ? "Saving…" : "Save position"}
         </button>

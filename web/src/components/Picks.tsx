@@ -10,7 +10,7 @@ export default async function Picks() {
 
   return (
     <section aria-labelledby="picks" className="flex flex-col gap-2">
-      <h2 id="picks" className="font-serif text-xl">
+      <h2 id="picks" className="font-display font-semibold tracking-tight text-xl">
         You might like
       </h2>
       <p className="text-muted text-sm">
@@ -21,7 +21,7 @@ export default async function Picks() {
         {picks.items.map(({ perfume, shared_notes }) => (
           <li key={perfume.id} className="border-line border-b">
             <Link href={`/perfumes/${perfume.id}`} className="group block py-3">
-              <h3 className="font-serif text-lg wrap-break-word group-hover:underline">
+              <h3 className="font-display font-semibold tracking-tight text-lg wrap-break-word group-hover:underline">
                 {perfume.name}
               </h3>
               <p className="text-muted text-sm">

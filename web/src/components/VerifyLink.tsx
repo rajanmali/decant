@@ -44,7 +44,7 @@ export default function VerifyLink() {
         type="button"
         onClick={signIn}
         disabled={working}
-        className="bg-foreground text-background rounded-md px-4 py-2 disabled:opacity-60"
+        className="bg-foreground text-background rounded-full px-5 py-2.5 font-medium disabled:opacity-60"
       >
         {working ? "Signing in…" : "Sign in"}
       </button>

@@ -12,7 +12,7 @@ export default function WearsPage({ searchParams }: PageProps<"/wears">) {
       <Link href="/" className="self-start py-1 underline">
         Search
       </Link>
-      <h1 className="font-serif text-4xl">Your wear log</h1>
+      <h1 className="font-display font-semibold tracking-tight text-4xl">Your wear log</h1>
       <Suspense fallback={<p role="status">Loading…</p>}>
         {searchParams.then(({ page }) => (
           <WearHistory page={parseSearch({ page }).page} />

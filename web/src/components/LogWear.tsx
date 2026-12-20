@@ -8,7 +8,7 @@ import { formatDay, localToday } from "@/lib/dates";
 import { OCCASION_LABELS } from "@/lib/lists";
 import { useLogWear } from "@/lib/useLogWear";
 
-const FIELD = "border-line rounded-md border bg-white px-3 py-2 text-base font-normal";
+const FIELD = "border-muted rounded-xl border bg-surface px-3 py-2 text-base font-normal";
 
 // For an earlier day, or to say what the day was.
 function DatedForm({ id }: { id: number }) {
@@ -74,7 +74,7 @@ function DatedForm({ id }: { id: number }) {
       <button
         type="submit"
         disabled={saving}
-        className="border-foreground rounded-md border px-4 py-2 text-sm disabled:opacity-60"
+        className="border-foreground rounded-full border-[1.5px] px-5 py-2.5 font-medium text-sm disabled:opacity-60"
       >
         {saving ? "Saving…" : "Log it"}
       </button>
@@ -91,7 +91,7 @@ export default function LogWear({ id }: { id: number }) {
 
   return (
     <section aria-labelledby="wear-log" className="flex flex-col gap-3">
-      <h2 id="wear-log" className="font-serif text-2xl">
+      <h2 id="wear-log" className="font-display font-semibold tracking-tight text-2xl">
         Wear log
       </h2>
       <WoreToday id={id} />

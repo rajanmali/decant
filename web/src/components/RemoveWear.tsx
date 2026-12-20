@@ -39,7 +39,7 @@ export default function RemoveWear({ id, name }: { id: number; name: string }) {
         type="button"
         onClick={remove}
         disabled={working}
-        className="bg-foreground text-background rounded-md px-4 py-2 disabled:opacity-60"
+        className="bg-foreground text-background rounded-full px-5 py-2.5 font-medium disabled:opacity-60"
       >
         {working ? "Removing…" : "Yes, remove it"}
       </button>

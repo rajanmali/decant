@@ -81,7 +81,7 @@ export default function ScentWheel({
         if (here.length === 0) return null;
         return (
           <section key={family} aria-label={family}>
-            <h2 className="flex items-center gap-2 font-serif text-xl">
+            <h2 className="flex items-center gap-2 font-display font-semibold tracking-tight text-xl">
               <Swatch families={[family]} />
               {family}
             </h2>
@@ -89,7 +89,7 @@ export default function ScentWheel({
               {here.map(({ perfume, wheel_secondary_family, lists: on, angle }) => (
                 <li key={perfume.id} className="border-line border-b">
                   <Link href={`/perfumes/${perfume.id}`} className="group block py-3">
-                    <span className="font-serif text-lg wrap-break-word group-hover:underline">
+                    <span className="font-display font-semibold tracking-tight text-lg wrap-break-word group-hover:underline">
                       {perfume.name}
                     </span>
                     <span className="text-muted block text-sm">

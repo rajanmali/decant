@@ -23,7 +23,7 @@ export default function StartDemo() {
         type="button"
         onClick={start}
         disabled={working}
-        className="bg-foreground text-background self-start rounded-md px-4 py-2 disabled:opacity-60"
+        className="bg-foreground text-background self-start rounded-full px-5 py-2.5 font-medium disabled:opacity-60"
       >
         {working ? "Starting…" : "Start the demo"}
       </button>

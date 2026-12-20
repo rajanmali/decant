@@ -14,7 +14,7 @@ export default function CollectionPage({ searchParams }: PageProps<"/collection"
       <Link href="/" className="self-start py-1 underline">
         Search
       </Link>
-      <h1 className="font-serif text-4xl">Your collection</h1>
+      <h1 className="font-display font-semibold tracking-tight text-4xl">Your collection</h1>
       <Suspense fallback={<p role="status">Loading…</p>}>
         {searchParams.then(({ list }) => (
           // Anything unexpected in the address falls back to the first list.

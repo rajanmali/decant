@@ -1,23 +1,30 @@
 @import "tailwindcss";
 
+/* Glass and ink: a pale cool page, fountain-pen blue for text, amber only for the liquid. */
 :root {
-  --background: #f8f3e8;
-  --foreground: #26221c;
-  --muted: #625a4d;
-  --line: #d9cfbb;
+  --background: #e9efee; /* glass */
+  --surface: #fbfcfb; /* vial: inputs and anything lifted off the page */
+  --foreground: #1d2b57; /* ink */
+  --muted: #566175; /* mist */
+  --line: #bcc8ca;
+  --amber: #e3a12b;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-amber: var(--amber);
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-reading: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-bricolage), system-ui, sans-serif;
 }
 
 /* Pages stream in. A screen of height keeps the footer below the fold, so it does not jump
@@ -26,7 +33,7 @@ main {
   min-height: 100dvh;
 }
 
-/* Keeps a focused control from hiding behind the demo bar. */
+/* Keeps a focused control from hiding behind the demo bar and the tab bar. */
 html:has([data-demo-notice]) {
   scroll-padding-bottom: 5rem;
 }
@@ -34,4 +41,27 @@ html:has([data-demo-notice]) {
 :focus-visible {
   outline: 2px solid var(--foreground);
   outline-offset: 2px;
+}
+
+/* The brand ring draws itself in once, a segment at a time. */
+@keyframes pour {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ring-in path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pour 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring-in path {
+    animation: none;
+  }
 }

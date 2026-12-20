@@ -17,7 +17,7 @@ async function EditForm({ params }: Pick<PageProps<"/perfumes/[id]/edit">, "para
       <Link href={`/perfumes/${perfume.id}`} className="self-start py-1 underline">
         Back to {perfume.name}
       </Link>
-      <h1 className="font-serif text-4xl">Edit perfume</h1>
+      <h1 className="font-display font-semibold tracking-tight text-4xl">Edit perfume</h1>
       <PerfumeForm perfume={perfume} />
     </>
   );

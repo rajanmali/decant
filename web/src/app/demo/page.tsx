@@ -18,7 +18,7 @@ export default function DemoPage() {
       <Link href="/" className="self-start py-1 underline">
         Search
       </Link>
-      <h1 className="font-serif text-4xl">Try the demo</h1>
+      <h1 className="font-display font-semibold tracking-tight text-4xl">Try the demo</h1>
       <p>
         Look round a filled collection: its scent wheel, lists and wear log. No sign-up needed. The
         demo cannot be changed.

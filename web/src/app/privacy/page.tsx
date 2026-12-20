@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Privacy · Decant" };
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-2">
-      <h2 className="font-serif text-2xl">{title}</h2>
+      <h2 className="font-display font-semibold tracking-tight text-2xl">{title}</h2>
       {children}
     </section>
   );
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
       <Link href="/" className="self-start py-1 underline">
         Search
       </Link>
-      <h1 className="font-serif text-4xl">Privacy</h1>
+      <h1 className="font-display font-semibold tracking-tight text-4xl">Privacy</h1>
       <p>
         Decant keeps what it needs to remember your perfumes, and nothing else. There are no adverts
         and no tracking, and your data is not sold.

@@ -7,18 +7,41 @@ import { DATABASE_URL } from "./env";
 // WCAG 2.2 up to level AA, plus axe's own advice on things like landmarks and headings.
 const RULES = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 
-// Scan what is on screen now. Wait for it to have loaded before calling this.
-export async function expectAccessible(page: Page) {
-  // After a click to another page, its title can arrive just after its content.
-  await expect(page).toHaveTitle(/Decant/);
-  const { violations } = await new AxeBuilder({ page }).withTags(RULES).analyze();
-  // Only the parts needed to fix a problem, so a failure is readable.
-  const problems = violations.map(({ id, help, nodes }) => ({
+// Only the parts needed to fix a problem, so a failure is readable.
+const summary = (violations: Awaited<ReturnType<AxeBuilder["analyze"]>>["violations"]) =>
+  violations.map(({ id, help, nodes }) => ({
     rule: id,
     help,
     on: nodes.map((node) => node.target.join(" ")),
   }));
-  expect(problems).toEqual([]);
+
+// Scan what is on screen now. Wait for it to have loaded before calling this.
+// The tab bar and demo notice stay put over the bottom of the screen. Whatever sits beneath
+// them when the page loads is only part visible until you scroll, and axe counts a part
+// visible link as a target that is too small. So the page is scanned with the bars hidden, and
+// then the bars are scanned on their own.
+export async function expectAccessible(page: Page) {
+  // After a click to another page, its title can arrive just after its content.
+  await expect(page).toHaveTitle(/Decant/);
+  const bars = page.locator("[data-bottom-bars]");
+  const setBars = (visibility: string) =>
+    bars.evaluateAll(
+      (all, value) => all.forEach((el) => ((el as HTMLElement).style.visibility = value)),
+      visibility,
+    );
+
+  await setBars("hidden");
+  const content = await new AxeBuilder({ page }).withTags(RULES).analyze();
+  await setBars("");
+  expect(summary(content.violations)).toEqual([]);
+
+  if (await bars.count()) {
+    const chrome = await new AxeBuilder({ page })
+      .include("[data-bottom-bars]")
+      .withTags(RULES)
+      .analyze();
+    expect(summary(chrome.violations)).toEqual([]);
+  }
 }
 
 // Sign in as a new person. No email is sent: the test puts a link's token in the database,

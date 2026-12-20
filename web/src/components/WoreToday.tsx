@@ -22,7 +22,7 @@ export default function WoreToday({ id, name }: { id: number; name?: string }) {
         disabled={saving}
         // In a list of these, the label has to say which perfume.
         aria-label={name && `Wore ${name} today`}
-        className="border-foreground rounded-md border px-4 py-2 text-sm disabled:opacity-60"
+        className="border-foreground rounded-full border-[1.5px] px-5 py-2.5 font-medium text-sm disabled:opacity-60"
       >
         Wore today
       </button>
