@@ -14,6 +14,7 @@ from app import (
     lists,
     monitoring,
     my_account,
+    my_gaps,
     my_perfumes,
     my_wheel,
     perfumes,
@@ -32,6 +33,7 @@ app.include_router(google.router)
 app.include_router(lists.router)
 app.include_router(my_account.router)
 app.include_router(my_perfumes.router)
+app.include_router(my_gaps.router)
 app.include_router(my_wheel.router)
 app.include_router(perfumes.router)
 app.include_router(wears.router)

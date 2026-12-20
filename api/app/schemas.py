@@ -136,6 +136,19 @@ class MyWheel(BaseModel):
     items: list[WheelItem]
 
 
+class Gap(BaseModel):
+    """One season or occasion, and how many owned perfumes suit it."""
+
+    name: str
+    count: int
+
+
+class MyGaps(BaseModel):
+    owned: int
+    seasons: list[Gap]
+    occasions: list[Gap]
+
+
 class WearIn(BaseModel):
     """A day you wore something. The browser sends the date, as only it knows your "today"."""
 
