@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ListTabs from "@/components/ListTabs";
 import WoreToday from "@/components/WoreToday";
 import { type CollectionItem, getCollection, isDemo, type ListName } from "@/lib/api";
 import { FORMAT_LABELS, LIST_LABELS, OCCASION_LABELS, stars } from "@/lib/lists";
@@ -58,18 +59,17 @@ export default async function Collection({ list }: { list: ListName }) {
 
   return (
     <>
-      <nav aria-label="Your lists" className="border-line flex justify-between border-b text-sm">
-        {(Object.keys(LIST_LABELS) as ListName[]).map((name) => (
-          <Link
-            key={name}
-            href={`/collection?list=${name}`}
-            aria-current={name === list ? "page" : undefined}
-            className="aria-[current=page]:border-foreground border-b-2 border-transparent py-2 aria-[current=page]:font-semibold"
-          >
-            {LIST_LABELS[name]} {items.filter((item) => item.lists.includes(name)).length}
-          </Link>
-        ))}
-      </nav>
+      <ListTabs
+        active={list}
+        counts={
+          Object.fromEntries(
+            (Object.keys(LIST_LABELS) as ListName[]).map((name) => [
+              name,
+              items.filter((item) => item.lists.includes(name)).length,
+            ]),
+          ) as Record<ListName, number>
+        }
+      />
       {shown.length > 0 ? (
         <ul>
           {shown.map((item) => (
