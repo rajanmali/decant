@@ -11,6 +11,7 @@ export type CollectionItem = components["schemas"]["CollectionItem"];
 export type MyDetails = components["schemas"]["MyDetails"];
 export type Wear = components["schemas"]["Wear"];
 export type MyWheel = components["schemas"]["MyWheel"];
+export type MyRecommendations = components["schemas"]["MyRecommendations"];
 export type WheelItem = components["schemas"]["WheelItem"];
 export type Wears = components["schemas"]["Wears"];
 export type WearIn = components["schemas"]["WearIn"];
@@ -79,6 +80,14 @@ export async function getWheel(): Promise<MyWheel | null> {
   const response = await fetch(`${API_URL}/api/my/wheel`, await asVisitor());
   if (response.status === 401) return null;
   if (!response.ok) throw new Error(`Loading your wheel failed with status ${response.status}`);
+  return response.json();
+}
+
+// Perfumes that share notes with what the user owns or likes. null when signed out.
+export async function getRecommendations(): Promise<MyRecommendations | null> {
+  const response = await fetch(`${API_URL}/api/my/recommendations`, await asVisitor());
+  if (response.status === 401) return null;
+  if (!response.ok) throw new Error(`Loading your picks failed with status ${response.status}`);
   return response.json();
 }
 
