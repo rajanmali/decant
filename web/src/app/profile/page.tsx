@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import Gaps from "@/components/Gaps";
 import ScentWheel from "@/components/ScentWheel";
-import { getWheel, isDemo } from "@/lib/api";
+import { getGaps, getWheel, isDemo } from "@/lib/api";
 
 export const metadata: Metadata = { title: "Your scent wheel · Decant" };
 
 async function YourWheel() {
-  const wheel = await getWheel();
+  const [wheel, gaps] = await Promise.all([getWheel(), getGaps()]);
 
   if (!wheel) {
     return (
@@ -20,7 +21,12 @@ async function YourWheel() {
     );
   }
 
-  return <ScentWheel {...wheel} readOnly={await isDemo()} />;
+  return (
+    <>
+      <ScentWheel {...wheel} readOnly={await isDemo()} />
+      {gaps && <Gaps {...gaps} />}
+    </>
+  );
 }
 
 export default function ProfilePage() {

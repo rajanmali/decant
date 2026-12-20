@@ -252,6 +252,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/my/gaps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My Gaps
+         * @description For each season and occasion, how many owned perfumes suit it. Zero is a gap.
+         */
+        get: operations["my_gaps_api_my_gaps_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/my/recommendations": {
         parameters: {
             query?: never;
@@ -436,6 +456,16 @@ export interface components {
             /** Angle Override */
             angle_override?: number | null;
         };
+        /**
+         * Gap
+         * @description One season or occasion, and how many owned perfumes suit it.
+         */
+        Gap: {
+            /** Name */
+            name: string;
+            /** Count */
+            count: number;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -471,6 +501,15 @@ export interface components {
             occasions: ("work" | "weekends" | "evenings" | "special")[];
             /** Angle Override */
             angle_override: number | null;
+        };
+        /** MyGaps */
+        MyGaps: {
+            /** Owned */
+            owned: number;
+            /** Seasons */
+            seasons: components["schemas"]["Gap"][];
+            /** Occasions */
+            occasions: components["schemas"]["Gap"][];
         };
         /** MyRecommendations */
         MyRecommendations: {
@@ -1346,6 +1385,44 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_gaps_api_my_gaps_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyGaps"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };

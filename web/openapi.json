@@ -898,6 +898,59 @@
         }
       }
     },
+    "/api/my/gaps": {
+      "get": {
+        "tags": [
+          "gaps"
+        ],
+        "summary": "My Gaps",
+        "description": "For each season and occasion, how many owned perfumes suit it. Zero is a gap.",
+        "operationId": "my_gaps_api_my_gaps_get",
+        "parameters": [
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyGaps"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/my/recommendations": {
       "get": {
         "tags": [
@@ -1546,6 +1599,25 @@
         "title": "DetailsIn",
         "description": "A change to what you say about a perfume. Fields left out stay as they are."
       },
+      "Gap": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "count"
+        ],
+        "title": "Gap",
+        "description": "One season or occasion, and how many owned perfumes suit it."
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -1676,6 +1748,35 @@
           "angle_override"
         ],
         "title": "MyDetails"
+      },
+      "MyGaps": {
+        "properties": {
+          "owned": {
+            "type": "integer",
+            "title": "Owned"
+          },
+          "seasons": {
+            "items": {
+              "$ref": "#/components/schemas/Gap"
+            },
+            "type": "array",
+            "title": "Seasons"
+          },
+          "occasions": {
+            "items": {
+              "$ref": "#/components/schemas/Gap"
+            },
+            "type": "array",
+            "title": "Occasions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "owned",
+          "seasons",
+          "occasions"
+        ],
+        "title": "MyGaps"
       },
       "MyRecommendations": {
         "properties": {
