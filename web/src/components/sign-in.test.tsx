@@ -61,7 +61,8 @@ test("sends the token from the address when the button is pressed", async () => 
 
   fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
 
-  await vi.waitFor(() => expect(loadPage).toHaveBeenCalledWith("/"));
+  await vi.waitFor(() => expect(loadPage).toHaveBeenCalledWith("/collection"));
+  expect(screen.getByRole("status").textContent).toContain("You are signed in");
   expect(fetch.mock.calls[0][1].body).toBe('{"token":"abc123"}');
 });
 
