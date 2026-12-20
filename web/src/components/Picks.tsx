@@ -1,0 +1,39 @@
+import Link from "next/link";
+import { getRecommendations } from "@/lib/api";
+
+const SHOWN_NOTES = 4;
+
+// Perfumes you have not listed that share notes with the ones you own or like.
+export default async function Picks() {
+  const picks = await getRecommendations();
+  if (!picks || picks.items.length === 0) return null;
+
+  return (
+    <section aria-labelledby="picks" className="flex flex-col gap-2">
+      <h2 id="picks" className="font-serif text-xl">
+        You might like
+      </h2>
+      <p className="text-muted text-sm">
+        Picked by the notes they share with the {picks.based_on} perfumes you own or like. Rarer
+        notes count for more.
+      </p>
+      <ul>
+        {picks.items.map(({ perfume, shared_notes }) => (
+          <li key={perfume.id} className="border-line border-b">
+            <Link href={`/perfumes/${perfume.id}`} className="group block py-3">
+              <h3 className="font-serif text-lg wrap-break-word group-hover:underline">
+                {perfume.name}
+              </h3>
+              <p className="text-muted text-sm">
+                {perfume.house} · Shares{" "}
+                {shared_notes.slice(0, SHOWN_NOTES).join(", ").toLowerCase()}
+                {shared_notes.length > SHOWN_NOTES &&
+                  ` and ${shared_notes.length - SHOWN_NOTES} more`}
+              </p>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}

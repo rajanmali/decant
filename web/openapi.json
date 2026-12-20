@@ -898,6 +898,59 @@
         }
       }
     },
+    "/api/my/recommendations": {
+      "get": {
+        "tags": [
+          "recommendations"
+        ],
+        "summary": "My Recommendations",
+        "description": "Perfumes on none of your lists, best match first, each with the notes that matched.",
+        "operationId": "my_recommendations_api_my_recommendations_get",
+        "parameters": [
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyRecommendations"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/my/wheel": {
       "get": {
         "tags": [
@@ -1624,6 +1677,27 @@
         ],
         "title": "MyDetails"
       },
+      "MyRecommendations": {
+        "properties": {
+          "based_on": {
+            "type": "integer",
+            "title": "Based On"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Recommendation"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "based_on",
+          "items"
+        ],
+        "title": "MyRecommendations"
+      },
       "MyWheel": {
         "properties": {
           "families": {
@@ -2066,6 +2140,26 @@
         "additionalProperties": false,
         "type": "object",
         "title": "PyramidIn"
+      },
+      "Recommendation": {
+        "properties": {
+          "perfume": {
+            "$ref": "#/components/schemas/PerfumeSummary"
+          },
+          "shared_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Shared Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "perfume",
+          "shared_notes"
+        ],
+        "title": "Recommendation"
       },
       "SearchResults": {
         "properties": {

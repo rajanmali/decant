@@ -252,6 +252,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/my/recommendations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My Recommendations
+         * @description Perfumes on none of your lists, best match first, each with the notes that matched.
+         */
+        get: operations["my_recommendations_api_my_recommendations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/my/wheel": {
         parameters: {
             query?: never;
@@ -452,6 +472,13 @@ export interface components {
             /** Angle Override */
             angle_override: number | null;
         };
+        /** MyRecommendations */
+        MyRecommendations: {
+            /** Based On */
+            based_on: number;
+            /** Items */
+            items: components["schemas"]["Recommendation"][];
+        };
         /** MyWheel */
         MyWheel: {
             /** Families */
@@ -586,6 +613,12 @@ export interface components {
              * @default []
              */
             unspecified: string[];
+        };
+        /** Recommendation */
+        Recommendation: {
+            perfume: components["schemas"]["PerfumeSummary"];
+            /** Shared Notes */
+            shared_notes: string[];
         };
         /** SearchResults */
         SearchResults: {
@@ -1313,6 +1346,44 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_recommendations_api_my_recommendations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyRecommendations"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };
