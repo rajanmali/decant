@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import Loader from "@/components/Loader";
 import PerfumeDetails from "@/components/PerfumeDetails";
+import { PerfumeSkeleton } from "@/components/Skeleton";
 import { getPerfume } from "@/lib/api";
 
 export async function generateMetadata({ params }: PageProps<"/perfumes/[id]">): Promise<Metadata> {
@@ -16,7 +16,7 @@ export default function PerfumePage({ params }: PageProps<"/perfumes/[id]">) {
       <Link href="/" className="self-start py-1 underline">
         Search
       </Link>
-      <Suspense fallback={<Loader label="Loading this perfume" />}>
+      <Suspense fallback={<PerfumeSkeleton />}>
         {params.then(({ id }) => (
           <PerfumeDetails id={id} />
         ))}

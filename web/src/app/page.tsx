@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Results from "@/components/Results";
 import RingMark from "@/components/RingMark";
 import SearchForm from "@/components/SearchForm";
+import { ResultsSkeleton } from "@/components/Skeleton";
 import { parseSearch } from "@/lib/search";
 
 // Reading the address happens inside Suspense, so the heading can be served immediately.
@@ -13,7 +14,7 @@ async function Search({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
       {/* The key resets the input when the address changes, e.g. with the back button. */}
       <SearchForm key={q} q={q} />
       {/* A new key shows the loading message again for each new search. */}
-      <Suspense key={`${q}|${page}`} fallback={<p role="status">Searching…</p>}>
+      <Suspense key={`${q}|${page}`} fallback={<ResultsSkeleton />}>
         <Results q={q} page={page} />
       </Suspense>
     </>
