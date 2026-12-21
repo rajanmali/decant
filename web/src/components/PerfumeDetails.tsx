@@ -6,6 +6,7 @@ import NotesPyramid from "@/components/NotesPyramid";
 import OwnActions from "@/components/OwnActions";
 import { currentUser, getMyDetails, getPerfume } from "@/lib/api";
 import { concentrationLabel } from "@/lib/search";
+import { SHADES } from "@/lib/wheel";
 
 const list = (values: string[]) => new Intl.ListFormat("en-AU").format(values);
 
@@ -21,6 +22,9 @@ export default async function PerfumeDetails({ id }: { id: string }) {
     perfume.year,
   ].filter(Boolean);
   const secondary = perfume.wheel_secondary_family;
+  // The family's colour, used in a few quiet places: the top band, the family badge, the rule
+  // by the description and the lines around the facts. Everything is still readable without it.
+  const shade = SHADES[perfume.wheel_family as keyof typeof SHADES] ?? "#c2b6d2";
 
   const facts = [
     [
@@ -32,8 +36,8 @@ export default async function PerfumeDetails({ id }: { id: string }) {
   ].filter(([, value]) => value);
 
   return (
-    <article className="flex flex-col gap-6">
-      <header>
+    <article className="flex flex-col gap-6" style={{ "--family": shade } as React.CSSProperties}>
+      <header className="rounded-3xl bg-[color-mix(in_srgb,var(--family)_30%,var(--surface))] px-5 py-5">
         <h1 className="font-display font-semibold tracking-tight text-4xl wrap-break-word">
           {perfume.name}
         </h1>
@@ -42,6 +46,14 @@ export default async function PerfumeDetails({ id }: { id: string }) {
           {perfume.house_country && <span className="text-muted"> · {perfume.house_country}</span>}
         </p>
         {release.length > 0 && <p className="text-muted text-sm">{release.join(" · ")}</p>}
+        <p className="mt-3">
+          <span
+            className="inline-block rounded-full px-3 py-1 text-sm font-medium"
+            style={{ background: shade }}
+          >
+            {perfume.wheel_family}
+          </span>
+        </p>
       </header>
 
       {perfume.mine && (
@@ -70,10 +82,12 @@ export default async function PerfumeDetails({ id }: { id: string }) {
       )}
 
       {perfume.description && (
-        <p className="font-reading text-lg leading-relaxed">{perfume.description}</p>
+        <p className="font-reading border-l-4 border-(--family) pl-4 text-lg leading-relaxed">
+          {perfume.description}
+        </p>
       )}
 
-      <dl className="border-line grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border-y py-4 text-sm">
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 border-y border-[color-mix(in_srgb,var(--family)_60%,var(--line))] py-4 text-sm">
         {facts.map(([term, value]) => (
           <div key={term} className="contents">
             <dt className="text-muted">{term}</dt>
