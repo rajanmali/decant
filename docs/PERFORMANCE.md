@@ -101,3 +101,19 @@ So there is one local page over 2.5 s (the wheel, 2706 against 2433 before), and
 **To do:** measure the live site after the next release, and treat the live numbers as the check. If a live page is over 2.5 s, the next steps are to load the font only after the page has loaded, or to drop it for body text.
 
 The perf script now measures each signed-in page at its address under the account's username (the old addresses redirect, and the redirect was being counted), can measure just some pages with `ONLY=/,/demo/wheel`, and takes `ORIGIN` for a copy served on a port other than the API's own site.
+
+### 21 December 2026: the live site after v0.4.0 (#141)
+
+Measured on the live site after the release (median of 5 runs, the demo account).
+
+| Page | Score | LCP ms | CLS | TBT ms | FCP ms | Total KB | JS KB |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| / | 99 | 1967 | 0.000 | 0 | 918 | 218 | 148 |
+| search | 100 | 918 | 0.000 | 0 | 918 | 218 | 148 |
+| a perfume | 99 | 1961 | 0.000 | 0 | 914 | 216 | 148 |
+| /demo | 100 | 914 | 0.000 | 0 | 914 | 209 | 145 |
+| collection | 99 | 2109 | 0.000 | 0 | 1067 | 223 | 149 |
+| wheel | 99 | 2120 | 0.000 | 0 | 1071 | 223 | 152 |
+| wear log | 99 | 1962 | 0.000 | 0 | 916 | 218 | 148 |
+
+Every page is within the budget. The slowest is 2120 ms against 2500 ms, and the wheel page that was over locally is at 2.1 s live. The redesign's extra weight (about 25 KB per page against the 2.5 s limit) is not a problem, so the font stays as it is.
