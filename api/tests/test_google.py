@@ -76,6 +76,7 @@ def test_signs_in(client: TestClient, session: Session, google: FakeGoogle) -> N
     assert challenge(google.sent["code_verifier"]) == asked["code_challenge"]
     assert client.get("/api/auth/me").json() == {
         "email": "person@example.com",
+        "username": "person",
         "display_name": "Person",
         "is_demo": False,
     }

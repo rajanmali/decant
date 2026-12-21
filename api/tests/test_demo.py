@@ -94,3 +94,11 @@ def test_seeding_again_does_not_duplicate(session: Session, seeded: None) -> Non
     session.commit()
     assert session.scalar(select(func.count()).select_from(ListEntry)) == before
     assert session.scalar(select(func.count()).select_from(User)) == 1
+
+
+def test_the_demo_is_called_demo_and_cannot_rename(visitor: TestClient) -> None:
+    assert visitor.get("/api/auth/me").json()["username"] == "demo"
+
+    response = visitor.patch("/api/my/account", json={"username": "mine"})
+
+    assert response.status_code == 403

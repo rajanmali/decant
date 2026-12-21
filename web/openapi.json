@@ -657,6 +657,66 @@
       }
     },
     "/api/my/account": {
+      "patch": {
+        "tags": [
+          "account"
+        ],
+        "summary": "Change Username",
+        "description": "Rename the signed-in user. The name is for the address of their pages.",
+        "operationId": "change_username_api_my_account_patch",
+        "parameters": [
+          {
+            "name": "decant_session",
+            "in": "cookie",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Decant Session"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UsernameIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          }
+        }
+      },
       "delete": {
         "tags": [
           "account"
@@ -2315,6 +2375,10 @@
             "type": "string",
             "title": "Email"
           },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
           "display_name": {
             "anyOf": [
               {
@@ -2334,10 +2398,25 @@
         "type": "object",
         "required": [
           "email",
+          "username",
           "display_name",
           "is_demo"
         ],
         "title": "UserOut"
+      },
+      "UsernameIn": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "username"
+        ],
+        "title": "UsernameIn"
       },
       "ValidationError": {
         "properties": {

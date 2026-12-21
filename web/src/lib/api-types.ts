@@ -211,7 +211,11 @@ export interface paths {
         delete: operations["delete_account_api_my_account_delete"];
         options?: never;
         head?: never;
-        patch?: never;
+        /**
+         * Change Username
+         * @description Rename the signed-in user. The name is for the address of their pages.
+         */
+        patch: operations["change_username_api_my_account_patch"];
         trace?: never;
     };
     "/api/my/perfumes": {
@@ -679,10 +683,17 @@ export interface components {
         UserOut: {
             /** Email */
             email: string;
+            /** Username */
+            username: string;
             /** Display Name */
             display_name: string | null;
             /** Is Demo */
             is_demo: boolean;
+        };
+        /** UsernameIn */
+        UsernameIn: {
+            /** Username */
+            username: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -1260,6 +1271,60 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
                 };
+            };
+        };
+    };
+    change_username_api_my_account_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UsernameIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
