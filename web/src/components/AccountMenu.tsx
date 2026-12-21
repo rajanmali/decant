@@ -7,17 +7,47 @@ import SignOutButton from "@/components/SignOutButton";
 
 const ITEM = "block w-full rounded-xl px-3 py-2.5 text-left hover:bg-background";
 
-// Your name in the header opens a small panel: your pages, your profile and sign out.
+const personIcon = (
+  <svg
+    viewBox="0 0 24 24"
+    width="22"
+    height="22"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.7"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <circle cx="12" cy="8.5" r="3.5" />
+    <path d="M5 20c.8-3.6 3.5-5.5 7-5.5s6.2 1.9 7 5.5" />
+  </svg>
+);
+
+// Your name opens a small panel: your pages, your profile and sign out.
+// "header" is a button in the top bar, with the panel dropping down. "tab" is the right half of
+// the phone's bottom bar, with the panel opening upwards.
 // It is a button that shows and hides a list of links, which is simpler for keyboards and
 // screen readers than a menu role, and Tab walks through it like any other links.
 // It closes on Escape (focus goes back to the button), a press outside, tabbing away, or when
 // you choose something.
-export default function AccountMenu({ name, username }: { name: string; username: string }) {
+export default function AccountMenu({
+  name,
+  username,
+  variant,
+}: {
+  name: string;
+  username: string;
+  variant: "header" | "tab";
+}) {
+  const up = variant === "tab";
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const panel = useId();
   const path = usePathname();
+  const onYourPages = path === `/${username}` || path.startsWith(`/${username}/`);
 
   // Going to another page closes it. (Set during the render, not in an effect, so there is no
   // frame with the old menu open on the new page.)
@@ -39,7 +69,7 @@ export default function AccountMenu({ name, username }: { name: string; username
   return (
     <div
       ref={root}
-      className="relative ml-auto min-w-0"
+      className={up ? "relative" : "relative ml-auto hidden min-w-0 md:block"}
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
           setOpen(false);
@@ -56,46 +86,69 @@ export default function AccountMenu({ name, username }: { name: string; username
         aria-expanded={open}
         aria-controls={panel}
         onClick={() => setOpen(!open)}
-        className="text-muted flex max-w-full items-center gap-1 py-2 underline-offset-4 hover:underline"
+        className={
+          up
+            ? `flex w-full flex-col items-center gap-0.5 pt-2 pb-1.5 text-xs ${
+                onYourPages || open ? "text-foreground font-semibold" : "text-muted"
+              }`
+            : `flex max-w-full items-center gap-1 py-2 underline-offset-4 hover:underline ${
+                onYourPages || open ? "text-foreground" : "text-muted"
+              }`
+        }
       >
-        <span className="truncate">{name}</span>
-        <svg
-          viewBox="0 0 12 12"
-          width="12"
-          height="12"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-          focusable="false"
-          className={`shrink-0 transition-transform motion-reduce:transition-none ${
-            open ? "rotate-180" : ""
-          }`}
-        >
-          <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
-        </svg>
+        {up ? (
+          <span className="relative">
+            {personIcon}
+            {onYourPages && (
+              <span
+                aria-hidden="true"
+                className="bg-amber absolute -top-1 -right-1 size-2 rounded-full"
+              />
+            )}
+          </span>
+        ) : null}
+        <span className={up ? "max-w-[9ch] truncate" : "truncate"}>{name}</span>
+        {!up && (
+          <svg
+            viewBox="0 0 12 12"
+            width="12"
+            height="12"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            focusable="false"
+            className={`shrink-0 transition-transform motion-reduce:transition-none ${
+              open ? "rotate-180" : ""
+            }`}
+          >
+            <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
+          </svg>
+        )}
       </button>
 
       {open && (
         <div
           id={panel}
-          className="account-panel bg-surface border-line absolute top-full right-0 z-20 mt-1 w-56 rounded-2xl border p-1.5 shadow-lg"
+          style={{ transformOrigin: up ? "bottom right" : "top right" }}
+          className={`account-panel bg-surface border-line absolute right-0 z-20 w-56 rounded-2xl border p-1.5 shadow-lg ${
+            up ? "bottom-full mb-2" : "top-full mt-1"
+          }`}
         >
           <ul>
-            {/* On a wide screen the header already has these three. */}
-            <li className="md:hidden">
+            <li>
               <Link href={`/${username}/collection`} className={ITEM}>
                 Collection
               </Link>
             </li>
-            <li className="md:hidden">
+            <li>
               <Link href={`/${username}/wear-log`} className={ITEM}>
                 Wear log
               </Link>
             </li>
-            <li className="md:hidden">
+            <li>
               <Link href={`/${username}/wheel`} className={ITEM}>
                 Wheel
               </Link>

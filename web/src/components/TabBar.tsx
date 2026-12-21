@@ -5,5 +5,7 @@ import { currentUser } from "@/lib/api";
 export default async function TabBar() {
   const user = await currentUser();
   if (!user) return null;
-  return <NavLinks variant="tabs" username={user.username} />;
+  return (
+    <NavLinks variant="tabs" username={user.username} name={user.display_name ?? user.email} />
+  );
 }

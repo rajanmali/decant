@@ -2,10 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { expectAccessible, signIn, title } from "./helpers";
 
 async function openProfile(page: Page) {
-  await page
-    .getByRole("banner")
-    .getByRole("button", { name: /@example\.com$/ })
-    .click();
+  await page.getByRole("button", { name: /@example\.com$/ }).click();
   await page.getByRole("link", { name: "Profile" }).click();
 }
 
@@ -37,13 +34,16 @@ test("your pages live under your username, and the profile can rename it", async
   await expect(title(page, "Your profile")).toBeVisible();
 
   // The menu opens from the name, and Escape closes it.
-  const menu = page.getByRole("banner").getByRole("button", { name: /@example\.com$/ });
+  const menu = page.getByRole("button", { name: /@example\.com$/ });
   await menu.click();
   await expect(page.getByRole("link", { name: "Profile" })).toBeVisible();
-  await expectAccessible(page);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("link", { name: "Profile" })).toBeHidden();
   await expect(menu).toBeFocused();
+  // Open again for the accessibility scan (which briefly hides the bottom bar, so it may close).
+  await menu.click();
+  await expect(page.getByRole("link", { name: "Profile" })).toBeVisible();
+  await expectAccessible(page);
   await expect(page.getByRole("main").getByRole("link", { name: /^Wear log/ })).toHaveAttribute(
     "href",
     `/${first}/wear-log`,
