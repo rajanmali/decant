@@ -50,3 +50,10 @@ test("shows nothing when there are no picks or you are signed out", async () => 
   const out = render(await Picks());
   expect(out.container.innerHTML).toBe("");
 });
+
+test("says 1 perfume, not 1 perfumes", async () => {
+  respondWith(200, { based_on: 1, items: [{ perfume, shared_notes: ["Salt", "Mint"] }] });
+  render(await Picks());
+
+  expect(screen.getByText(/the 1 perfume you own or like/)).toBeTruthy();
+});
