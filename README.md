@@ -2,7 +2,7 @@
 
 Track the fragrances you own and want, log what you wear, and see your taste on a scent wheel.
 
-**Status:** You can search 1,479 perfumes, see each one’s notes pyramid, sign in, keep lists, log what you wear and see your collection on a scent wheel. A read-only demo is at `/demo`. It is live at [decant.rajanmali.com](https://decant.rajanmali.com), with sign-in not turned on yet. See the [milestones](https://github.com/rajanmali/decant/milestones).
+**Status:** Version 0.4.0 is live at [decant.rajanmali.com](https://decant.rajanmali.com). You can search 1,479 perfumes, see each one’s notes pyramid, sign in with Google or an email link, keep lists, log what you wear, see your collection on a scent wheel, and get picks and gaps based on what you own. Your pages live at `/<username>/…`. A read-only demo is at `/demo`. See the [milestones](https://github.com/rajanmali/decant/milestones).
 
 ## Planned features
 
@@ -11,6 +11,8 @@ Track the fragrances you own and want, log what you wear, and see your taste on 
 - Add perfumes the catalogue is missing
 - Wear log
 - An original 14-family scent wheel of your collection
+- "You might like" picks from the notes you share, and a gap finder for seasons and occasions you have nothing for
+- A username, a profile page and a settings page (privacy, sign out, delete account)
 
 ## Stack
 
@@ -27,7 +29,7 @@ docker compose down           # stop (add -v to also delete the database)
 
 The API applies database migrations when it starts. API tests need the database: `docker compose up -d db`, then `cd api && uv run pytest`.
 
-Sign-in needs a `.env` (copy `.env.example`) with a [Resend](https://resend.com) key. Without it the catalogue still works.
+Sign-in needs a `.env` (copy `.env.example`): a [Resend](https://resend.com) key and sender for email links, and a Google client for Google sign-in. Without them the catalogue still works.
 
 Browser tests (search, the demo, signing in, keeping a collection) run the built app against a real database and check each screen with [axe](https://github.com/dequelabs/axe-core). They use their own ports and database, so your data is left alone:
 

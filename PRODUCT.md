@@ -22,14 +22,14 @@ You smell a dozen things, write names on a card, and lose track of what you like
 - Your own private entries
 - Occasion tags
 - Wear log
-- Scent wheel and profile
+- Scent wheel
+- A username, profile and settings page
+- Recommendations from shared notes (no AI), and a gap finder for seasons and occasions you have nothing for
 - Privacy page and account deletion
 - A read-only demo account
 
 ## Later
 
-- Recommendations from shared notes (no AI at first)
-- Gap finder: seasons and occasions you have nothing for
 - Custom lists, bottle size and price, shareable profile
 
 ## Not doing
