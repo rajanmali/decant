@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { type ReactNode, Suspense } from "react";
 import DeleteAccount from "@/components/DeleteAccount";
+import Loader from "@/components/Loader";
 import { currentUser } from "@/lib/api";
 
 export const metadata: Metadata = { title: "Privacy · Decant" };
@@ -89,7 +90,7 @@ export default function PrivacyPage() {
           The database is backed up every night. Each backup is kept for 14 days, so deleted data
           can remain in backups for that long.
         </p>
-        <Suspense fallback={<p role="status">Loading…</p>}>
+        <Suspense fallback={<Loader />}>
           <YourAccount />
         </Suspense>
       </Section>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import Loader from "@/components/Loader";
 import PerfumeDetails from "@/components/PerfumeDetails";
 import { getPerfume } from "@/lib/api";
 
@@ -15,7 +16,7 @@ export default function PerfumePage({ params }: PageProps<"/perfumes/[id]">) {
       <Link href="/" className="self-start py-1 underline">
         Search
       </Link>
-      <Suspense fallback={<p role="status">Loading…</p>}>
+      <Suspense fallback={<Loader label="Loading this perfume" />}>
         {params.then(({ id }) => (
           <PerfumeDetails id={id} />
         ))}

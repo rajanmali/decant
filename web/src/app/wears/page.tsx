@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import Loader from "@/components/Loader";
 import WearHistory from "@/components/WearHistory";
 import { parseSearch } from "@/lib/search";
 
@@ -13,7 +14,7 @@ export default function WearsPage({ searchParams }: PageProps<"/wears">) {
         Search
       </Link>
       <h1 className="font-display font-semibold tracking-tight text-4xl">Your wear log</h1>
-      <Suspense fallback={<p role="status">Loading…</p>}>
+      <Suspense fallback={<Loader />}>
         {searchParams.then(({ page }) => (
           <WearHistory page={parseSearch({ page }).page} />
         ))}

@@ -4,11 +4,11 @@ import { SHADES } from "@/lib/wheel";
 
 const FAMILIES = Object.values(FAMILY_GROUPS).flat();
 
-type Props = { size: number; draw?: boolean };
+type Props = { size: number; draw?: boolean; loop?: boolean };
 
 // The 14 families as a plain ring: the brand mark, and the opening of the home page.
 // It carries no data and is hidden from screen readers. With `draw` it pours in once.
-export default function RingMark({ size, draw = false }: Props) {
+export default function RingMark({ size, draw = false, loop = false }: Props) {
   const segment = 360 / FAMILIES.length;
   // Degrees clockwise from the top, around the middle of a 100 by 100 box.
   const at = (angle: number, radius: number) => {
@@ -23,7 +23,7 @@ export default function RingMark({ size, draw = false }: Props) {
       height={size}
       aria-hidden="true"
       focusable="false"
-      className={draw ? "ring-in" : undefined}
+      className={loop ? "ring-loop" : draw ? "ring-in" : undefined}
     >
       {FAMILIES.map((family, index) => {
         const from = index * segment;

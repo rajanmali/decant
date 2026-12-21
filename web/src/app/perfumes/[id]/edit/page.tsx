@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import Loader from "@/components/Loader";
 import PerfumeForm from "@/components/PerfumeForm";
 import { getPerfume } from "@/lib/api";
 
@@ -26,7 +27,7 @@ async function EditForm({ params }: Pick<PageProps<"/perfumes/[id]/edit">, "para
 export default function EditPage({ params }: PageProps<"/perfumes/[id]/edit">) {
   return (
     <main className="mx-auto flex w-full max-w-xl md:max-w-2xl flex-1 flex-col gap-5 px-4 py-8">
-      <Suspense fallback={<p role="status">Loading…</p>}>
+      <Suspense fallback={<Loader />}>
         <EditForm params={params} />
       </Suspense>
     </main>
