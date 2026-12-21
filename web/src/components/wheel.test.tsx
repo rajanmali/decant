@@ -134,3 +134,77 @@ test("moves a perfume and saves where it was put", async () => {
   await waitFor(() => expect(screen.queryByRole("slider")).toBeNull());
   expect(saved()).toEqual({ angle_override: null });
 });
+
+// jsdom's pointer events carry no coordinates, so send mouse events under the pointer names.
+function pointer(target: Element, type: string, init: MouseEventInit) {
+  fireEvent(target, new MouseEvent(type, { bubbles: true, ...init }));
+}
+
+function labelPositions(container: HTMLElement) {
+  return [...container.querySelectorAll("[data-testid=wheel] text")].map((text) => [
+    text.textContent,
+    text.getAttribute("y"),
+  ]);
+}
+
+test("placing uses the one wheel, and the other names and the picture stay put", () => {
+  const items = [item(1, { angle: 40 }), item(2, { angle: 120 }), item(3, { angle: 250 })];
+  const { container } = render(<ScentWheel families={families} items={items} />);
+  const before = labelPositions(container);
+  const heightBefore = container.querySelector("[data-testid=wheel]")?.getAttribute("viewBox");
+
+  fireEvent.click(screen.getByRole("button", { name: "Move Perfume 2 on the wheel" }));
+  fireEvent.change(screen.getByRole("slider"), { target: { value: "200" } });
+  fireEvent.change(screen.getByRole("slider"), { target: { value: "10" } });
+
+  // One wheel only, with the dot being placed on it.
+  expect(container.querySelectorAll("svg[data-testid=wheel]")).toHaveLength(1);
+  expect(screen.queryByTestId("placing-wheel")).toBeNull();
+  expect(screen.getByTestId("placing-dot")).toBeTruthy();
+  // The names of the others have not moved, nor has the picture's size.
+  expect(labelPositions(container)).toEqual(before.filter(([name]) => name !== "Perfume 2"));
+  expect(container.querySelector("[data-testid=wheel]")?.getAttribute("viewBox")).toBe(
+    heightBefore,
+  );
+});
+
+test("tapping or dragging on the wheel moves the dot being placed", () => {
+  const { container } = render(<ScentWheel families={families} items={[item(1)]} />);
+  fireEvent.click(screen.getByRole("button", { name: "Move Perfume 1 on the wheel" }));
+  const wheel = container.querySelector("[data-testid=wheel]") as SVGSVGElement;
+  const [, , width, height] = wheel.getAttribute("viewBox")!.split(" ").map(Number);
+  // The picture drawn at its own size, so a client pixel is one unit of the picture.
+  wheel.getBoundingClientRect = () => ({ left: 0, top: 0, width, height }) as DOMRect;
+
+  // Right of the middle of the ring: 90 degrees, the "Soft Amber" family.
+  pointer(wheel, "pointerdown", { clientX: width / 2 + 60, clientY: height / 2 });
+  expect(screen.getByRole("slider").getAttribute("aria-valuetext")).toBe("Soft Amber, 90 degrees");
+
+  // Dragging straight down is 180 degrees.
+  pointer(wheel, "pointermove", { clientX: width / 2, clientY: height / 2 + 60, buttons: 1 });
+  expect(screen.getByRole("slider").getAttribute("aria-valuetext")).toBe(
+    "Mossy Woods, 180 degrees",
+  );
+});
+
+test("the wheel ignores taps when nothing is being placed", () => {
+  const { container } = render(<ScentWheel families={families} items={[item(1)]} />);
+  const wheel = container.querySelector("[data-testid=wheel]") as SVGSVGElement;
+
+  pointer(wheel, "pointerdown", { clientX: 100, clientY: 100 });
+
+  expect(screen.queryByRole("slider")).toBeNull();
+  expect(screen.queryByTestId("placing-dot")).toBeNull();
+});
+
+test("cancelling goes back to the Move button, and no other button is lost", () => {
+  render(<ScentWheel families={families} items={[item(1), item(2)]} />);
+
+  fireEvent.click(screen.getByRole("button", { name: "Move Perfume 1 on the wheel" }));
+  expect(screen.getByText("Placing it on the wheel above")).toBeTruthy();
+  expect(screen.getByRole("button", { name: "Move Perfume 2 on the wheel" })).toBeTruthy();
+
+  fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+  expect(screen.queryByRole("slider")).toBeNull();
+  expect(screen.getByRole("button", { name: "Move Perfume 1 on the wheel" })).toBeTruthy();
+});

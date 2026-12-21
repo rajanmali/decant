@@ -1,5 +1,6 @@
 """The shapes of API requests and responses."""
 
+import re
 from datetime import UTC, date, datetime, timedelta
 from typing import Annotated, Literal
 
@@ -12,6 +13,7 @@ from pydantic import (
     field_validator,
 )
 
+from app.models import USERNAME_PATTERN
 from app.wheel import Family
 
 Concentration = Literal[
@@ -136,6 +138,29 @@ class MyWheel(BaseModel):
     items: list[WheelItem]
 
 
+class Gap(BaseModel):
+    """One season or occasion, and how many owned perfumes suit it."""
+
+    name: str
+    count: int
+
+
+class MyGaps(BaseModel):
+    owned: int
+    seasons: list[Gap]
+    occasions: list[Gap]
+
+
+class Recommendation(BaseModel):
+    perfume: PerfumeSummary
+    shared_notes: list[str]  # the rarest first
+
+
+class MyRecommendations(BaseModel):
+    based_on: int  # how many owned or liked perfumes the picks come from
+    items: list[Recommendation]
+
+
 class WearIn(BaseModel):
     """A day you wore something. The browser sends the date, as only it knows your "today"."""
 
@@ -212,8 +237,29 @@ class TokenIn(BaseModel):
 
 class UserOut(BaseModel):
     email: str
+    username: str
     display_name: str | None
     is_demo: bool
+
+
+class UsernameIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    username: str
+
+    @field_validator("username", mode="before")
+    @classmethod
+    def tidy(cls, value: object) -> object:
+        return value.strip().lower() if isinstance(value, str) else value
+
+    @field_validator("username")
+    @classmethod
+    def valid(cls, value: str) -> str:
+        if not re.fullmatch(USERNAME_PATTERN, value):
+            raise ValueError(
+                "Use 3 to 30 letters, numbers or hyphens, not starting or ending with a hyphen"
+            )
+        return value
 
 
 class PyramidIn(BaseModel):

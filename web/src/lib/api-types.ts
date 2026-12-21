@@ -211,7 +211,11 @@ export interface paths {
         delete: operations["delete_account_api_my_account_delete"];
         options?: never;
         head?: never;
-        patch?: never;
+        /**
+         * Change Username
+         * @description Rename the signed-in user. The name is for the address of their pages.
+         */
+        patch: operations["change_username_api_my_account_patch"];
         trace?: never;
     };
     "/api/my/perfumes": {
@@ -247,6 +251,46 @@ export interface paths {
         post?: never;
         /** Remove Perfume */
         delete: operations["remove_perfume_api_my_perfumes__perfume_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/my/gaps": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My Gaps
+         * @description For each season and occasion, how many owned perfumes suit it. Zero is a gap.
+         */
+        get: operations["my_gaps_api_my_gaps_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/my/recommendations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * My Recommendations
+         * @description Perfumes on none of your lists, best match first, each with the notes that matched.
+         */
+        get: operations["my_recommendations_api_my_recommendations_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -416,6 +460,16 @@ export interface components {
             /** Angle Override */
             angle_override?: number | null;
         };
+        /**
+         * Gap
+         * @description One season or occasion, and how many owned perfumes suit it.
+         */
+        Gap: {
+            /** Name */
+            name: string;
+            /** Count */
+            count: number;
+        };
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -451,6 +505,22 @@ export interface components {
             occasions: ("work" | "weekends" | "evenings" | "special")[];
             /** Angle Override */
             angle_override: number | null;
+        };
+        /** MyGaps */
+        MyGaps: {
+            /** Owned */
+            owned: number;
+            /** Seasons */
+            seasons: components["schemas"]["Gap"][];
+            /** Occasions */
+            occasions: components["schemas"]["Gap"][];
+        };
+        /** MyRecommendations */
+        MyRecommendations: {
+            /** Based On */
+            based_on: number;
+            /** Items */
+            items: components["schemas"]["Recommendation"][];
         };
         /** MyWheel */
         MyWheel: {
@@ -587,6 +657,12 @@ export interface components {
              */
             unspecified: string[];
         };
+        /** Recommendation */
+        Recommendation: {
+            perfume: components["schemas"]["PerfumeSummary"];
+            /** Shared Notes */
+            shared_notes: string[];
+        };
         /** SearchResults */
         SearchResults: {
             /** Items */
@@ -607,10 +683,17 @@ export interface components {
         UserOut: {
             /** Email */
             email: string;
+            /** Username */
+            username: string;
             /** Display Name */
             display_name: string | null;
             /** Is Demo */
             is_demo: boolean;
+        };
+        /** UsernameIn */
+        UsernameIn: {
+            /** Username */
+            username: string;
         };
         /** ValidationError */
         ValidationError: {
@@ -1191,6 +1274,60 @@ export interface operations {
             };
         };
     };
+    change_username_api_my_account_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UsernameIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserOut"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     add_perfume_api_my_perfumes_post: {
         parameters: {
             query?: never;
@@ -1313,6 +1450,82 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_gaps_api_my_gaps_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyGaps"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    my_recommendations_api_my_recommendations_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: {
+                decant_session?: string | null;
+            };
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyRecommendations"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };

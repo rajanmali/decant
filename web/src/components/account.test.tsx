@@ -19,13 +19,21 @@ function respondWith(status: number) {
 
 const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
 
+// Holds the button for a second and a half, which is longer than the button needs.
+async function hold() {
+  vi.useFakeTimers();
+  fireEvent.pointerDown(screen.getByRole("button", { name: "Hold to delete everything" }));
+  await vi.advanceTimersByTimeAsync(1500);
+  vi.useRealTimers();
+}
+
 test("asks first, then deletes and leaves for the front page", async () => {
   const fetch = respondWith(204);
   render(<DeleteAccount />);
 
   click("Delete my account");
   expect(fetch).not.toHaveBeenCalled();
-  click("Yes, delete everything");
+  await hold();
 
   await vi.waitFor(() => expect(loadPage).toHaveBeenCalledWith("/"));
   expect(fetch).toHaveBeenCalledWith("/api/my/account", { method: "DELETE" });
@@ -50,7 +58,7 @@ test.each([
   render(<DeleteAccount />);
 
   click("Delete my account");
-  click("Yes, delete everything");
+  await hold();
 
   expect((await screen.findByRole("alert")).textContent).toContain(message);
   expect(loadPage).not.toHaveBeenCalled();

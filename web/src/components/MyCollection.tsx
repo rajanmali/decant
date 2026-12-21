@@ -70,7 +70,7 @@ export default function MyCollection({ id, saved }: { id: number; saved: MyDetai
 
   return (
     <section aria-labelledby="my-collection" className="flex flex-col gap-4">
-      <h2 id="my-collection" className="font-serif text-2xl">
+      <h2 id="my-collection" className="font-display font-semibold tracking-tight text-2xl">
         Your collection
       </h2>
 
@@ -138,14 +138,14 @@ export default function MyCollection({ id, saved }: { id: number; saved: MyDetai
               setNote(event.target.value);
               setNoteSaved(false);
             }}
-            className="border-line w-full rounded-md border bg-white px-3 py-2 text-base font-normal"
+            className="border-muted w-full rounded-xl border bg-surface px-3 py-2 text-base font-normal"
           />
         </label>
         <div className="flex items-center gap-3">
           <button
             type="submit"
             disabled={savingNote}
-            className="border-foreground rounded-md border px-4 py-2 text-sm disabled:opacity-60"
+            className="border-foreground rounded-full border-[1.5px] px-5 py-2.5 font-medium text-sm disabled:opacity-60"
           >
             {savingNote ? "Saving…" : "Save note"}
           </button>

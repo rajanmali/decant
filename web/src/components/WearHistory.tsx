@@ -10,10 +10,13 @@ function Entry({ entry, readOnly }: { entry: Wear; readOnly: boolean }) {
 
   return (
     <li className="border-line flex flex-col items-start border-b py-3">
-      <Link href={`/perfumes/${perfume.id}`} className="font-serif text-lg wrap-anywhere underline">
+      <Link
+        href={`/perfumes/${perfume.id}`}
+        className="font-display font-semibold tracking-tight text-lg wrap-anywhere underline"
+      >
         {perfume.name}
       </Link>
-      <p className="text-muted text-sm">{details.join(" · ")}</p>
+      <p className="text-muted mt-0.5 text-sm">{details.join(" · ")}</p>
       {note && <p className="text-sm wrap-anywhere whitespace-pre-line">{note}</p>}
       {!readOnly && (
         <RemoveWear id={entry.id} name={`${perfume.name}, ${formatDay(entry.worn_on)}`} />
@@ -71,14 +74,14 @@ export default async function WearHistory({ page }: { page: number }) {
       {(pages > 1 || page > 1) && (
         <nav aria-label="Log pages" className="flex justify-between gap-4 py-4">
           {page > 1 ? (
-            <Link href={`/wears?page=${Math.min(page - 1, pages)}`} className="py-2 underline">
+            <Link href={`?page=${Math.min(page - 1, pages)}`} className="py-2 underline">
               Newer
             </Link>
           ) : (
             <span />
           )}
           {page < pages && (
-            <Link href={`/wears?page=${page + 1}`} className="py-2 underline">
+            <Link href={`?page=${page + 1}`} className="py-2 underline">
               Older
             </Link>
           )}

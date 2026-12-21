@@ -3,6 +3,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import { loadPage } from "@/lib/navigate";
 import AccountNav from "./AccountNav";
 import EmailSignIn from "./EmailSignIn";
+import NavLinks from "./NavLinks";
 import SignOutButton from "./SignOutButton";
 import VerifyLink from "./VerifyLink";
 
@@ -11,6 +12,7 @@ vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => session.value && { value: session.value } }),
 }));
 vi.mock("@/lib/navigate", () => ({ loadPage: vi.fn() }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/person/collection" }));
 
 afterEach(() => {
   cleanup();
@@ -61,7 +63,8 @@ test("sends the token from the address when the button is pressed", async () => 
 
   fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
 
-  await vi.waitFor(() => expect(loadPage).toHaveBeenCalledWith("/"));
+  await vi.waitFor(() => expect(loadPage).toHaveBeenCalledWith("/collection"));
+  expect(screen.getByRole("status").textContent).toContain("You are signed in");
   expect(fetch.mock.calls[0][1].body).toBe('{"token":"abc123"}');
 });
 
@@ -93,8 +96,24 @@ test("the header offers sign in, without asking the API, when there is no cookie
 
 test("the header shows who is signed in", async () => {
   session.value = "secret";
-  respondWith(200, { email: "person@example.com", display_name: null, is_demo: false });
+  respondWith(200, {
+    email: "person@example.com",
+    username: "person",
+    display_name: null,
+    is_demo: false,
+  });
   render(await AccountNav());
 
-  expect(screen.getByText("person@example.com")).toBeTruthy();
+  // Search and your menu: the three pages are inside the menu, not in the header.
+  expect(screen.getByRole("link", { name: "Search" }).getAttribute("href")).toBe("/");
+  expect(screen.getByRole("button", { name: "person@example.com" })).toBeTruthy();
+  expect(screen.queryByRole("link", { name: "Collection" })).toBeNull();
+});
+
+test("the phone's bar is Search and your account, marked when you are on your pages", () => {
+  render(<NavLinks variant="tabs" username="person" name="Person" />);
+
+  expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual(["Search"]);
+  expect(screen.getByRole("link", { name: "Search" }).getAttribute("aria-current")).toBeNull();
+  expect(screen.getByRole("button", { name: "Person" }).className).toContain("text-foreground");
 });

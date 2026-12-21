@@ -1,22 +1,15 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
-import WearHistory from "@/components/WearHistory";
-import { parseSearch } from "@/lib/search";
+import ToMine from "@/components/ToMine";
 
 export const metadata: Metadata = { title: "Your wear log · Decant" };
 
-export default function WearsPage({ searchParams }: PageProps<"/wears">) {
+export default function WearsPage() {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-5 px-4 py-8">
-      <Link href="/" className="self-start py-1 underline">
-        Search
-      </Link>
-      <h1 className="font-serif text-4xl">Your wear log</h1>
-      <Suspense fallback={<p role="status">Loading…</p>}>
-        {searchParams.then(({ page }) => (
-          <WearHistory page={parseSearch({ page }).page} />
-        ))}
+    <main className="mx-auto flex w-full max-w-xl md:max-w-2xl flex-1 flex-col gap-5 px-4 py-8">
+      <h1 className="font-display text-4xl font-semibold tracking-tight">Your wear log</h1>
+      <Suspense fallback={null}>
+        <ToMine page="wear-log" wanted="wear log" />
       </Suspense>
     </main>
   );

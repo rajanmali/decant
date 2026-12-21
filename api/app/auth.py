@@ -21,7 +21,12 @@ DEMO_LIFETIME = timedelta(days=1)
 
 
 def user_out(user: User) -> UserOut:
-    return UserOut(email=user.email, display_name=user.display_name, is_demo=user.is_demo)
+    return UserOut(
+        email=user.email,
+        username=user.username,
+        display_name=user.display_name,
+        is_demo=user.is_demo,
+    )
 
 
 @router.post("/email", status_code=202, responses={429: {}, 502: {}})

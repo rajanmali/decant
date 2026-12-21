@@ -1,38 +1,32 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { type PointerEvent, useState } from "react";
-import Ring, { RIM } from "@/components/Ring";
+import { useEffect, useRef, useState } from "react";
 import type { Family } from "@/lib/families";
-import { angleAt, CENTRE_X, familyAt, point } from "@/lib/wheel";
-
-const HALF = 104; // of the square picture: the ring and room for the dot
+import { familyAt } from "@/lib/wheel";
 
 type Props = {
   id: number;
   name: string;
-  start: number;
+  angle: number;
+  onAngle: (angle: number) => void;
   families: Family[];
   onClose: () => void;
 };
 
-// A larger wheel for one perfume: tap or drag to place it, or use the slider and buttons.
-export default function PlaceOnWheel({ id, name, start, families, onClose }: Props) {
+// The controls for placing one perfume. The wheel itself is the one above: tap or drag on it to
+// move the dot, or use the slider and buttons here. Both change the same angle.
+export default function PlaceOnWheel({ id, name, angle, onAngle, families, onClose }: Props) {
   const router = useRouter();
-  const [angle, setAngle] = useState(Math.round(start) % 360);
+  const slider = useRef<HTMLInputElement>(null);
   const [saving, setSaving] = useState(false);
   const [problem, setProblem] = useState("");
   const family = familyAt(angle, families);
-  const [dotX, dotY] = point(angle, RIM, HALF);
 
-  function follow(event: PointerEvent<SVGSVGElement>) {
-    const box = event.currentTarget.getBoundingClientRect();
-    setAngle(
-      angleAt(event.clientX - box.left - box.width / 2, event.clientY - box.top - box.height / 2),
-    );
-  }
+  // Keyboard users land on the slider. The page has already scrolled to the wheel.
+  useEffect(() => slider.current?.focus({ preventScroll: true }), []);
 
-  const nudge = (degrees: number) => setAngle((angle + degrees + 360) % 360);
+  const nudge = (degrees: number) => onAngle((angle + degrees + 360) % 360);
 
   // null hands the perfume back to where its own data puts it.
   async function save(value: number | null) {
@@ -55,48 +49,31 @@ export default function PlaceOnWheel({ id, name, start, families, onClose }: Pro
   }
 
   return (
-    <div role="group" aria-label={`Place ${name}`} className="flex flex-col gap-3 pb-4">
-      <p className="text-muted text-sm">Tap or drag on the wheel.</p>
-      {/* Touches here move the dot; they must not scroll the page. */}
-      <svg
-        viewBox={`${CENTRE_X - HALF} 0 ${HALF * 2} ${HALF * 2}`}
-        aria-hidden="true"
-        data-testid="placing-wheel"
-        className="mx-auto w-full max-w-72 cursor-pointer touch-none select-none"
-        onPointerDown={(event) => {
-          event.currentTarget.setPointerCapture?.(event.pointerId); // keep the drag
-          follow(event);
-        }}
-        onPointerMove={(event) => event.buttons > 0 && follow(event)}
-      >
-        <Ring families={families} centreY={HALF} />
-        <circle
-          cx={dotX}
-          cy={dotY}
-          r={8}
-          fill="var(--foreground)"
-          stroke="var(--background)"
-          strokeWidth={3}
-        />
-      </svg>
-
-      <p className="text-center font-serif text-lg">{family}</p>
+    <div
+      role="group"
+      aria-label={`Place ${name}`}
+      className="bg-surface border-line flex flex-col gap-3 rounded-3xl border p-4"
+    >
+      <div>
+        <p className="font-display text-lg font-semibold tracking-tight wrap-break-word">{name}</p>
+        <p className="text-muted text-sm">{family} · tap or drag on the wheel above</p>
+      </div>
       <div className="flex items-center gap-2">
         <button
           type="button"
           aria-label="Move anticlockwise"
           onClick={() => nudge(-5)}
-          className="border-line size-11 shrink-0 rounded-md border bg-white text-xl"
+          className="border-muted bg-surface size-11 shrink-0 rounded-full border text-xl"
         >
           ‹
         </button>
         <input
+          ref={slider}
           type="range"
           min={0}
           max={359}
-          autoFocus
           value={angle}
-          onChange={(event) => setAngle(Number(event.target.value))}
+          onChange={(event) => onAngle(Number(event.target.value))}
           aria-label="Position around the wheel"
           aria-valuetext={`${family}, ${angle} degrees`}
           className="accent-foreground h-11 min-w-0 flex-1"
@@ -105,18 +82,18 @@ export default function PlaceOnWheel({ id, name, start, families, onClose }: Pro
           type="button"
           aria-label="Move clockwise"
           onClick={() => nudge(5)}
-          className="border-line size-11 shrink-0 rounded-md border bg-white text-xl"
+          className="border-muted bg-surface size-11 shrink-0 rounded-full border text-xl"
         >
           ›
         </button>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 text-sm">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
         <button
           type="button"
           disabled={saving}
           onClick={() => save(angle)}
-          className="bg-foreground text-background rounded-md px-4 py-2 disabled:opacity-60"
+          className="bg-foreground text-background rounded-full px-5 py-2.5 font-medium disabled:opacity-60"
         >
           {saving ? "Saving…" : "Save position"}
         </button>

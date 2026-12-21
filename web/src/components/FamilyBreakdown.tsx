@@ -13,7 +13,7 @@ export default function FamilyBreakdown({ families, items }: MyWheel) {
 
   return (
     <section aria-labelledby="breakdown">
-      <h2 id="breakdown" className="mb-2 font-serif text-xl">
+      <h2 id="breakdown" className="mb-2 font-display font-semibold tracking-tight text-xl">
         Family breakdown
       </h2>
       <ul className="flex flex-col gap-1.5 text-sm">

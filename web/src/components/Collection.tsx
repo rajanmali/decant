@@ -1,4 +1,6 @@
 import Link from "next/link";
+import FormatMark from "@/components/FormatMark";
+import ListTabs from "@/components/ListTabs";
 import WoreToday from "@/components/WoreToday";
 import { type CollectionItem, getCollection, isDemo, type ListName } from "@/lib/api";
 import { FORMAT_LABELS, LIST_LABELS, OCCASION_LABELS, stars } from "@/lib/lists";
@@ -17,11 +19,18 @@ function Item({ item, list, readOnly }: ItemProps) {
   return (
     <li className="border-line border-b">
       <Link href={`/perfumes/${perfume.id}`} className="group flex justify-between gap-3 py-3">
-        <div className="min-w-0">
-          <h2 className="font-serif text-lg wrap-break-word group-hover:underline">
-            {perfume.name}
-          </h2>
-          <p className="text-muted text-sm">{details.join(" · ")}</p>
+        <div className="flex min-w-0 gap-3">
+          {list === "owned" && format && (
+            <span className="mt-1.5 w-4 shrink-0">
+              <FormatMark format={format} />
+            </span>
+          )}
+          <div className="min-w-0">
+            <h2 className="font-display font-semibold tracking-tight text-lg wrap-break-word group-hover:underline">
+              {perfume.name}
+            </h2>
+            <p className="text-muted text-sm">{details.join(" · ")}</p>
+          </div>
         </div>
         {rating && (
           <span role="img" aria-label={`Rated ${rating} out of 5`} className="shrink-0">
@@ -58,18 +67,17 @@ export default async function Collection({ list }: { list: ListName }) {
 
   return (
     <>
-      <nav aria-label="Your lists" className="border-line flex justify-between border-b text-sm">
-        {(Object.keys(LIST_LABELS) as ListName[]).map((name) => (
-          <Link
-            key={name}
-            href={`/collection?list=${name}`}
-            aria-current={name === list ? "page" : undefined}
-            className="aria-[current=page]:border-foreground border-b-2 border-transparent py-2 aria-[current=page]:font-semibold"
-          >
-            {LIST_LABELS[name]} {items.filter((item) => item.lists.includes(name)).length}
-          </Link>
-        ))}
-      </nav>
+      <ListTabs
+        active={list}
+        counts={
+          Object.fromEntries(
+            (Object.keys(LIST_LABELS) as ListName[]).map((name) => [
+              name,
+              items.filter((item) => item.lists.includes(name)).length,
+            ]),
+          ) as Record<ListName, number>
+        }
+      />
       {shown.length > 0 ? (
         <ul>
           {shown.map((item) => (

@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import HoldButton from "@/components/HoldButton";
 import { loadPage } from "@/lib/navigate";
 
-// Deleting cannot be undone, so it takes two taps.
+// Deleting cannot be undone, so it takes a tap, then holding a button.
 export default function DeleteAccount() {
   const [asking, setAsking] = useState(false);
   const [working, setWorking] = useState(false);
@@ -28,7 +29,7 @@ export default function DeleteAccount() {
       <button
         type="button"
         onClick={() => setAsking(true)}
-        className="border-foreground self-start rounded-md border px-4 py-2"
+        className="border-foreground self-start rounded-full border-[1.5px] px-5 py-2.5 font-medium"
       >
         Delete my account
       </button>
@@ -41,14 +42,9 @@ export default function DeleteAccount() {
         Delete your account and everything in it: your lists, ratings, notes, wear log and the
         perfumes you added? This cannot be undone.
       </p>
-      <button
-        type="button"
-        onClick={remove}
-        disabled={working}
-        className="bg-foreground text-background rounded-md px-4 py-2 disabled:opacity-60"
-      >
-        {working ? "Deleting…" : "Yes, delete everything"}
-      </button>
+      <HoldButton onConfirm={remove} disabled={working}>
+        {working ? "Deleting…" : "Hold to delete everything"}
+      </HoldButton>
       <button type="button" onClick={() => setAsking(false)} className="py-2 underline">
         Keep my account
       </button>

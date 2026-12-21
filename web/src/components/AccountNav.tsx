@@ -1,5 +1,6 @@
 import Link from "next/link";
-import SignOutButton from "@/components/SignOutButton";
+import AccountMenu from "@/components/AccountMenu";
+import NavLinks from "@/components/NavLinks";
 import { currentUser } from "@/lib/api";
 
 export default async function AccountNav() {
@@ -8,29 +9,22 @@ export default async function AccountNav() {
   if (!user) {
     return (
       <>
-        <Link href="/demo" className="py-2 underline">
+        <Link href="/demo" className="ml-auto py-2 underline underline-offset-4">
           Try the demo
         </Link>
-        <Link href="/sign-in" className="py-2 underline">
+        <Link href="/sign-in" className="py-2 underline underline-offset-4">
           Sign in
         </Link>
       </>
     );
   }
 
+  const name = user.display_name ?? user.email;
+
   return (
     <>
-      <Link href="/collection" className="shrink-0 py-2 underline">
-        Collection
-      </Link>
-      <Link href="/wears" className="shrink-0 py-2 underline">
-        Wear log
-      </Link>
-      <Link href="/profile" className="mr-auto shrink-0 py-2 underline">
-        Wheel
-      </Link>
-      <span className="text-muted min-w-0 truncate">{user.display_name ?? user.email}</span>
-      <SignOutButton />
+      <NavLinks variant="inline" username={user.username} name={name} />
+      <AccountMenu variant="header" name={name} username={user.username} />
     </>
   );
 }

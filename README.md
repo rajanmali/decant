@@ -2,7 +2,7 @@
 
 Track the fragrances you own and want, log what you wear, and see your taste on a scent wheel.
 
-**Status:** You can search 1,479 perfumes, see each one’s notes pyramid, sign in, keep lists, log what you wear and see your collection on a scent wheel. A read-only demo is at `/demo`. It is not deployed yet. See the [milestones](https://github.com/rajanmali/decant/milestones).
+**Status:** You can search 1,479 perfumes, see each one’s notes pyramid, sign in, keep lists, log what you wear and see your collection on a scent wheel. A read-only demo is at `/demo`. It is live at [decant.rajanmali.com](https://decant.rajanmali.com), with sign-in not turned on yet. See the [milestones](https://github.com/rajanmali/decant/milestones).
 
 ## Planned features
 

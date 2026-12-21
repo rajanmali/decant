@@ -5,7 +5,10 @@ import Collection from "./Collection";
 import MyCollection from "./MyCollection";
 
 const refresh = vi.fn();
-vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh }),
+  usePathname: () => "/rajan/collection",
+}));
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => ({ value: "abc" }) }),
 }));

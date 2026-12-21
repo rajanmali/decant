@@ -7,6 +7,7 @@ import { loadPage } from "@/lib/navigate";
 // Signing in needs this press, so a mail scanner opening the link does not use it up.
 export default function VerifyLink() {
   const [working, setWorking] = useState(false);
+  const [done, setDone] = useState(false);
   const [problem, setProblem] = useState("");
 
   async function signIn() {
@@ -19,7 +20,10 @@ export default function VerifyLink() {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ token }),
     }).catch(() => null);
-    if (response?.ok) return loadPage("/");
+    if (response?.ok) {
+      setDone(true);
+      return loadPage("/collection");
+    }
     setWorking(false);
     setProblem(
       response?.status === 400
@@ -28,13 +32,19 @@ export default function VerifyLink() {
     );
   }
 
+  if (done) return <p role="status">You are signed in. Taking you to your collection…</p>;
+
   return (
     <div className="flex flex-col items-start gap-4">
+      <p>
+        Press the button to sign in on this device. The link in your email works once, so keep this
+        page open until you are in.
+      </p>
       <button
         type="button"
         onClick={signIn}
         disabled={working}
-        className="bg-foreground text-background rounded-md px-4 py-2 disabled:opacity-60"
+        className="bg-foreground text-background rounded-full px-5 py-2.5 font-medium disabled:opacity-60"
       >
         {working ? "Signing in…" : "Sign in"}
       </button>

@@ -29,7 +29,7 @@ const PROBLEMS: Record<number, string> = {
 };
 const FALLBACK = "Saving failed. Try again.";
 
-const CONTROL = "border-line w-full rounded-md border bg-white px-3 py-2 text-base";
+const CONTROL = "border-muted w-full rounded-xl border bg-surface px-3 py-2 text-base";
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -174,7 +174,7 @@ export default function PerfumeForm({ perfume }: { perfume?: PerfumeDetail }) {
       <button
         type="submit"
         disabled={saving}
-        className="bg-foreground text-background rounded-md px-4 py-2 disabled:opacity-60"
+        className="bg-foreground text-background rounded-full px-5 py-2.5 font-medium disabled:opacity-60"
       >
         {saving ? "Saving…" : perfume ? "Save changes" : "Add perfume"}
       </button>

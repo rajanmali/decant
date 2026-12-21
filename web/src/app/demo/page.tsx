@@ -14,11 +14,11 @@ async function SignOutWarning() {
 
 export default function DemoPage() {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-5 px-4 py-8">
+    <main className="mx-auto flex w-full max-w-xl md:max-w-2xl flex-1 flex-col gap-5 px-4 py-8">
       <Link href="/" className="self-start py-1 underline">
         Search
       </Link>
-      <h1 className="font-serif text-4xl">Try the demo</h1>
+      <h1 className="font-display font-semibold tracking-tight text-4xl">Try the demo</h1>
       <p>
         Look round a filled collection: its scent wheel, lists and wear log. No sign-up needed. The
         demo cannot be changed.
