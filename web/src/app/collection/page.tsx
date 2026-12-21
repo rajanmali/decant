@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import Collection from "@/components/Collection";
-import Loader from "@/components/Loader";
 import Picks from "@/components/Picks";
+import { ListSkeleton } from "@/components/Skeleton";
 import type { ListName } from "@/lib/api";
 import { LIST_LABELS } from "@/lib/lists";
 
@@ -16,7 +16,7 @@ export default function CollectionPage({ searchParams }: PageProps<"/collection"
         Search
       </Link>
       <h1 className="font-display font-semibold tracking-tight text-4xl">Your collection</h1>
-      <Suspense fallback={<Loader />}>
+      <Suspense fallback={<ListSkeleton tabs />}>
         {searchParams.then(({ list }) => (
           // Anything unexpected in the address falls back to the first list.
           <Collection
