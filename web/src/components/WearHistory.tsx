@@ -16,7 +16,7 @@ function Entry({ entry, readOnly }: { entry: Wear; readOnly: boolean }) {
       >
         {perfume.name}
       </Link>
-      <p className="text-muted text-sm">{details.join(" · ")}</p>
+      <p className="text-muted mt-0.5 text-sm">{details.join(" · ")}</p>
       {note && <p className="text-sm wrap-anywhere whitespace-pre-line">{note}</p>}
       {!readOnly && (
         <RemoveWear id={entry.id} name={`${perfume.name}, ${formatDay(entry.worn_on)}`} />

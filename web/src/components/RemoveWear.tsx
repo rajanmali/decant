@@ -20,30 +20,33 @@ export default function RemoveWear({ id, name }: { id: number; name: string }) {
     setFailed(true);
   }
 
+  // Asking and not asking fill the same 44px, so the row does not change height.
   if (!asking) {
     return (
-      <button
-        type="button"
-        aria-label={`Remove ${name}`}
-        onClick={() => setAsking(true)}
-        className="text-muted py-2 text-sm underline"
-      >
-        Remove
-      </button>
+      <div className="mt-1 flex h-11 items-center">
+        <button
+          type="button"
+          aria-label={`Remove ${name}`}
+          onClick={() => setAsking(true)}
+          className="text-muted text-sm underline"
+        >
+          Remove
+        </button>
+      </div>
     );
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-4 text-sm">
+    <div className="mt-1 flex min-h-11 flex-wrap items-center gap-4 text-sm">
       <button
         type="button"
         onClick={remove}
         disabled={working}
-        className="bg-foreground text-background rounded-full px-5 py-2.5 font-medium disabled:opacity-60"
+        className="bg-foreground text-background rounded-full px-4 py-1.5 font-medium disabled:opacity-60"
       >
         {working ? "Removing…" : "Yes, remove it"}
       </button>
-      <button type="button" onClick={() => setAsking(false)} className="py-2 underline">
+      <button type="button" onClick={() => setAsking(false)} className="underline">
         Keep it
       </button>
       {failed && <p role="alert">Removing failed. Try again.</p>}
