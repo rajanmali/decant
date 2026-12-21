@@ -11,7 +11,7 @@ from app.models import User
 RESERVED = frozenset(
     {
         "add", "admin", "api", "about", "account", "apple-icon", "collection", "decant",
-        "demo", "edit", "favicon", "help", "icon", "login", "logout", "manifest", "me",
+        "demo", "demo-user", "edit", "favicon", "help", "icon", "login", "logout", "manifest", "me",
         "my", "new", "perfumes", "privacy", "profile", "robots", "settings", "sign-in",
         "sign-out", "signin", "signout", "signup", "sitemap", "static", "support",
         "terms", "user", "users", "wear-log", "wears", "wheel",
