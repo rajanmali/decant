@@ -1,5 +1,6 @@
 """The tables: the catalogue, sign-in (users, sessions, links) and each user's lists."""
 
+import secrets
 from datetime import date, datetime
 
 from sqlalchemy import (
@@ -20,6 +21,14 @@ LAYERS = ("top", "heart", "base", "unspecified")
 LISTS = ("owned", "wishlist", "liked", "tried")
 FORMATS = ("bottle", "decant", "sample")
 OCCASIONS = ("work", "weekends", "evenings", "special")
+# A username is 3 to 30 characters: lower-case letters, digits and hyphens, not starting or
+# ending with a hyphen. The database checks the rule too, so a bug cannot store a bad name.
+USERNAME_PATTERN = r"^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$"
+
+
+def placeholder_username() -> str:
+    """A name for an account that has not been given a real one yet, such as in tests."""
+    return f"user-{secrets.token_hex(4)}"
 
 
 class House(Base):
@@ -94,10 +103,13 @@ class PerfumeNote(Base):
 
 class User(Base):
     __tablename__ = "users"
+    __table_args__ = (CheckConstraint(f"username ~ '{USERNAME_PATTERN}'", name="username"),)
 
     id: Mapped[int] = mapped_column(primary_key=True)
     email: Mapped[str] = mapped_column(Text, unique=True)  # stored lower-cased
     display_name: Mapped[str | None] = mapped_column(Text)
+    # The name in the address of their pages. Sign-in picks a good one; until then a random one.
+    username: Mapped[str] = mapped_column(String(30), unique=True, default=placeholder_username)
     is_demo: Mapped[bool] = mapped_column(default=False, server_default="false")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 

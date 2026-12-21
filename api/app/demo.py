@@ -40,7 +40,7 @@ def seed_demo(session: Session, today: date) -> None:
     """Replace the demo account with a fresh one. The caller commits."""
     # Deleting the user takes everything it owned with it, including its sessions.
     session.execute(delete(User).where(User.is_demo))
-    user = User(email=EMAIL, display_name="Demo", is_demo=True)
+    user = User(email=EMAIL, username="demo", display_name="Demo", is_demo=True)
     session.add(user)
     session.flush()  # the database gives it an id
 

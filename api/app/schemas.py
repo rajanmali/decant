@@ -1,5 +1,6 @@
 """The shapes of API requests and responses."""
 
+import re
 from datetime import UTC, date, datetime, timedelta
 from typing import Annotated, Literal
 
@@ -12,6 +13,7 @@ from pydantic import (
     field_validator,
 )
 
+from app.models import USERNAME_PATTERN
 from app.wheel import Family
 
 Concentration = Literal[
@@ -235,8 +237,29 @@ class TokenIn(BaseModel):
 
 class UserOut(BaseModel):
     email: str
+    username: str
     display_name: str | None
     is_demo: bool
+
+
+class UsernameIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    username: str
+
+    @field_validator("username", mode="before")
+    @classmethod
+    def tidy(cls, value: object) -> object:
+        return value.strip().lower() if isinstance(value, str) else value
+
+    @field_validator("username")
+    @classmethod
+    def valid(cls, value: str) -> str:
+        if not re.fullmatch(USERNAME_PATTERN, value):
+            raise ValueError(
+                "Use 3 to 30 letters, numbers or hyphens, not starting or ending with a hyphen"
+            )
+        return value
 
 
 class PyramidIn(BaseModel):
