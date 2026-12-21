@@ -19,10 +19,12 @@ export default async function AccountNav() {
     );
   }
 
+  const name = user.display_name ?? user.email;
+
   return (
     <>
-      <NavLinks variant="inline" username={user.username} />
-      <AccountMenu name={user.display_name ?? user.email} username={user.username} />
+      <NavLinks variant="inline" username={user.username} name={name} />
+      <AccountMenu variant="header" name={name} username={user.username} />
     </>
   );
 }

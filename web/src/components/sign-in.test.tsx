@@ -104,22 +104,16 @@ test("the header shows who is signed in", async () => {
   });
   render(await AccountNav());
 
+  // Search and your menu: the three pages are inside the menu, not in the header.
+  expect(screen.getByRole("link", { name: "Search" }).getAttribute("href")).toBe("/");
   expect(screen.getByRole("button", { name: "person@example.com" })).toBeTruthy();
-  expect(screen.getByRole("link", { name: "Wear log" }).getAttribute("href")).toBe(
-    "/person/wear-log",
-  );
-  expect(screen.getByRole("link", { name: "Collection" }).getAttribute("aria-current")).toBe(
-    "page",
-  );
-  expect(screen.getByRole("link", { name: "Wheel" }).getAttribute("aria-current")).toBeNull();
+  expect(screen.queryByRole("link", { name: "Collection" })).toBeNull();
 });
 
-test("the phone's tab bar marks the page you are on", () => {
-  render(<NavLinks variant="tabs" username="person" />);
+test("the phone's bar is Search and your account, marked when you are on your pages", () => {
+  render(<NavLinks variant="tabs" username="person" name="Person" />);
 
-  const links = screen.getAllByRole("link").map((link) => link.textContent);
-  expect(links).toEqual(["Search", "Collection", "Wear log", "Wheel"]);
-  expect(screen.getByRole("link", { name: "Collection" }).getAttribute("aria-current")).toBe(
-    "page",
-  );
+  expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual(["Search"]);
+  expect(screen.getByRole("link", { name: "Search" }).getAttribute("aria-current")).toBeNull();
+  expect(screen.getByRole("button", { name: "Person" }).className).toContain("text-foreground");
 });

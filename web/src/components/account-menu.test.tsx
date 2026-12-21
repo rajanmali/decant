@@ -14,7 +14,7 @@ afterEach(() => {
 const open = () => {
   render(
     <>
-      <AccountMenu name="Rajan M" username="rajan" />
+      <AccountMenu variant="header" name="Rajan M" username="rajan" />
       <p>elsewhere</p>
     </>,
   );
@@ -24,7 +24,7 @@ const open = () => {
 };
 
 test("is closed until you press your name", () => {
-  render(<AccountMenu name="Rajan M" username="rajan" />);
+  render(<AccountMenu variant="header" name="Rajan M" username="rajan" />);
   const button = screen.getByRole("button", { name: "Rajan M" });
 
   expect(button.getAttribute("aria-expanded")).toBe("false");
@@ -79,13 +79,32 @@ test("pressing the name again closes it", () => {
 });
 
 test("going to another page closes it", () => {
-  const { rerender } = render(<AccountMenu name="Rajan M" username="rajan" />);
+  const { rerender } = render(<AccountMenu variant="header" name="Rajan M" username="rajan" />);
   const button = screen.getByRole("button", { name: "Rajan M" });
   fireEvent.click(button);
   expect(button.getAttribute("aria-expanded")).toBe("true");
 
   path.value = "/rajan/wheel";
-  rerender(<AccountMenu name="Rajan M" username="rajan" />);
+  rerender(<AccountMenu variant="header" name="Rajan M" username="rajan" />);
 
   expect(button.getAttribute("aria-expanded")).toBe("false");
+});
+
+test("in the phone's bar it opens upwards and marks you when you are on your pages", () => {
+  render(<AccountMenu variant="tab" name="Rajan M" username="rajan" />);
+  const button = screen.getByRole("button", { name: "Rajan M" });
+  expect(button.className).toContain("text-foreground"); // /rajan/collection is one of your pages
+
+  fireEvent.click(button);
+
+  const panel = screen.getByRole("link", { name: "Profile" }).closest("div") as HTMLElement;
+  expect(panel.className).toContain("bottom-full");
+  expect(panel.style.transformOrigin).toBe("bottom right");
+});
+
+test("elsewhere, the account tab is not marked", () => {
+  path.value = "/perfumes/4";
+  render(<AccountMenu variant="tab" name="Rajan M" username="rajan" />);
+
+  expect(screen.getByRole("button", { name: "Rajan M" }).className).toContain("text-muted");
 });
