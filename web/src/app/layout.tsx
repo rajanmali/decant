@@ -31,10 +31,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${bricolage.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <header className="mx-auto flex min-h-14 w-full max-w-xl items-center gap-3 px-4 pt-2 text-sm">
+        <header className="mx-auto flex min-h-14 w-full max-w-xl md:max-w-2xl items-center gap-3 px-4 pt-2 text-sm">
           <Link
             href="/"
-            className="font-display flex items-center gap-2 py-2 text-lg font-semibold tracking-tight"
+            className="font-display flex shrink-0 items-center gap-2 rounded-md py-2 text-lg font-semibold tracking-tight"
           >
             <RingMark size={26} />
             Decant
@@ -46,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </header>
         {children}
         {/* The dataset's licence requires this credit. */}
-        <footer className="text-muted mx-auto w-full max-w-xl px-4 py-6 text-xs">
+        <footer className="text-muted mx-auto w-full max-w-xl md:max-w-2xl px-4 py-6 text-xs">
           Perfume data:{" "}
           <a href="https://www.scento.com/perfume-database" className="underline">
             Scento Perfume Database

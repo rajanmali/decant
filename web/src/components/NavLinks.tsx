@@ -72,13 +72,13 @@ export default function NavLinks({ variant }: { variant: "tabs" | "inline" }) {
 
   if (variant === "inline") {
     return (
-      <nav aria-label="Main" className="mr-auto ml-6 hidden gap-5 md:flex">
+      <nav aria-label="Main" className="mr-auto ml-6 hidden shrink-0 gap-5 md:flex">
         {LINKS.map(({ href, label }) => (
           <Link
             key={href}
             href={href}
             aria-current={here(href) ? "page" : undefined}
-            className="decoration-amber py-2 underline-offset-4 aria-[current=page]:underline aria-[current=page]:decoration-2 hover:underline"
+            className="decoration-amber rounded-sm py-2 whitespace-nowrap underline-offset-4 aria-[current=page]:underline aria-[current=page]:decoration-2 hover:underline"
           >
             {label}
           </Link>
