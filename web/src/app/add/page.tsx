@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import Loader from "@/components/Loader";
 import PerfumeForm from "@/components/PerfumeForm";
 import { currentUser } from "@/lib/api";
 
@@ -28,7 +29,7 @@ export default function AddPage() {
       </Link>
       <h1 className="font-display font-semibold tracking-tight text-4xl">Add a perfume</h1>
       <p>For anything the catalogue is missing. Only you will see it.</p>
-      <Suspense fallback={<p role="status">Loading…</p>}>
+      <Suspense fallback={<Loader />}>
         <AddForm />
       </Suspense>
     </main>

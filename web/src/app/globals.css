@@ -65,3 +65,32 @@ html:has([data-demo-notice]) {
     animation: none;
   }
 }
+
+/* The loader: the ring draws in a segment at a time, holds, then clears the same way round. */
+@keyframes ring-loop {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  14%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+.ring-loop path {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring-loop 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 80ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring-loop path {
+    animation: none;
+  }
+}
