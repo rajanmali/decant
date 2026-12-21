@@ -97,7 +97,7 @@ def test_seeding_again_does_not_duplicate(session: Session, seeded: None) -> Non
 
 
 def test_the_demo_is_called_demo_and_cannot_rename(visitor: TestClient) -> None:
-    assert visitor.get("/api/auth/me").json()["username"] == "demo"
+    assert visitor.get("/api/auth/me").json()["username"] == "demo-user"
 
     response = visitor.patch("/api/my/account", json={"username": "mine"})
 
