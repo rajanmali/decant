@@ -24,7 +24,7 @@ function Group({ title, items }: { title: string; items: MyGaps["seasons"] }) {
 export default function Gaps({ owned, seasons, occasions }: MyGaps) {
   return (
     <section aria-labelledby="gaps" className="flex flex-col gap-3">
-      <h2 id="gaps" className="font-serif text-xl">
+      <h2 id="gaps" className="font-display font-semibold tracking-tight text-xl">
         Gaps in what you own
       </h2>
       {owned === 0 ? (

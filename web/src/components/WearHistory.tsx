@@ -10,7 +10,10 @@ function Entry({ entry, readOnly }: { entry: Wear; readOnly: boolean }) {
 
   return (
     <li className="border-line flex flex-col items-start border-b py-3">
-      <Link href={`/perfumes/${perfume.id}`} className="font-serif text-lg wrap-anywhere underline">
+      <Link
+        href={`/perfumes/${perfume.id}`}
+        className="font-display font-semibold tracking-tight text-lg wrap-anywhere underline"
+      >
         {perfume.name}
       </Link>
       <p className="text-muted text-sm">{details.join(" · ")}</p>

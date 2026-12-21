@@ -49,7 +49,7 @@ export default function Wheel({ families, items }: MyWheel) {
               y={lines.length > 1 ? y - 2 : y + 3.5}
               textAnchor={right ? "start" : "end"}
               fontSize={10}
-              className="font-serif"
+              className="font-display font-semibold tracking-tight"
               fill="var(--foreground)"
             >
               {lines.map((line, index) => (

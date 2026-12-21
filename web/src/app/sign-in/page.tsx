@@ -12,11 +12,11 @@ async function GoogleProblem({ searchParams }: Pick<PageProps<"/sign-in">, "sear
 
 export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-5 px-4 py-8">
+    <main className="mx-auto flex w-full max-w-xl md:max-w-2xl flex-1 flex-col gap-5 px-4 py-8">
       <Link href="/" className="self-start py-1 underline">
         Search
       </Link>
-      <h1 className="font-serif text-4xl">Sign in</h1>
+      <h1 className="font-display font-semibold tracking-tight text-4xl">Sign in</h1>
       <p>Sign in to keep lists of your perfumes. No password needed.</p>
       <Suspense>
         <GoogleProblem searchParams={searchParams} />
@@ -24,7 +24,7 @@ export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
       {/* A plain link: this leaves the app for Google, so it must be a full page load. */}
       <a
         href="/api/auth/google/start"
-        className="border-foreground rounded-md border px-4 py-2 text-center"
+        className="border-foreground rounded-full border-[1.5px] px-5 py-2.5 font-medium text-center"
       >
         Continue with Google
       </a>

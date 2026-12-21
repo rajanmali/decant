@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import Results from "@/components/Results";
+import RingMark from "@/components/RingMark";
 import SearchForm from "@/components/SearchForm";
+import { ResultsSkeleton } from "@/components/Skeleton";
 import { parseSearch } from "@/lib/search";
 
 // Reading the address happens inside Suspense, so the heading can be served immediately.
@@ -9,10 +11,11 @@ async function Search({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
 
   return (
     <>
-      {/* The key resets the input when the address changes, e.g. with the back button. */}
-      <SearchForm key={q} q={q} />
+      {/* The form follows the address itself, so it is not given a key: that would reset the
+          box, and lose your place in it, every time the list updates as you type. */}
+      <SearchForm q={q} />
       {/* A new key shows the loading message again for each new search. */}
-      <Suspense key={`${q}|${page}`} fallback={<p role="status">Searching…</p>}>
+      <Suspense key={`${q}|${page}`} fallback={<ResultsSkeleton />}>
         <Results q={q} page={page} />
       </Suspense>
     </>
@@ -21,8 +24,16 @@ async function Search({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
 
 export default function Home({ searchParams }: PageProps<"/">) {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-5 px-4 py-8">
-      <h1 className="font-serif text-4xl">Decant</h1>
+    <main className="mx-auto flex w-full max-w-xl md:max-w-2xl flex-1 flex-col gap-5 px-4 py-8">
+      {/* The screen's edge crops the ring, and it hangs over the gap below, so it adds no height. */}
+      <div className="relative -mx-4 -mt-2 h-28 overflow-x-clip px-4">
+        <h1 className="font-display max-w-[55%] pt-3 text-4xl leading-[1.05] font-semibold tracking-tight">
+          Find a perfume
+        </h1>
+        <div className="absolute top-0 -right-14">
+          <RingMark size={156} draw />
+        </div>
+      </div>
       <Suspense fallback={<SearchForm />}>
         <Search searchParams={searchParams} />
       </Suspense>

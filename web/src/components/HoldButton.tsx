@@ -41,6 +41,7 @@ export default function HoldButton({ onConfirm, children, disabled, ms = 1200 }:
   return (
     <>
       <button
+        data-hold
         type="button"
         disabled={disabled}
         aria-describedby={helpId}
@@ -64,7 +65,7 @@ export default function HoldButton({ onConfirm, children, disabled, ms = 1200 }:
           if (event.detail === 0) onConfirm();
           else setHint(true);
         }}
-        className="bg-foreground text-background relative cursor-pointer touch-manipulation overflow-hidden rounded-md px-4 py-2 [-webkit-touch-callout:none] select-none disabled:opacity-60"
+        className="bg-foreground text-background relative cursor-pointer touch-manipulation overflow-hidden rounded-full px-5 py-2.5 font-medium [-webkit-touch-callout:none] select-none disabled:opacity-60"
       >
         <span
           aria-hidden="true"

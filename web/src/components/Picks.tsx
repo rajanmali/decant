@@ -9,19 +9,22 @@ export default async function Picks() {
   if (!picks || picks.items.length === 0) return null;
 
   return (
-    <section aria-labelledby="picks" className="flex flex-col gap-2">
-      <h2 id="picks" className="font-serif text-xl">
+    <section
+      aria-labelledby="picks"
+      className="bg-surface border-line mt-6 flex flex-col gap-2 rounded-3xl border px-5 pt-5 pb-3"
+    >
+      <h2 id="picks" className="font-display font-semibold tracking-tight text-xl">
         You might like
       </h2>
       <p className="text-muted text-sm">
-        Picked by the notes they share with the {picks.based_on} perfumes you own or like. Rarer
-        notes count for more.
+        Picked by the notes they share with the {picks.based_on}{" "}
+        {picks.based_on === 1 ? "perfume" : "perfumes"} you own or like. Rarer notes count for more.
       </p>
       <ul>
         {picks.items.map(({ perfume, shared_notes }) => (
-          <li key={perfume.id} className="border-line border-b">
+          <li key={perfume.id} className="border-line border-b last:border-b-0">
             <Link href={`/perfumes/${perfume.id}`} className="group block py-3">
-              <h3 className="font-serif text-lg wrap-break-word group-hover:underline">
+              <h3 className="font-display font-semibold tracking-tight text-lg wrap-break-word group-hover:underline">
                 {perfume.name}
               </h3>
               <p className="text-muted text-sm">

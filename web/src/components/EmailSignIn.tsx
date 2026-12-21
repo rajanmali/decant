@@ -50,12 +50,12 @@ export default function EmailSignIn() {
         type="email"
         required
         autoComplete="email"
-        className="border-line rounded-md border bg-white px-3 py-2 text-base"
+        className="border-muted rounded-xl border bg-surface px-3 py-2 text-base"
       />
       <button
         type="submit"
         disabled={sending}
-        className="bg-foreground text-background rounded-md px-4 py-2 disabled:opacity-60"
+        className="bg-foreground text-background rounded-full px-5 py-2.5 font-medium disabled:opacity-60"
       >
         {sending ? "Sending…" : "Email me a sign-in link"}
       </button>

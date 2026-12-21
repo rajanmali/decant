@@ -29,7 +29,7 @@ export default function DeleteAccount() {
       <button
         type="button"
         onClick={() => setAsking(true)}
-        className="border-foreground self-start rounded-md border px-4 py-2"
+        className="border-foreground self-start rounded-full border-[1.5px] px-5 py-2.5 font-medium"
       >
         Delete my account
       </button>

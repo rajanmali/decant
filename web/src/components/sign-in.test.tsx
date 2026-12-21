@@ -3,6 +3,7 @@ import { afterEach, expect, test, vi } from "vitest";
 import { loadPage } from "@/lib/navigate";
 import AccountNav from "./AccountNav";
 import EmailSignIn from "./EmailSignIn";
+import NavLinks from "./NavLinks";
 import SignOutButton from "./SignOutButton";
 import VerifyLink from "./VerifyLink";
 
@@ -11,6 +12,7 @@ vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => session.value && { value: session.value } }),
 }));
 vi.mock("@/lib/navigate", () => ({ loadPage: vi.fn() }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/collection" }));
 
 afterEach(() => {
   cleanup();
@@ -98,4 +100,18 @@ test("the header shows who is signed in", async () => {
   render(await AccountNav());
 
   expect(screen.getByText("person@example.com")).toBeTruthy();
+  expect(screen.getByRole("link", { name: "Collection" }).getAttribute("aria-current")).toBe(
+    "page",
+  );
+  expect(screen.getByRole("link", { name: "Wheel" }).getAttribute("aria-current")).toBeNull();
+});
+
+test("the phone's tab bar marks the page you are on", () => {
+  render(<NavLinks variant="tabs" />);
+
+  const links = screen.getAllByRole("link").map((link) => link.textContent);
+  expect(links).toEqual(["Search", "Collection", "Wear log", "Wheel"]);
+  expect(screen.getByRole("link", { name: "Collection" }).getAttribute("aria-current")).toBe(
+    "page",
+  );
 });
