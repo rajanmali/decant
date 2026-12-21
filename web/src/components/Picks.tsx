@@ -11,16 +11,20 @@ export default async function Picks() {
   return (
     <section
       aria-labelledby="picks"
-      className="bg-surface border-line mt-6 flex flex-col gap-2 rounded-3xl border px-5 pt-5 pb-3"
+      className="bg-surface border-line mt-6 overflow-hidden rounded-3xl border"
     >
-      <h2 id="picks" className="font-display font-semibold tracking-tight text-xl">
-        You might like
-      </h2>
-      <p className="text-muted text-sm">
-        Picked by the notes they share with the {picks.based_on}{" "}
-        {picks.based_on === 1 ? "perfume" : "perfumes"} you own or like. Rarer notes count for more.
-      </p>
-      <ul>
+      {/* A tinted header, so the title and its explanation are not mistaken for a row. */}
+      <header className="border-line flex flex-col gap-1 border-b bg-[color-mix(in_srgb,var(--foreground)_7%,var(--surface))] px-5 py-4">
+        <h2 id="picks" className="font-display text-2xl font-semibold tracking-tight">
+          You might like
+        </h2>
+        <p className="text-muted text-sm">
+          Picked by the notes they share with the {picks.based_on}{" "}
+          {picks.based_on === 1 ? "perfume" : "perfumes"} you own or like. Rarer notes count for
+          more.
+        </p>
+      </header>
+      <ul className="px-5 pb-1">
         {picks.items.map(({ perfume, shared_notes }) => (
           <li key={perfume.id} className="border-line border-b last:border-b-0">
             <Link href={`/perfumes/${perfume.id}`} className="group block py-3">
