@@ -158,6 +158,11 @@ export default function AccountMenu({
                 Profile
               </Link>
             </li>
+            <li>
+              <Link href={`/${username}/settings`} className={ITEM}>
+                Settings
+              </Link>
+            </li>
             <li className="border-line mt-1 border-t pt-1">
               <SignOutButton className={ITEM} />
             </li>

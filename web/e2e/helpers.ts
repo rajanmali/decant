@@ -67,7 +67,7 @@ export async function signIn(page: Page) {
   await page.getByRole("button", { name: "Sign in" }).click();
   // The link signs you in, then sends you on to your collection. Wait for that, or the next
   // page.goto in a test can cut the redirect short.
-  await expect(page).toHaveURL(/\/collection$/);
+  await expect(page).toHaveURL(/\/e2e-[^/]+\/collection$/);
   await expect(page.getByRole("button", { name: /@example\.com$/ })).toBeVisible();
 }
 
