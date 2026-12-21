@@ -1,5 +1,13 @@
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 import { expectAccessible, signIn, title } from "./helpers";
+
+async function openProfile(page: Page) {
+  await page
+    .getByRole("banner")
+    .getByRole("button", { name: /@example\.com$/ })
+    .click();
+  await page.getByRole("link", { name: "Profile" }).click();
+}
 
 test("an empty account", async ({ page }) => {
   await signIn(page);
@@ -25,11 +33,17 @@ test("your pages live under your username, and the profile can rename it", async
   await expect(page).toHaveURL(/\/e2e-[^/]+\/collection$/);
   const first = new URL(page.url()).pathname.split("/")[1];
 
-  await page
-    .getByRole("banner")
-    .getByRole("link", { name: /@example\.com$/ })
-    .click();
+  await openProfile(page);
   await expect(title(page, "Your profile")).toBeVisible();
+
+  // The menu opens from the name, and Escape closes it.
+  const menu = page.getByRole("banner").getByRole("button", { name: /@example\.com$/ });
+  await menu.click();
+  await expect(page.getByRole("link", { name: "Profile" })).toBeVisible();
+  await expectAccessible(page);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("link", { name: "Profile" })).toBeHidden();
+  await expect(menu).toBeFocused();
   await expect(page.getByRole("main").getByRole("link", { name: /^Wear log/ })).toHaveAttribute(
     "href",
     `/${first}/wear-log`,
@@ -113,10 +127,7 @@ test("add a perfume, collect it, wear it, place it and delete the account", asyn
   await expect(page.getByRole("slider", { name: "Position around the wheel" })).toBeVisible();
   await expectAccessible(page);
 
-  await page
-    .getByRole("banner")
-    .getByRole("link", { name: /@example\.com$/ })
-    .click();
+  await openProfile(page);
   await page.getByRole("button", { name: "Delete my account" }).click();
   await expectAccessible(page);
   const hold = page.getByRole("button", { name: "Hold to delete everything" });

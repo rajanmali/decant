@@ -124,6 +124,12 @@ html:has([data-demo-notice]) {
 /* Small changes should arrive, not snap. Messages fade in where they are (their space is
    already there, so nothing moves), and buttons give a little under the finger. Switches and
    the hold-to-confirm button have their own motion. */
+@keyframes grow-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
 @keyframes arrive {
   from {
     opacity: 0;
@@ -134,6 +140,10 @@ html:has([data-demo-notice]) {
   [role="status"]:not(:empty):not([aria-busy]),
   [role="alert"] {
     animation: arrive 220ms ease-out;
+  }
+  .account-panel {
+    transform-origin: top right;
+    animation: grow-in 150ms ease-out;
   }
   button:not([role="switch"], [data-hold]) {
     transition:

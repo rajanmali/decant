@@ -104,8 +104,7 @@ test("the header shows who is signed in", async () => {
   });
   render(await AccountNav());
 
-  const you = screen.getByRole("link", { name: "person@example.com" });
-  expect(you.getAttribute("href")).toBe("/person");
+  expect(screen.getByRole("button", { name: "person@example.com" })).toBeTruthy();
   expect(screen.getByRole("link", { name: "Wear log" }).getAttribute("href")).toBe(
     "/person/wear-log",
   );
