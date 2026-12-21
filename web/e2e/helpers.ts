@@ -23,6 +23,10 @@ const summary = (violations: Awaited<ReturnType<AxeBuilder["analyze"]>>["violati
 export async function expectAccessible(page: Page) {
   // After a click to another page, its title can arrive just after its content.
   await expect(page).toHaveTitle(/Decant/);
+  // Messages fade in, and contrast measured halfway through a fade is wrong. A scan judges the
+  // settled page, so it runs with motion off.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.evaluate(() => document.getAnimations().forEach((animation) => animation.finish()));
   const bars = page.locator("[data-bottom-bars]");
   const setBars = (visibility: string) =>
     bars.evaluateAll(
@@ -42,6 +46,7 @@ export async function expectAccessible(page: Page) {
       .analyze();
     expect(summary(chrome.violations)).toEqual([]);
   }
+  await page.emulateMedia({ reducedMotion: "no-preference" });
 }
 
 // Sign in as a new person. No email is sent: the test puts a link's token in the database,

@@ -41,6 +41,7 @@ export default function HoldButton({ onConfirm, children, disabled, ms = 1200 }:
   return (
     <>
       <button
+        data-hold
         type="button"
         disabled={disabled}
         aria-describedby={helpId}
