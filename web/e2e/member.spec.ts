@@ -119,7 +119,12 @@ test("add a perfume, collect it, wear it, place it and delete the account", asyn
   await expectAccessible(page);
 
   await page.goto("/wears");
+  const row = page.getByRole("listitem").filter({ hasText: "Test Scent" });
+  const before = (await row.boundingBox())?.height;
   await page.getByRole("button", { name: /^Remove Test Scent/ }).click();
+  await expect(page.getByRole("button", { name: "Yes, remove it" })).toBeVisible();
+  // Asking must not change the row's height, or everything below it jumps.
+  expect((await row.boundingBox())?.height).toBe(before);
   await expectAccessible(page);
 
   await page.goto("/profile");
