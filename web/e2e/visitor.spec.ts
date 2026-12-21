@@ -63,7 +63,11 @@ const SIGNED_OUT = [
   ["/collection", "Sign in to see your collection"],
   ["/wears", "Sign in to see your wear log"],
   ["/profile", "Sign in to see your scent wheel"],
-  ["/privacy", "Sign in to delete your account"],
+  ["/privacy", "you can delete your account from your profile page"],
+  ["/someone", "to see your profile"],
+  ["/someone/collection", "Sign in to see your collection"],
+  ["/someone/wear-log", "Sign in to see your wear log"],
+  ["/someone/wheel", "Sign in to see your scent wheel"],
   ["/demo", "Start the demo"],
 ];
 

@@ -12,7 +12,7 @@ vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => session.value && { value: session.value } }),
 }));
 vi.mock("@/lib/navigate", () => ({ loadPage: vi.fn() }));
-vi.mock("next/navigation", () => ({ usePathname: () => "/collection" }));
+vi.mock("next/navigation", () => ({ usePathname: () => "/person/collection" }));
 
 afterEach(() => {
   cleanup();
@@ -96,10 +96,19 @@ test("the header offers sign in, without asking the API, when there is no cookie
 
 test("the header shows who is signed in", async () => {
   session.value = "secret";
-  respondWith(200, { email: "person@example.com", display_name: null, is_demo: false });
+  respondWith(200, {
+    email: "person@example.com",
+    username: "person",
+    display_name: null,
+    is_demo: false,
+  });
   render(await AccountNav());
 
-  expect(screen.getByText("person@example.com")).toBeTruthy();
+  const you = screen.getByRole("link", { name: "person@example.com" });
+  expect(you.getAttribute("href")).toBe("/person");
+  expect(screen.getByRole("link", { name: "Wear log" }).getAttribute("href")).toBe(
+    "/person/wear-log",
+  );
   expect(screen.getByRole("link", { name: "Collection" }).getAttribute("aria-current")).toBe(
     "page",
   );
@@ -107,7 +116,7 @@ test("the header shows who is signed in", async () => {
 });
 
 test("the phone's tab bar marks the page you are on", () => {
-  render(<NavLinks variant="tabs" />);
+  render(<NavLinks variant="tabs" username="person" />);
 
   const links = screen.getAllByRole("link").map((link) => link.textContent);
   expect(links).toEqual(["Search", "Collection", "Wear log", "Wheel"]);

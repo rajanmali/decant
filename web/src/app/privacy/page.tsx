@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { type ReactNode, Suspense } from "react";
-import DeleteAccount from "@/components/DeleteAccount";
-import Loader from "@/components/Loader";
-import { currentUser } from "@/lib/api";
+import type { ReactNode } from "react";
 
 export const metadata: Metadata = { title: "Privacy · Decant" };
 
@@ -15,20 +12,6 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
       <h2 className="font-display font-semibold tracking-tight text-2xl">{title}</h2>
       {children}
     </section>
-  );
-}
-
-async function YourAccount() {
-  const user = await currentUser();
-  if (user?.is_demo) return <p>The demo account cannot be deleted.</p>;
-  if (user) return <DeleteAccount />;
-  return (
-    <p>
-      <Link href="/sign-in" className="underline">
-        Sign in
-      </Link>{" "}
-      to delete your account.
-    </p>
   );
 }
 
@@ -90,9 +73,10 @@ export default function PrivacyPage() {
           The database is backed up every night. Each backup is kept for 14 days, so deleted data
           can remain in backups for that long.
         </p>
-        <Suspense fallback={<Loader />}>
-          <YourAccount />
-        </Suspense>
+        <p>
+          Signed in, you can delete your account from your profile page, from the account link at
+          the top of any page.
+        </p>
       </Section>
 
       <Section title="Questions">

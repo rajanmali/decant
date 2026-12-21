@@ -33,7 +33,7 @@ const sent = (fetch: ReturnType<typeof respondWith>) =>
 
 test("logs today in one tap, by the user's own clock", async () => {
   const fetch = respondWith(201);
-  render(<LogWear id={7} />);
+  render(<LogWear id={7} logHref="/rajan/wear-log" />);
   fireEvent.click(button("Wore today"));
 
   await screen.findByText("Logged for today");
@@ -43,7 +43,7 @@ test("logs today in one tap, by the user's own clock", async () => {
 
 test("backdates, with an occasion and a note", async () => {
   const fetch = respondWith(201);
-  render(<LogWear id={7} />);
+  render(<LogWear id={7} logHref="/rajan/wear-log" />);
   fireEvent.click(button("Another day, or add detail"));
   expect(screen.getByLabelText<HTMLInputElement>("Day").max).toBe("2026-03-02");
 
@@ -60,7 +60,7 @@ test("backdates, with an occasion and a note", async () => {
 
 test("says when a wear was not saved", async () => {
   respondWith(500);
-  render(<LogWear id={7} />);
+  render(<LogWear id={7} logHref="/rajan/wear-log" />);
   fireEvent.click(button("Wore today"));
 
   expect((await screen.findByRole("alert")).textContent).toBe("Saving failed. Try again.");

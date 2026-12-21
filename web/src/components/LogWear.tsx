@@ -86,7 +86,7 @@ function DatedForm({ id }: { id: number }) {
   );
 }
 
-export default function LogWear({ id }: { id: number }) {
+export default function LogWear({ id, logHref }: { id: number; logHref: string }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -104,7 +104,7 @@ export default function LogWear({ id }: { id: number }) {
         >
           Another day, or add detail
         </button>
-        <Link href="/wears" className="py-2 text-sm underline">
+        <Link href={logHref} className="py-2 text-sm underline">
           See your log
         </Link>
       </div>

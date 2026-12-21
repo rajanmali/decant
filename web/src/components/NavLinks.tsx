@@ -21,7 +21,7 @@ const icon = (children: ReactNode) => (
   </svg>
 );
 
-const LINKS = [
+const links = (username: string) => [
   {
     href: "/",
     label: "Search",
@@ -33,7 +33,7 @@ const LINKS = [
     ),
   },
   {
-    href: "/collection",
+    href: `/${username}/collection`,
     label: "Collection",
     icon: icon(
       <>
@@ -43,7 +43,7 @@ const LINKS = [
     ),
   },
   {
-    href: "/wears",
+    href: `/${username}/wear-log`,
     label: "Wear log",
     icon: icon(
       <>
@@ -53,7 +53,7 @@ const LINKS = [
     ),
   },
   {
-    href: "/profile",
+    href: `/${username}/wheel`,
     label: "Wheel",
     icon: icon(
       <>
@@ -66,8 +66,15 @@ const LINKS = [
 
 // The same four places, as a bar under the thumb on a phone and as links in the header on a
 // wider screen. The page you are on is marked with aria-current, not by colour alone.
-export default function NavLinks({ variant }: { variant: "tabs" | "inline" }) {
+export default function NavLinks({
+  variant,
+  username,
+}: {
+  variant: "tabs" | "inline";
+  username: string;
+}) {
   const path = usePathname();
+  const LINKS = links(username);
   const here = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 
   if (variant === "inline") {

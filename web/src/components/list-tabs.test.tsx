@@ -1,6 +1,8 @@
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import ListTabs from "./ListTabs";
+
+vi.mock("next/navigation", () => ({ usePathname: () => "/rajan/collection" }));
 
 afterEach(cleanup);
 
@@ -10,7 +12,7 @@ test("the tabs are plain links, and the chosen one is marked", () => {
   render(<ListTabs active="liked" counts={counts} />);
 
   const liked = screen.getByRole("link", { name: "Liked 5" });
-  expect(liked.getAttribute("href")).toBe("/collection?list=liked");
+  expect(liked.getAttribute("href")).toBe("/rajan/collection?list=liked");
   expect(liked.getAttribute("aria-current")).toBe("page");
   expect(screen.getByRole("link", { name: "Owned 11" }).getAttribute("aria-current")).toBeNull();
 });

@@ -74,14 +74,14 @@ export default async function WearHistory({ page }: { page: number }) {
       {(pages > 1 || page > 1) && (
         <nav aria-label="Log pages" className="flex justify-between gap-4 py-4">
           {page > 1 ? (
-            <Link href={`/wears?page=${Math.min(page - 1, pages)}`} className="py-2 underline">
+            <Link href={`?page=${Math.min(page - 1, pages)}`} className="py-2 underline">
               Newer
             </Link>
           ) : (
             <span />
           )}
           {page < pages && (
-            <Link href={`/wears?page=${page + 1}`} className="py-2 underline">
+            <Link href={`?page=${page + 1}`} className="py-2 underline">
               Older
             </Link>
           )}

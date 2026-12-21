@@ -17,6 +17,50 @@ test("an empty account", async ({ page }) => {
   await expectAccessible(page);
 });
 
+test("your pages live under your username, and the profile can rename it", async ({ page }) => {
+  await signIn(page);
+
+  // The old address leads to the new one.
+  await page.goto("/collection");
+  await expect(page).toHaveURL(/\/e2e-[^/]+\/collection$/);
+  const first = new URL(page.url()).pathname.split("/")[1];
+
+  await page
+    .getByRole("banner")
+    .getByRole("link", { name: /@example\.com$/ })
+    .click();
+  await expect(title(page, "Your profile")).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: /^Wear log/ })).toHaveAttribute(
+    "href",
+    `/${first}/wear-log`,
+  );
+  await expectAccessible(page);
+
+  // Someone else's address is not found, as if nobody had the name.
+  await page.goto("/somebody-else/collection");
+  await expect(page.getByText("This page could not be found")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Test Scent" })).toHaveCount(0);
+
+  await page.goto(`/${first}`);
+  const name = `rename-${Date.now()}`;
+  await page.getByRole("textbox", { name: "Username" }).fill("wheel");
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByRole("main").getByRole("alert")).toContainText("used by the site");
+  await page.getByRole("textbox", { name: "Username" }).fill(name);
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page).toHaveURL(`/${name}`);
+  await page
+    .getByRole("link", { name: /^Collection/ })
+    .first()
+    .click();
+  await expect(page).toHaveURL(`/${name}/collection`);
+  await expectAccessible(page);
+
+  // The old name is no longer yours.
+  await page.goto(`/${first}/collection`);
+  await expect(page.getByText("This page could not be found")).toBeVisible();
+});
+
 test("add a perfume, collect it, wear it, place it and delete the account", async ({ page }) => {
   await signIn(page);
 
@@ -69,7 +113,10 @@ test("add a perfume, collect it, wear it, place it and delete the account", asyn
   await expect(page.getByRole("slider", { name: "Position around the wheel" })).toBeVisible();
   await expectAccessible(page);
 
-  await page.goto("/privacy");
+  await page
+    .getByRole("banner")
+    .getByRole("link", { name: /@example\.com$/ })
+    .click();
   await page.getByRole("button", { name: "Delete my account" }).click();
   await expectAccessible(page);
   const hold = page.getByRole("button", { name: "Hold to delete everything" });
