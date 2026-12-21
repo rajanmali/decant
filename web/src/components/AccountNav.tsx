@@ -1,6 +1,6 @@
 import Link from "next/link";
+import AccountMenu from "@/components/AccountMenu";
 import NavLinks from "@/components/NavLinks";
-import SignOutButton from "@/components/SignOutButton";
 import { currentUser } from "@/lib/api";
 
 export default async function AccountNav() {
@@ -22,13 +22,7 @@ export default async function AccountNav() {
   return (
     <>
       <NavLinks variant="inline" username={user.username} />
-      <Link
-        href={`/${user.username}`}
-        className="text-muted ml-auto min-w-0 truncate py-2 underline-offset-4 hover:underline"
-      >
-        {user.display_name ?? user.email}
-      </Link>
-      <SignOutButton />
+      <AccountMenu name={user.display_name ?? user.email} username={user.username} />
     </>
   );
 }

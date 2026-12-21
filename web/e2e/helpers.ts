@@ -65,7 +65,9 @@ export async function signIn(page: Page) {
   await page.goto(`/sign-in/verify#token=${token}`);
   await expectAccessible(page);
   await page.getByRole("button", { name: "Sign in" }).click();
-  await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+  await expect(
+    page.getByRole("banner").getByRole("button", { name: /@example\.com$/ }),
+  ).toBeVisible();
 }
 
 export const title = (page: Page, name: string) => page.getByRole("heading", { level: 1, name });
