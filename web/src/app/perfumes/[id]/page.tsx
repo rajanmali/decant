@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: PageProps<"/perfumes/[id]">):
 
 export default function PerfumePage({ params }: PageProps<"/perfumes/[id]">) {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-5 px-4 py-8">
+    <main className="mx-auto flex w-full max-w-xl md:max-w-2xl flex-1 flex-col gap-5 px-4 py-8">
       <Link href="/" className="self-start py-1 underline">
         Search
       </Link>

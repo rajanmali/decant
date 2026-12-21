@@ -22,7 +22,7 @@ async function Search({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
 
 export default function Home({ searchParams }: PageProps<"/">) {
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-5 px-4 py-8">
+    <main className="mx-auto flex w-full max-w-xl md:max-w-2xl flex-1 flex-col gap-5 px-4 py-8">
       {/* The screen's edge crops the ring, and it hangs over the gap below, so it adds no height. */}
       <div className="relative -mx-4 -mt-2 h-28 overflow-x-clip px-4">
         <h1 className="font-display max-w-[55%] pt-3 text-4xl leading-[1.05] font-semibold tracking-tight">
