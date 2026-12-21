@@ -43,6 +43,7 @@ test("opens with your pages, your profile and sign out", () => {
     ["Wear log", "/rajan/wear-log"],
     ["Wheel", "/rajan/wheel"],
     ["Profile", "/rajan"],
+    ["Settings", "/rajan/settings"],
   ]);
   expect(screen.getByRole("button", { name: "Sign out" })).toBeTruthy();
   expect(button.getAttribute("aria-controls")).toBe(

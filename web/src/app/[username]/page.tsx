@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import DeleteAccount from "@/components/DeleteAccount";
 import Loader from "@/components/Loader";
-import SignOutButton from "@/components/SignOutButton";
+import PageSection from "@/components/PageSection";
 import UsernameForm from "@/components/UsernameForm";
 import { currentUser } from "@/lib/api";
 
@@ -15,15 +14,6 @@ const PAGES = [
   ["wear-log", "Wear log", "What you wore and when"],
   ["wheel", "Wheel", "Your perfumes around the 14 families"],
 ] as const;
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="border-line flex flex-col gap-3 border-t pt-5">
-      <h2 className="font-display text-2xl font-semibold tracking-tight">{title}</h2>
-      {children}
-    </section>
-  );
-}
 
 async function Profile({ params }: { params: Promise<{ username: string }> }) {
   const { username } = await params;
@@ -45,11 +35,11 @@ async function Profile({ params }: { params: Promise<{ username: string }> }) {
     <>
       <p className="text-muted wrap-anywhere">{user.display_name ?? user.email}</p>
 
-      <Section title="Username">
+      <PageSection title="Username">
         <UsernameForm username={user.username} readOnly={user.is_demo} />
-      </Section>
+      </PageSection>
 
-      <Section title="Your pages">
+      <PageSection title="Your pages">
         <ul>
           {PAGES.map(([path, name, about]) => (
             <li key={path} className="border-line border-b last:border-b-0">
@@ -62,37 +52,15 @@ async function Profile({ params }: { params: Promise<{ username: string }> }) {
             </li>
           ))}
         </ul>
-      </Section>
+      </PageSection>
 
-      <Section title="Privacy">
+      <PageSection title="Settings">
         <p>
-          What Decant stores and who sees it is on the{" "}
-          <Link href="/privacy" className="underline">
-            privacy page
+          <Link href={`/${user.username}/settings`} className="underline">
+            Privacy, signing out and deleting your account
           </Link>
-          .
         </p>
-      </Section>
-
-      <Section title="Sign out">
-        <div>
-          <SignOutButton />
-        </div>
-      </Section>
-
-      <Section title="Delete account">
-        {user.is_demo ? (
-          <p>The demo account cannot be deleted.</p>
-        ) : (
-          <>
-            <p>
-              This deletes your account and everything in it: lists, wear log, wheel and any
-              perfumes you added. Nothing can bring it back.
-            </p>
-            <DeleteAccount />
-          </>
-        )}
-      </Section>
+      </PageSection>
     </>
   );
 }

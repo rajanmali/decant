@@ -1,9 +1,9 @@
 import { expect, type Page, test } from "@playwright/test";
 import { expectAccessible, signIn, title } from "./helpers";
 
-async function openProfile(page: Page) {
+async function openFromMenu(page: Page, item: "Profile" | "Settings") {
   await page.getByRole("button", { name: /@example\.com$/ }).click();
-  await page.getByRole("link", { name: "Profile" }).click();
+  await page.getByRole("link", { name: item }).click();
 }
 
 test("an empty account", async ({ page }) => {
@@ -30,8 +30,10 @@ test("your pages live under your username, and the profile can rename it", async
   await expect(page).toHaveURL(/\/e2e-[^/]+\/collection$/);
   const first = new URL(page.url()).pathname.split("/")[1];
 
-  await openProfile(page);
+  await openFromMenu(page, "Profile");
   await expect(title(page, "Your profile")).toBeVisible();
+  // Deleting and signing out live on the settings page, not here.
+  await expect(page.getByRole("button", { name: "Delete my account" })).toHaveCount(0);
 
   // The menu opens from the name, and Escape closes it.
   const menu = page.getByRole("button", { name: /@example\.com$/ });
@@ -132,7 +134,9 @@ test("add a perfume, collect it, wear it, place it and delete the account", asyn
   await expect(page.getByRole("slider", { name: "Position around the wheel" })).toBeVisible();
   await expectAccessible(page);
 
-  await openProfile(page);
+  await openFromMenu(page, "Settings");
+  await expect(title(page, "Settings")).toBeVisible();
+  await expectAccessible(page);
   await page.getByRole("button", { name: "Delete my account" }).click();
   await expectAccessible(page);
   const hold = page.getByRole("button", { name: "Hold to delete everything" });
