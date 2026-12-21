@@ -3,6 +3,7 @@
 //
 //   npm run perf                          the live site
 //   npm run perf -- http://localhost:3100  another copy
+//   ONLY=/,/demo npm run perf              only some pages (the signed-in ones start /<username>)
 //
 // Needs Chrome. Without one installed, point CHROME_PATH at Playwright's Chromium.
 import { execFileSync } from "node:child_process";
@@ -27,7 +28,7 @@ const METRICS = [
 // The signed-in pages are measured as the demo account, which anyone can use.
 const demo = await fetch(`${BASE}/api/auth/demo`, {
   method: "POST",
-  headers: { origin: BASE }, // the API refuses writes that come from nowhere
+  headers: { origin: process.env.ORIGIN ?? BASE }, // the API refuses writes from anywhere but its own site
 });
 if (!demo.ok) throw new Error(`Starting the demo failed with status ${demo.status}`);
 const cookie = demo.headers
@@ -35,16 +36,20 @@ const cookie = demo.headers
   .map((value) => value.split(";")[0])
   .join("; ");
 
+// The signed-in pages live under the account's username, so measure them there. The old
+// addresses redirect, and the redirect would be counted in the page's time.
+const me = await (await fetch(`${BASE}/api/auth/me`, { headers: { cookie } })).json();
+
 const search = await (await fetch(`${BASE}/api/perfumes?q=sauvage`)).json();
 const PAGES = [
   { path: "/" },
   { path: "/?q=sauvage" },
   { path: `/perfumes/${search.items[0].id}` },
   { path: "/demo" },
-  { path: "/collection", signedIn: true },
-  { path: "/profile", signedIn: true },
-  { path: "/wears", signedIn: true },
-];
+  { path: `/${me.username}/collection`, signedIn: true },
+  { path: `/${me.username}/wheel`, signedIn: true },
+  { path: `/${me.username}/wear-log`, signedIn: true },
+].filter((page) => !process.env.ONLY || process.env.ONLY.split(",").includes(page.path));
 
 const work = mkdtempSync(join(tmpdir(), "decant-perf-"));
 const median = (values) => values.toSorted((a, b) => a - b)[Math.floor(values.length / 2)];
