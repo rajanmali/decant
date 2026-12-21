@@ -24,6 +24,13 @@ test("look round the demo", async ({ page }) => {
 
   // A perfume with saved choices and every control switched off.
   await page.getByRole("link", { name: "Santal 33" }).first().click();
+  await page.getByRole("button", { name: "Log or collect" }).click();
   await expect(page.getByRole("button", { name: "Wore today" })).toBeDisabled();
+  await expect(page.getByText("The demo cannot be changed.")).toBeVisible();
+  // Escape closes the sheet and focus goes back to the button that opened it.
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Done" })).toBeHidden();
+  await expect(page.getByRole("button", { name: "Log or collect" })).toBeFocused();
+  await page.getByRole("button", { name: "Log or collect" }).click();
   await expectAccessible(page);
 });
