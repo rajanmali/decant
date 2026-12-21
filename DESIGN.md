@@ -15,7 +15,8 @@
 
 - **Type.** Bricolage Grotesque (self-hosted, `web/src/app/fonts/`) for headings and the interface. A system serif (`font-reading`) for a perfume's description, which reads like a label.
 - **Shapes mean something.** Actions are pills, fields are softly rounded, and the notes are a vial. There are no card grids: lists sit open on the page between hairlines.
-- **Navigation.** Signed in, a bottom tab bar on a phone (Search, Collection, Wear log, Wheel) and the same links in the header on a wide screen. The current page is marked with `aria-current`, not only colour.
+- **Navigation.** Two places: Search, and your account menu, which holds Collection, Wear log, Wheel, Profile, Settings and Sign out. On a phone the top bar is the logo only and the bottom bar is Search and your name, whose menu opens upwards. On a wide screen both sit in the header. The current page is marked with `aria-current`, not only colour.
+- **The perfume page.** The perfume's wheel colour tints its header, the family badge, the description's rule and the facts. Where it stands for you is one line under the name; logging and collecting open in a sheet from a floating pill, so the page opens on the perfume.
 - **The ring.** The 14 family shades as a plain ring are the brand mark, and open the home page, cropped by the screen's edge. It draws in once. It carries no data.
 - **Notes vial.** A perfume's top, heart and base notes are three layers of one liquid in the perfume's wheel colour, lightest on top. The notes stay plain text under headings.
 - **Format.** In your collection, owned perfumes show a vial in the size of a bottle, decant or sample, next to the word.
@@ -61,7 +62,7 @@ No dataset family maps to **Mossy Woods** or **Aromatic**, so notes decide: a Wo
 
 - Start at the middle of its main family's segment.
 - If it has a second family, move a third of the way towards it along the shorter arc. If the two are exactly opposite, stay on the main family.
-- The user can override the position.
+- The user can override the position: on the one wheel, tap or drag the ring (or use the slider and arrow buttons) and only the placed perfume moves. The other labels stay where they are.
 - Labels that would collide are stacked outward with a leader line, like handwriting around a printed wheel.
 
 ### Accessibility

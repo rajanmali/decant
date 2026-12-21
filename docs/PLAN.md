@@ -11,7 +11,7 @@ Issues and milestones on GitHub are the live task list. This file holds the shap
 | 2. Collection | Sign in, lists, own entries, wear log | #11–#16 | A user can record what they own and wear |
 | 3. Wheel | Profile and demo account | #17–#19 | A recruiter can see a filled wheel without signing up |
 | 4. Ship | Quality, AWS, Builds entry | #20–#24 | Live at decant.rajanmali.com |
-| Later | Recommendations, gap finder | #25–#26 | — |
+| Later | Recommendations, gap finder, usernames, the redesign | #25–#26, #104–#146 | Released as v0.4.0 |
 
 The aim is as soon as possible. Python review time is likely to set the pace. If an AWS account is ready early, bring a bare deployment (part of #22) forward so later work ships continuously.
 
@@ -28,7 +28,7 @@ docker-compose.yml
 
 | Table | Key fields |
 |---|---|
-| `users` | email, display_name, is_demo |
+| `users` | email, username (unique), display_name, is_demo |
 | `sessions` | user, hashed id, expiry |
 | `login_tokens` | email, hashed token, expiry, used_at |
 | `houses` | name, country, owner (only for a house a user typed) |
@@ -55,12 +55,17 @@ A perfume can be on several lists, and can be logged without being on any.
 | `PATCH /api/my/perfumes/{id}/details` | Format, rating, note, occasions, override |
 | `GET/POST/DELETE /api/my/wears` | Wear log |
 | `GET /api/my/wheel` | Placement data |
+| `GET /api/my/recommendations` | Perfumes that share notes with yours |
+| `GET /api/my/gaps` | Seasons and occasions you have nothing for |
+| `PATCH /api/my/account` | Change your username |
 | `/api/auth/*` | Google, email link, sign out |
 | `DELETE /api/my/account` | Delete everything |
 
 ## Pages
 
-`/` search · `/perfumes/[id]` · `/collection` · `/wears` · `/profile` (wheel) · `/add` · `/sign-in` · `/privacy` · `/demo`
+`/` search · `/perfumes/[id]` · `/add` · `/sign-in` · `/privacy` · `/demo`
+
+Signed in, your pages are under your username: `/<username>/collection` · `/<username>/wear-log` · `/<username>/wheel` · `/<username>` (profile) · `/<username>/settings`. Only you can open them. The old `/collection`, `/wears` and `/profile` addresses redirect to yours. A username is 3 to 30 characters (lower-case letters, digits and hyphens), and some names are reserved. The demo account is `demo-user`.
 
 ## Data source
 

@@ -2,7 +2,7 @@
 
 One Amazon Lightsail instance runs `docker-compose.prod.yml`: Caddy (HTTPS) → web → API → PostgreSQL. Only ports 80 and 443 are public.
 
-This is the **bare** deployment until sign-in is turned on: the catalogue and the demo work.
+Sign-in is on (Google and email links). Each release is deployed by running `./deploy/deploy.sh` on the server; migrations run when the API container starts.
 
 ## Before creating anything
 
@@ -69,7 +69,7 @@ aws s3 ls s3://<the bucket name>/db/        # pick a copy by its date
 
 The site is down for a few seconds. The database it replaced is kept as `decant_old` until the next restore. A restore brings back anything deleted since the copy was made, including accounts.
 
-Try a restore once after setting up, before sign-in is turned on. A backup that has never been restored is not known to work.
+Try a restore once after setting up. A backup that has never been restored is not known to work.
 
 ## Error reports (once)
 
