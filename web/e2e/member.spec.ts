@@ -130,8 +130,19 @@ test("add a perfume, collect it, wear it, place it and delete the account", asyn
   await expectAccessible(page);
 
   await page.goto("/profile");
+  // With motion off the page jumps to the wheel at once, so the click below lands on it.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.getByRole("button", { name: "Move Test Scent on the wheel" }).click();
-  await expect(page.getByRole("slider", { name: "Position around the wheel" })).toBeVisible();
+  const slider = page.getByRole("slider", { name: "Position around the wheel" });
+  await expect(slider).toBeVisible();
+  // One wheel, brought into view, and a tap on its ring moves the dot and the slider.
+  await expect(page.getByTestId("wheel")).toHaveCount(1);
+  await expect(page.getByTestId("wheel")).toBeInViewport();
+  const startValue = await slider.inputValue();
+  const box = (await page.getByTestId("wheel").boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2 + 90, box.y + box.height / 2);
+  await expect(slider).not.toHaveValue(startValue);
+  await expect(slider).toHaveValue("90");
   await expectAccessible(page);
 
   await openFromMenu(page, "Settings");
