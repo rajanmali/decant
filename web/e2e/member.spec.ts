@@ -92,6 +92,10 @@ test("add a perfume, collect it, wear it, place it and delete the account", asyn
   await expectAccessible(page);
   const perfumePage = page.url();
 
+  // Where it stands for you is on the page; the controls are in the sheet.
+  await expect(page.getByText("Not on your lists yet")).toBeVisible();
+  await page.getByRole("button", { name: "Log or collect" }).click();
+
   // Fill in everything about it, so the pressed and saved states are scanned too. A tap made
   // while the last one is still saving is ignored, so wait for each to show as pressed.
   for (const name of ["Owned", "Decant", "4 out of 5"]) {
@@ -107,6 +111,9 @@ test("add a perfume, collect it, wear it, place it and delete the account", asyn
   await page.getByRole("button", { name: "Another day, or add detail" }).click();
   await expect(page.getByRole("textbox", { name: "Note about the day" })).toBeVisible();
   await expectAccessible(page);
+
+  await page.getByRole("button", { name: "Done" }).click();
+  await expect(page.getByText("Owned · Decant · 4 out of 5")).toBeVisible();
 
   await page.getByRole("button", { name: "Delete", exact: true }).click();
   await expectAccessible(page);

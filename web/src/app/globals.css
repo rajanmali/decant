@@ -130,6 +130,17 @@ html:has([data-demo-notice]) {
     scale: 0.94;
   }
 }
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
 @keyframes arrive {
   from {
     opacity: 0;
@@ -140,6 +151,12 @@ html:has([data-demo-notice]) {
   [role="status"]:not(:empty):not([aria-busy]),
   [role="alert"] {
     animation: arrive 220ms ease-out;
+  }
+  .sheet[open] {
+    animation: rise 220ms ease-out;
+  }
+  .sheet[open]::backdrop {
+    animation: fade 220ms ease-out;
   }
   .account-panel {
     transform-origin: top right;
@@ -155,4 +172,9 @@ html:has([data-demo-notice]) {
   button:not([role="switch"], [data-hold]):active:not(:disabled) {
     scale: 0.97;
   }
+}
+
+/* The dimmed area behind the sheet. */
+.sheet::backdrop {
+  background: color-mix(in srgb, var(--foreground) 45%, transparent);
 }

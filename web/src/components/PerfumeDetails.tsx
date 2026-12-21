@@ -1,14 +1,26 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import LogSheet from "@/components/LogSheet";
 import LogWear from "@/components/LogWear";
 import MyCollection from "@/components/MyCollection";
 import NotesPyramid from "@/components/NotesPyramid";
 import OwnActions from "@/components/OwnActions";
-import { currentUser, getMyDetails, getPerfume } from "@/lib/api";
+import { currentUser, getMyDetails, getPerfume, type MyDetails } from "@/lib/api";
+import { FORMAT_LABELS, LIST_LABELS } from "@/lib/lists";
 import { concentrationLabel } from "@/lib/search";
 import { SHADES } from "@/lib/wheel";
 
 const list = (values: string[]) => new Intl.ListFormat("en-AU").format(values);
+
+// Where a perfume stands for you, in a few words.
+function summarize(saved: MyDetails) {
+  const parts = [
+    saved.lists.map((name) => LIST_LABELS[name]).join(", "),
+    saved.format && FORMAT_LABELS[saved.format],
+    saved.rating && `${saved.rating} out of 5`,
+  ].filter(Boolean);
+  return parts.length > 0 ? parts.join(" · ") : "Not on your lists yet";
+}
 
 export default async function PerfumeDetails({ id }: { id: string }) {
   const perfume = await getPerfume(id);
@@ -36,7 +48,10 @@ export default async function PerfumeDetails({ id }: { id: string }) {
   ].filter(([, value]) => value);
 
   return (
-    <article className="flex flex-col gap-6" style={{ "--family": shade } as React.CSSProperties}>
+    <article
+      className={`flex flex-col gap-6 ${saved ? "pb-14" : ""}`}
+      style={{ "--family": shade } as React.CSSProperties}
+    >
       <header className="rounded-3xl bg-[color-mix(in_srgb,var(--family)_30%,var(--surface))] px-5 py-5">
         <h1 className="font-display font-semibold tracking-tight text-4xl wrap-break-word">
           {perfume.name}
@@ -65,13 +80,15 @@ export default async function PerfumeDetails({ id }: { id: string }) {
 
       {saved ? (
         // In the demo the saved choices still show, with every control switched off.
-        <fieldset
-          disabled={readOnly}
-          className="flex min-w-0 flex-col gap-6 [&:disabled_button]:opacity-60"
-        >
-          <LogWear id={perfume.id} logHref={`/${user?.username}/wear-log`} />
-          <MyCollection id={perfume.id} saved={saved} />
-        </fieldset>
+        <LogSheet summary={summarize(saved)} readOnly={readOnly}>
+          <fieldset
+            disabled={readOnly}
+            className="flex min-w-0 flex-col gap-6 [&:disabled_button]:opacity-60"
+          >
+            <LogWear id={perfume.id} logHref={`/${user?.username}/wear-log`} />
+            <MyCollection id={perfume.id} saved={saved} />
+          </fieldset>
+        </LogSheet>
       ) : (
         <p>
           <Link href="/sign-in" className="underline">
