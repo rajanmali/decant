@@ -182,7 +182,9 @@ test("tapping or dragging on the wheel moves the dot being placed", () => {
 
   // Dragging straight down is 180 degrees.
   pointer(wheel, "pointermove", { clientX: width / 2, clientY: height / 2 + 60, buttons: 1 });
-  expect(screen.getByRole("slider").getAttribute("aria-valuetext")).toBe("Mossy Woods, 180 degrees");
+  expect(screen.getByRole("slider").getAttribute("aria-valuetext")).toBe(
+    "Mossy Woods, 180 degrees",
+  );
 });
 
 test("the wheel ignores taps when nothing is being placed", () => {
