@@ -15,6 +15,19 @@ test("search and read about a perfume", async ({ page }) => {
   await expectAccessible(page);
 });
 
+test("the list follows what you type, and the box keeps its focus", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("status")).toContainText("perfumes"); // the page has settled
+  const search = page.getByRole("searchbox", { name: "Search by perfume or house" });
+  await search.click();
+  await search.pressSequentially("aventus", { delay: 60 });
+
+  await expect(page).toHaveURL(/q=aventus/);
+  await expect(page.getByRole("link", { name: /^Aventus Creed/ })).toBeVisible();
+  await expect(search).toBeFocused();
+  await expect(search).toHaveValue("aventus");
+});
+
 test("search with no matches", async ({ page }) => {
   await page.goto("/?q=zzzzzzzz");
   await expect(page.getByRole("status")).toContainText("No perfumes match");

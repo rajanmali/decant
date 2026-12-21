@@ -1,9 +1,11 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 import Results from "@/components/Results";
 import SearchForm from "@/components/SearchForm";
 import type { SearchResults } from "@/lib/api";
 
+const replace = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ replace }) }));
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => undefined }),
   headers: async () => new Headers({ "x-forwarded-for": "203.0.113.1" }),
@@ -11,6 +13,8 @@ vi.mock("next/headers", () => ({
 
 afterEach(() => {
   cleanup();
+  replace.mockClear();
+  vi.useRealTimers();
   vi.unstubAllGlobals();
 });
 
@@ -85,4 +89,30 @@ test("says when this visitor has searched too often", async () => {
   respondWith({}, 429);
   render(await Results({ q: "libre", page: 1 }));
   expect(screen.getByRole("status").textContent).toContain("Too many searches");
+});
+
+test("searches after you stop typing, once, without adding to the history", () => {
+  vi.useFakeTimers();
+  render(<SearchForm />);
+  const box = screen.getByRole("searchbox");
+
+  for (const value of ["s", "sa", "san"]) fireEvent.change(box, { target: { value } });
+  expect(replace).not.toHaveBeenCalled();
+
+  act(() => {
+    vi.advanceTimersByTime(300);
+  });
+  expect(replace).toHaveBeenCalledTimes(1);
+  expect(replace).toHaveBeenCalledWith("/?q=san", { scroll: false });
+});
+
+test("clearing the box goes back to the plain search page", () => {
+  vi.useFakeTimers();
+  render(<SearchForm q="libre" />);
+
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "  " } });
+  act(() => {
+    vi.advanceTimersByTime(300);
+  });
+  expect(replace).toHaveBeenCalledWith("/", { scroll: false });
 });

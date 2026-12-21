@@ -11,8 +11,9 @@ async function Search({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
 
   return (
     <>
-      {/* The key resets the input when the address changes, e.g. with the back button. */}
-      <SearchForm key={q} q={q} />
+      {/* The form follows the address itself, so it is not given a key: that would reset the
+          box, and lose your place in it, every time the list updates as you type. */}
+      <SearchForm q={q} />
       {/* A new key shows the loading message again for each new search. */}
       <Suspense key={`${q}|${page}`} fallback={<ResultsSkeleton />}>
         <Results q={q} page={page} />
