@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { ListName } from "@/lib/api";
 import { LIST_LABELS } from "@/lib/lists";
@@ -17,6 +18,7 @@ const BACK_MS = 320; // the edge it leaves, which catches up
 // the back edge follows. Until the bar has been measured (and when scripts are off) the chosen
 // tab draws its own line, so it never shows nothing.
 export default function ListTabs({ active, counts }: Props) {
+  const base = usePathname(); // /<username>/collection
   const nav = useRef<HTMLElement>(null);
   const links = useRef<Partial<Record<ListName, HTMLAnchorElement | null>>>({});
   const [place, setPlace] = useState<Place | null>(null);
@@ -54,7 +56,7 @@ export default function ListTabs({ active, counts }: Props) {
           ref={(element) => {
             links.current[name] = element;
           }}
-          href={`/collection?list=${name}`}
+          href={`${base}?list=${name}`}
           aria-current={name === active ? "page" : undefined}
           className={`border-b-2 border-transparent py-2 aria-[current=page]:font-semibold ${
             place ? "" : "aria-[current=page]:border-foreground"

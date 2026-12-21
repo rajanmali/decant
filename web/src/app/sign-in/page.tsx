@@ -22,6 +22,7 @@ export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
         <GoogleProblem searchParams={searchParams} />
       </Suspense>
       {/* A plain link: this leaves the app for Google, so it must be a full page load. */}
+      {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- /api is not a page */}
       <a
         href="/api/auth/google/start"
         className="border-foreground rounded-full border-[1.5px] px-5 py-2.5 font-medium text-center"

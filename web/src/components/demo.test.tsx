@@ -7,7 +7,10 @@ import ScentWheel from "./ScentWheel";
 import StartDemo from "./StartDemo";
 
 vi.mock("@/lib/navigate", () => ({ loadPage: vi.fn() }));
-vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn() }) }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: vi.fn() }),
+  usePathname: () => "/demo/collection",
+}));
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => ({ value: "abc" }) }),
 }));
