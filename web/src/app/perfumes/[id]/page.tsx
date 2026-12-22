@@ -4,10 +4,17 @@ import { Suspense } from "react";
 import PerfumeDetails from "@/components/PerfumeDetails";
 import { PerfumeSkeleton } from "@/components/Skeleton";
 import { getPerfume } from "@/lib/api";
+import { perfumeDescription, shareTags } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/perfumes/[id]">): Promise<Metadata> {
-  const perfume = await getPerfume((await params).id);
-  return { title: perfume ? `${perfume.name} by ${perfume.house} · Decant` : "Not found · Decant" };
+  const { id } = await params;
+  const perfume = await getPerfume(id);
+  if (!perfume) return { title: "Not found · Decant", robots: { index: false } };
+  return shareTags({
+    title: `${perfume.name} by ${perfume.house} · Decant`,
+    description: perfumeDescription(perfume),
+    path: `/perfumes/${perfume.id}`,
+  });
 }
 
 export default function PerfumePage({ params }: PageProps<"/perfumes/[id]">) {

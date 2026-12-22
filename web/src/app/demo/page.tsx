@@ -3,8 +3,14 @@ import Link from "next/link";
 import { Suspense } from "react";
 import StartDemo from "@/components/StartDemo";
 import { currentUser } from "@/lib/api";
+import { shareTags } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Try the demo · Decant" };
+export const metadata: Metadata = shareTags({
+  title: "Try the Decant demo",
+  description:
+    "Look round a filled collection: its scent wheel, lists and wear log. No sign-up needed.",
+  path: "/demo",
+});
 
 async function SignOutWarning() {
   const user = await currentUser();
