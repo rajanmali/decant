@@ -49,3 +49,15 @@ def test_the_link_cannot_break_out_of_the_html() -> None:
     page = sign_in_html('http://x/"><script>alert(1)</script>')
 
     assert "<script>" not in page
+
+
+def test_the_email_uses_the_app_colours_and_the_ring(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("APP_URL", "https://decant.example")
+
+    page = sign_in_html("https://decant.example/sign-in/verify#token=abc")
+
+    assert "#e9efee" in page  # Glass, the page
+    assert "#1d2b57" in page  # Ink, the text and the button
+    assert "border-radius:999px" in page  # the button is a pill
+    assert 'src="https://decant.example/email-ring.png"' in page
+    assert 'alt="Decant"' in page
