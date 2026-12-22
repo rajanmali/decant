@@ -2,6 +2,8 @@
 // Our own design. Run `node scripts/make-icons.mjs` after changing it, and commit the images.
 // Needs Playwright's Chromium (`npx playwright install chromium`).
 import { chromium } from "@playwright/test";
+// sharp comes with Next.js, so it is not listed in package.json.
+import sharp from "sharp";
 import { writeFileSync } from "node:fs";
 import { ringSvg } from "./ring.mjs";
 
@@ -53,7 +55,16 @@ async function draw(size, scale) {
 }
 for (const { file, size, scale } of ICONS) writeFileSync(file, await draw(size, scale));
 const favicon = [];
-for (const size of [16, 32, 48]) favicon.push({ size, png: await draw(size, 0.92) });
+for (const size of [16, 32, 48])
+  favicon.push({
+    size,
+    // Chromium leaves the alpha channel out of a picture with no see-through parts, and Next.js
+    // refuses an .ico whose images have none.
+    png: await sharp(await draw(size, 0.92))
+      .ensureAlpha()
+      .png()
+      .toBuffer(),
+  });
 writeFileSync("src/app/favicon.ico", ico(favicon));
 writeFileSync("src/app/icon.svg", svg(64, 0.92));
 await browser.close();
