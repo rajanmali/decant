@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { shareTags } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Privacy · Decant" };
+export const metadata: Metadata = shareTags({
+  title: "Privacy · Decant",
+  description: "What Decant stores about you, who it is shared with, and how to delete it all.",
+  path: "/privacy",
+});
 
 // This page describes what the code does. Change it when what is stored or shared changes.
 
