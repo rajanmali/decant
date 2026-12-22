@@ -6,6 +6,7 @@ import AccountNav from "@/components/AccountNav";
 import DemoNotice from "@/components/DemoNotice";
 import RingMark from "@/components/RingMark";
 import TabBar from "@/components/TabBar";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, TAGLINE } from "@/lib/site";
 import "./globals.css";
 
 const bricolage = localFont({
@@ -19,9 +20,21 @@ const bricolage = localFont({
   adjustFontFallback: "Arial",
 });
 
+// Every address in the tags is made absolute from metadataBase. Pages that share well set their
+// own tags with shareTags() in lib/site.ts.
 export const metadata: Metadata = {
-  title: "Decant",
-  description: "Track the fragrances you own and want, and see your taste on a scent wheel.",
+  metadataBase: new URL(SITE_URL),
+  title: `${SITE_NAME} · ${TAGLINE}`,
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_AU",
+    title: `${SITE_NAME} · ${TAGLINE}`,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 // Colours the phone's browser bar to match the page.
