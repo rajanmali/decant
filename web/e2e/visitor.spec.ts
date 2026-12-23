@@ -114,6 +114,13 @@ test("addresses that cannot be pages answer 404", async ({ page }) => {
   }
 });
 
+test("a perfume the API does not know answers 404", async ({ page }) => {
+  const response = await page.goto("/perfumes/999999999");
+  expect(response?.status()).toBe(404);
+  await expect(title(page, "Page not found")).toBeVisible();
+  await expectAccessible(page);
+});
+
 test("real pages still answer 200", async ({ page }) => {
   for (const path of [
     "/",

@@ -1,10 +1,14 @@
 // Addresses that can never be a page. They are answered with 404 before any page renders,
 // because once a page starts to stream its status is already 200.
+//
+// A username that merely does not exist (/nobody, /nobody/wheel) deliberately stays 200. Pages
+// under /<username> are owner-only, so answering 404 only for names that do not exist would
+// let anyone find out which usernames exist. Do not "fix" this. (See SECURITY.md.)
 
 // The same rule as the API's USERNAME_PATTERN.
 const USERNAME = /^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$/;
 // The same rule as getPerfume in api.ts.
-const PERFUME_ID = /^[1-9]\d{0,9}$/;
+export const PERFUME_ID = /^[1-9]\d{0,9}$/;
 
 // First parts of an address that are real, though they are not usernames: the routes of the
 // app and the files it serves itself.
