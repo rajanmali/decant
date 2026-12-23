@@ -45,6 +45,10 @@ export async function searchPerfumes(q: string, page: number): Promise<SearchRes
   if (forwardedFor) init.set("x-forwarded-for", forwardedFor);
   const response = await fetch(`${API_URL}/api/perfumes?${query}`, { headers: init });
   if (response.status === 429) return null;
+  // A refused query (400 or 422) is not an outage: there is simply nothing to show for it.
+  if (response.status === 400 || response.status === 422) {
+    return { items: [], total: 0, page, page_size: 20 };
+  }
   if (!response.ok) throw new Error(`Search failed with status ${response.status}`);
   return response.json();
 }
