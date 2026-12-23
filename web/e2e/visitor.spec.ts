@@ -34,6 +34,25 @@ test("search with no matches", async ({ page }) => {
   await expectAccessible(page);
 });
 
+test("a search with a control character is cleaned, not treated as an outage", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
+  page.on("pageerror", (error) => errors.push(error.message));
+
+  await page.goto("/?q=%00");
+  await expect(page).toHaveURL("/");
+  await expect(page.getByRole("status")).toContainText("perfumes");
+
+  await page.goto("/?q=san%00tal");
+  await expect(page).toHaveURL(/q=santal$/);
+  await expect(page.getByRole("searchbox", { name: "Search by perfume or house" })).toHaveValue(
+    "santal",
+  );
+  await expect(page.getByRole("status")).toBeVisible();
+  await expect(page.getByText("Something went wrong")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test("a perfume that does not exist", async ({ page }) => {
   await page.goto("/perfumes/999999999");
   await expect(title(page, "Perfume not found")).toBeVisible();

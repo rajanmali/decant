@@ -13,6 +13,11 @@ test.each([
   ],
   [{ page: "2.5" }, { q: "", page: 1 }],
   [{ page: "1001" }, { q: "", page: 1 }],
+  [{ q: "\0" }, { q: "", page: 1 }],
+  [{ q: "san\0tal" }, { q: "santal", page: 1 }],
+  [{ q: "\x01 oud\x7f " }, { q: "oud", page: 1 }],
+  [{ q: "rose\toud\r\n" }, { q: "roseoud", page: 1 }],
+  [{ q: ["\x1f", "b"] }, { q: "", page: 1 }],
   [{ q: "x".repeat(150) }, { q: "x".repeat(100), page: 1 }],
 ])("reads %o safely", (params, expected) => {
   expect(parseSearch(params)).toEqual(expected);
