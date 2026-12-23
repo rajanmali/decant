@@ -97,6 +97,12 @@ docker compose -f docker-compose.prod.yml ps
 docker compose -f docker-compose.prod.yml logs --tail 100 caddy web api
 ```
 
+## Known limit: `/%` over HTTP/2 (#159)
+
+An address with a broken percent-encoding (`/%`, `/%zz`) gets a clean `400` over HTTP/1.1, but over HTTP/2 the connection is reset (`ERR_HTTP2_PROTOCOL_ERROR` in a browser). Reproduced locally with `caddy:2-alpine` (v2.11) in front of `next start`: Caddy itself does it, before any `Caddyfile` route runs. Go's HTTP/2 server rejects a request path it cannot parse and resets the stream, so a `path_regexp` matcher with `respond 400` never sees the request (tried, no change). The only `Caddyfile` switch that avoids it is turning HTTP/2 off, which slows every real page, so it is left as it is. Valid addresses, including `/a%20b` and `?x=%zz` in the query, are fine.
+
+To check on the server after a Caddy upgrade: `curl -sk --http2 --path-as-is -o /dev/null -w '%{http_code}\n' https://$DOMAIN/%zz` prints `400` once fixed, `000` while it is not.
+
 ## Not done yet (#88)
 
 - Sign-in: `RESEND_API_KEY`, `EMAIL_FROM`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env`, once each. **Turn it on only while nightly backups are running.**

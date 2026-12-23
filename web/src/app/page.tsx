@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import Results from "@/components/Results";
 import RingMark from "@/components/RingMark";
 import SearchForm from "@/components/SearchForm";
 import { ResultsSkeleton } from "@/components/Skeleton";
-import { parseSearch } from "@/lib/search";
+import { parseSearch, searchHref, withoutControls } from "@/lib/search";
 import { SITE_DESCRIPTION, SITE_NAME, TAGLINE, shareTags } from "@/lib/site";
 
 export const metadata: Metadata = shareTags({
@@ -15,7 +16,11 @@ export const metadata: Metadata = shareTags({
 
 // Reading the address happens inside Suspense, so the heading can be served immediately.
 async function Search({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
-  const { q, page } = parseSearch(await searchParams);
+  const params = await searchParams;
+  const { q, page } = parseSearch(params);
+  // Put the cleaned text in the address too, so the address and the box agree.
+  const raw = [params.q].flat()[0] ?? "";
+  if (withoutControls(raw) !== raw) redirect(searchHref(q, page));
 
   return (
     <>

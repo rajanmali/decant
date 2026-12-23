@@ -22,6 +22,8 @@ ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
 COPY --from=build --chown=node:node /app/package.json /app/next.config.ts ./
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/.next ./.next
+# Next.js serves public/ (app icons, the email logo) from disk at run time.
+COPY --from=build --chown=node:node /app/public ./public
 
 USER node
 EXPOSE 3000

@@ -4,7 +4,7 @@ import Form from "next/form";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useTransition } from "react";
 import Loader from "@/components/Loader";
-import { searchHref } from "@/lib/search";
+import { searchHref, withoutControls } from "@/lib/search";
 import SearchButton from "./SearchButton";
 
 const PAUSE_MS = 250; // after the last key, so one search is made per word and not per letter
@@ -29,7 +29,7 @@ export default function SearchForm({ q = "" }: { q?: string }) {
   function change(next: string) {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
-      const wanted = next.trim().slice(0, 100);
+      const wanted = withoutControls(next).trim().slice(0, 100);
       if (wanted === q) return;
       startSearch(() => router.replace(searchHref(wanted, 1), { scroll: false }));
     }, PAUSE_MS);
