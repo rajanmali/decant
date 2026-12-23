@@ -105,3 +105,25 @@ test("an address that matches no page", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Search the catalogue" })).toBeVisible();
   await expectAccessible(page);
 });
+
+test("addresses that cannot be pages answer 404", async ({ page }) => {
+  for (const path of ["/sitemap.xml", "/.env", "/perfumes/abc", "/perfumes/0", "/perfumes/1.5"]) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(404);
+    await expect(title(page, "Page not found")).toBeVisible();
+  }
+});
+
+test("real pages still answer 200", async ({ page }) => {
+  for (const path of [
+    "/",
+    "/privacy",
+    "/demo",
+    "/perfumes/1",
+    "/robots.txt",
+    "/icons/icon-192.png",
+  ]) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(200);
+  }
+});
