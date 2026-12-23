@@ -42,3 +42,24 @@ Return 404, not 403, for another user's records, so their existence is not revea
 - Store no more than email, display name and what the user enters.
 - Never log email addresses, tokens or session ids.
 - Deleting an account removes all of that user's data.
+
+## Response headers
+
+Set for every response from the web app in `web/next.config.ts` (pages, static files, error pages). The browser only talks to this one origin, so Caddy passes them through.
+
+| Header | Value |
+|---|---|
+| `Content-Security-Policy` | `frame-ancestors 'none'` (enforced: nobody may frame the site) |
+| `Content-Security-Policy-Report-Only` | the full policy, not yet enforced (below) |
+| `X-Content-Type-Options` | `nosniff` |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` |
+| `Permissions-Policy` | camera, microphone, geolocation and payment off |
+| `X-Powered-By` | removed |
+
+The full policy allows the site's own origin, `data:` and `blob:` images, and inline scripts and styles (Next.js writes inline scripts into each page, and nonces need every page rendered per request, which the cached pages are not). It lists no other origin: Sentry reports from the server, and Google sign-in is a redirect.
+
+Before turning the report-only policy into an enforced one:
+
+1. Browse the live site with the console open (search, a perfume page, sign-in by email and by Google, the wheel, add and edit a perfume, profile, sign out) and look for "Content Security Policy" warnings.
+2. Run the e2e suite against a build and check the browser console output for the same.
+3. Move the value of `Content-Security-Policy-Report-Only` into `Content-Security-Policy` and deploy. Roll back by moving it back.
