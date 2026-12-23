@@ -54,7 +54,7 @@ test("your pages live under your username, and the profile can rename it", async
 
   // Someone else's address is not found, as if nobody had the name.
   await page.goto("/somebody-else/collection");
-  await expect(page.getByText("This page could not be found")).toBeVisible();
+  await expect(title(page, "Page not found")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Test Scent" })).toHaveCount(0);
 
   await page.goto(`/${first}`);
@@ -74,7 +74,7 @@ test("your pages live under your username, and the profile can rename it", async
 
   // The old name is no longer yours.
   await page.goto(`/${first}/collection`);
-  await expect(page.getByText("This page could not be found")).toBeVisible();
+  await expect(title(page, "Page not found")).toBeVisible();
 });
 
 test("add a perfume, collect it, wear it, place it and delete the account", async ({ page }) => {
