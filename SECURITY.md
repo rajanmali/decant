@@ -49,17 +49,16 @@ Set for every response from the web app in `web/next.config.ts` (pages, static f
 
 | Header | Value |
 |---|---|
-| `Content-Security-Policy` | `frame-ancestors 'none'` (enforced: nobody may frame the site) |
-| `Content-Security-Policy-Report-Only` | the full policy, not yet enforced (below) |
+| `Content-Security-Policy` | the policy below (enforced), including `frame-ancestors 'none'` so nobody may frame the site |
 | `X-Content-Type-Options` | `nosniff` |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |
 | `Permissions-Policy` | camera, microphone, geolocation and payment off |
 | `X-Powered-By` | removed |
 
-The full policy allows the site's own origin, `data:` and `blob:` images, and inline scripts and styles (Next.js writes inline scripts into each page, and nonces need every page rendered per request, which the cached pages are not). It lists no other origin: Sentry reports from the server, and Google sign-in is a redirect.
+The policy allows the site's own origin, `data:` and `blob:` images, and inline scripts and styles. It lists no other origin: Sentry reports from the server, and Google sign-in is a redirect. It sets `object-src 'none'`, `base-uri 'self'` and `form-action 'self'`.
 
-Before turning the report-only policy into an enforced one:
+`'unsafe-inline'` stays for scripts and styles. Next.js writes inline scripts into every page, and nonces need each page rendered per request, which the cached pages here are not. The cost is that the policy does not stop an injected inline script; it still stops loading scripts, frames, forms and connections from other origins. Revisit if pages move to per-request rendering.
 
-1. Browse the live site with the console open (search, a perfume page, sign-in by email and by Google, the wheel, add and edit a perfume, profile, sign out) and look for "Content Security Policy" warnings.
-2. Run the e2e suite against a build and check the browser console output for the same.
-3. Move the value of `Content-Security-Policy-Report-Only` into `Content-Security-Policy` and deploy. Roll back by moving it back.
+The headers come from Next.js, so they are on every response the web app serves. Caddy proxies them unchanged; responses Caddy answers itself (for example a redirect or an error when the app is down) do not carry them.
+
+The policy was enforced after a real browser (Chromium, 390px and desktop) visited the home page, search, perfume pages, privacy, sign-in, the demo and its wheel, collection, wear log, add, edit and the log sheet, and recorded no violation. `web/e2e/csp.spec.ts` repeats that in CI and fails on any violation. When the app starts to load something new (an analytics script, a map, an embed), that test fails first: add the exact origin to `web/next.config.ts` and say why here. To roll back, move the policy into `Content-Security-Policy-Report-Only`.

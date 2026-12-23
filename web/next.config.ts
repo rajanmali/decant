@@ -4,7 +4,8 @@ import type { NextConfig } from "next";
 // scripts and styles Next.js writes into every page. Nonces would need every page rendered per
 // request, which the cached pages here are not, so 'unsafe-inline' stands in for them.
 // Sentry reports from the server only, and Google sign-in is a redirect, so neither needs an origin.
-// It is report-only until a real session shows nothing it would block. See SECURITY.md.
+// Enforced after a real browser run over the key pages (visitor and demo, phone and desktop)
+// recorded no violation; e2e/csp.spec.ts keeps checking that. See SECURITY.md.
 const policy = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline'",
@@ -20,8 +21,7 @@ const policy = [
 ].join("; ");
 
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
-  { key: "Content-Security-Policy-Report-Only", value: policy },
+  { key: "Content-Security-Policy", value: policy },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   {
