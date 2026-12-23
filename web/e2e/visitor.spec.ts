@@ -79,3 +79,10 @@ for (const [path, text] of SIGNED_OUT) {
     await expectAccessible(page);
   });
 }
+
+test("an address that matches no page", async ({ page }) => {
+  await page.goto("/a/b/c/d");
+  await expect(title(page, "Page not found")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Search the catalogue" })).toBeVisible();
+  await expectAccessible(page);
+});
