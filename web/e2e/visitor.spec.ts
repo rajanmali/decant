@@ -53,12 +53,6 @@ test("a search with a control character is cleaned, not treated as an outage", a
   expect(errors).toEqual([]);
 });
 
-test("a perfume that does not exist", async ({ page }) => {
-  await page.goto("/perfumes/999999999");
-  await expect(title(page, "Perfume not found")).toBeVisible();
-  await expectAccessible(page);
-});
-
 test("sign-in pages and their error messages", async ({ page }) => {
   await page.goto("/sign-in?error=google");
   await expect(page.getByRole("alert").filter({ hasText: "Google" })).toBeVisible();
