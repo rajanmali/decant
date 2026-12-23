@@ -53,12 +53,6 @@ test("a search with a control character is cleaned, not treated as an outage", a
   expect(errors).toEqual([]);
 });
 
-test("a perfume that does not exist", async ({ page }) => {
-  await page.goto("/perfumes/999999999");
-  await expect(title(page, "Perfume not found")).toBeVisible();
-  await expectAccessible(page);
-});
-
 test("sign-in pages and their error messages", async ({ page }) => {
   await page.goto("/sign-in?error=google");
   await expect(page.getByRole("alert").filter({ hasText: "Google" })).toBeVisible();
@@ -112,6 +106,13 @@ test("addresses that cannot be pages answer 404", async ({ page }) => {
     expect(response?.status(), path).toBe(404);
     await expect(title(page, "Page not found")).toBeVisible();
   }
+});
+
+test("a perfume the API does not know answers 404", async ({ page }) => {
+  const response = await page.goto("/perfumes/999999999");
+  expect(response?.status()).toBe(404);
+  await expect(title(page, "Page not found")).toBeVisible();
+  await expectAccessible(page);
 });
 
 test("real pages still answer 200", async ({ page }) => {
