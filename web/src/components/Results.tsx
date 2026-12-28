@@ -23,7 +23,7 @@ function Perfume({ perfume }: { perfume: PerfumeSummary }) {
         </div>
         {/* The family in its wheel colour, and always in words too. */}
         <span
-          className="shrink-0 self-start rounded-full px-2.5 py-0.5 text-xs font-medium"
+          className="shrink-0 self-start rounded-md px-2 py-0.5 text-xs font-medium"
           style={{ background: SHADES[perfume.wheel_family as keyof typeof SHADES] }}
         >
           {perfume.wheel_family}
