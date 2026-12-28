@@ -9,12 +9,8 @@ export default async function Picks() {
   if (!picks || picks.items.length === 0) return null;
 
   return (
-    <section
-      aria-labelledby="picks"
-      className="bg-surface border-line mt-6 overflow-hidden rounded-3xl border"
-    >
-      {/* A tinted header, so the title and its explanation are not mistaken for a row. */}
-      <header className="border-line flex flex-col gap-1 border-b bg-[color-mix(in_srgb,var(--foreground)_7%,var(--surface))] px-5 py-4">
+    <section aria-labelledby="picks" className="mt-12">
+      <header className="flex flex-col gap-1 pb-3">
         <h2 id="picks" className="font-display text-2xl font-semibold tracking-tight">
           You might like
         </h2>
@@ -24,7 +20,7 @@ export default async function Picks() {
           more.
         </p>
       </header>
-      <ul className="px-5 pb-1">
+      <ul className="border-line border-t">
         {picks.items.map(({ perfume, shared_notes }) => (
           <li key={perfume.id} className="border-line border-b last:border-b-0">
             <Link href={`/perfumes/${perfume.id}`} className="group block py-3">

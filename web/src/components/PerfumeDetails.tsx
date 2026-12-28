@@ -63,7 +63,7 @@ export default async function PerfumeDetails({ id }: { id: string }) {
         {release.length > 0 && <p className="text-muted text-sm">{release.join(" · ")}</p>}
         <p className="mt-3">
           <span
-            className="inline-block rounded-full px-3 py-1 text-sm font-medium"
+            className="inline-block rounded-lg px-3 py-1 text-sm font-medium"
             style={{ background: shade }}
           >
             {perfume.wheel_family}

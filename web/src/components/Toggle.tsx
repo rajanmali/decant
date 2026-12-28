@@ -11,7 +11,7 @@ export default function Toggle({ on, onClick, children }: Props) {
       type="button"
       aria-pressed={on}
       onClick={onClick}
-      className={`border-line rounded-full border px-4 py-2 text-sm motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(.34,1.56,.64,1)] motion-safe:active:scale-x-110 motion-safe:active:scale-y-85 motion-safe:active:duration-100 ${
+      className={`border-line rounded-lg border px-4 py-2 text-sm motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(.34,1.56,.64,1)] motion-safe:active:scale-x-110 motion-safe:active:scale-y-85 motion-safe:active:duration-100 ${
         on ? "bg-foreground text-background" : "bg-surface"
       }`}
     >
