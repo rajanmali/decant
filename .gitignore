@@ -14,3 +14,6 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
+# Personal writing notes (never commit)
+notes/
