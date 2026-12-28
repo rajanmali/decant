@@ -57,7 +57,7 @@ Claude writes the Python. **Rajan reviews every PR that touches `api/` before it
 - [`docs/PLAN.md`](./docs/PLAN.md) — phases, data model, routes.
 - [`AGENTS.md`](./AGENTS.md) — branches, commits, PRs and merging. Follow it.
 - [`SECURITY.md`](./SECURITY.md) — applies to every PR touching the API, sign-in or input handling.
-- [`DESIGN.md`](./DESIGN.md) — visual direction and the wheel.
+- [`DESIGN.md`](./DESIGN.md) — visual direction, the 25 design guidelines and the wheel. Before delivering any UI change, screenshot it at 1440, 768 and 390px, check it against the guidelines, fix, and re-shoot.
 
 Work one issue at a time, without parallel subagents, unless Rajan asks.
 
