@@ -63,7 +63,7 @@ Work one issue at a time, without parallel subagents, unless Rajan asks.
 
 ## Build notes
 
-The owner is writing about building this app. After notable problems, decisions or firsts, add a short factual entry to `../decant-journal.md` (outside the repo, never committed). Leave the "My notes" lines for the owner.
+The owner is writing about building this app. After notable problems, decisions or firsts, add a short factual entry to `notes/decant-journal.md` (gitignored, never committed). Leave the "My notes" lines for the owner.
 
 ## Env vars
 
